@@ -246,7 +246,7 @@
   <footer class="mt-12 border-t border-slate-800/60 py-8">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 font-mono text-xs text-slate-500 sm:flex-row sm:px-8">
       <span>Cyberpunk Hacker Database — A–Z</span>
-      <span>Pokémon [Offensive] • Yu-Gi-Oh! [Defensive] • ASCII (0–127) • Mail</span>
+      <span>Pokémon [Offensive] • Yu-Gi-Oh! [Defensive]</span>
     </div>
   </footer>
 
@@ -274,28 +274,12 @@
               AI SECURITY TERMINAL
             </h2>
             <p class="font-mono text-[11px] text-slate-400">
-              CLI Interpreter, ASCII (0–127), Mail Inspector &amp; Tactical Analyst
+              CLI Command Interpreter &amp; Tactical Card Analyst
             </p>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <button
-            id="toggleAsciiInspectorBtn"
-            type="button"
-            aria-expanded="false"
-            class="rounded-lg border border-cyan-500/35 bg-cyan-500/10 px-3 py-1.5 font-mono text-xs font-medium text-cyan-300 transition hover:border-cyan-400 hover:bg-cyan-500/20 hover:text-white"
-          >
-            ASCII Inspector
-          </button>
-          <button
-            id="toggleMailInspectorBtn"
-            type="button"
-            aria-expanded="false"
-            class="rounded-lg border border-amber-500/35 bg-amber-500/10 px-3 py-1.5 font-mono text-xs font-medium text-amber-300 transition hover:border-amber-400 hover:bg-amber-500/20 hover:text-white"
-          >
-            Mail Inspector
-          </button>
+        <div class="flex items-center gap-2">
           <button
             id="clearTerminalBtn"
             type="button"
@@ -319,151 +303,32 @@
           <span class="font-mono text-[11px] text-slate-500">Presets:</span>
           <button
             type="button"
-            data-cmd="ascii 27"
-            class="quick-cmd-chip rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-xs text-cyan-300 transition hover:border-cyan-400/50 hover:text-white"
+            data-cmd="explain PHOENIX.EXE"
+            class="quick-cmd-chip rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-xs text-slate-300 transition hover:border-rose-400/50 hover:text-white"
           >
-            ascii 27
+            explain PHOENIX.EXE
           </button>
           <button
             type="button"
-            data-cmd="ascii-map PHANTOM"
-            class="quick-cmd-chip rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-xs text-rose-300 transition hover:border-rose-400/50 hover:text-white"
-          >
-            ascii-map PHANTOM
-          </button>
-          <button
-            type="button"
-            data-cmd="mail-from Google"
-            class="quick-cmd-chip rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-xs text-amber-300 transition hover:border-amber-400/50 hover:text-white"
-          >
-            mail-from Google
-          </button>
-          <button
-            type="button"
-            data-cmd="mail-summarize Google"
+            data-cmd="nmap -sV -sC -p- 10.0.42.15"
             class="quick-cmd-chip rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-xs text-emerald-300 transition hover:border-emerald-400/50 hover:text-white"
           >
-            mail-summarize Google
+            nmap -sV -sC
           </button>
           <button
             type="button"
-            data-cmd="mail-ask Google: What did Google say about privacy and policy alerts?"
+            data-cmd="compare INFERNO vs WHITEOUT"
             class="quick-cmd-chip rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-xs text-sky-300 transition hover:border-sky-400/50 hover:text-white"
           >
-            mail-ask Google
+            compare INFERNO vs WHITEOUT
           </button>
           <button
             type="button"
             data-cmd="simulate --attack DEEPFLOOD --defense IRONSTACK"
-            class="quick-cmd-chip rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-xs text-violet-300 transition hover:border-violet-400/50 hover:text-white"
+            class="quick-cmd-chip rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-xs text-amber-300 transition hover:border-amber-400/50 hover:text-white"
           >
             simulate DEEPFLOOD
           </button>
-        </div>
-      </div>
-
-      <!-- Optional Toggleable ASCII Reference Inspector (Closed by Default) -->
-      <div
-        id="asciiInspectorPanel"
-        class="hidden border-b border-slate-800 bg-[#0b0f17] px-6 py-4"
-      >
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="font-display text-xs font-bold tracking-wider text-cyan-300">
-              ENGLISH ASCII TABLE INSPECTOR (0–127)
-            </h3>
-            <p class="font-mono text-[11px] text-slate-400">
-              Click any entry to inspect ASCII byte telemetry &amp; card mappings in the terminal.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" data-ascii-range="all" class="ascii-range-btn rounded-md border border-cyan-500/40 bg-cyan-500/15 px-2.5 py-1 font-mono text-[11px] text-cyan-200">
-              All (128)
-            </button>
-            <button type="button" data-ascii-range="control" class="ascii-range-btn rounded-md border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-slate-300 hover:border-slate-600">
-              0–31 Ctrl
-            </button>
-            <button type="button" data-ascii-range="ext-ctrl" class="ascii-range-btn rounded-md border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-slate-300 hover:border-slate-600">
-              16–31 DLE–US
-            </button>
-            <button type="button" data-ascii-range="symbols" class="ascii-range-btn rounded-md border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-slate-300 hover:border-slate-600">
-              Punct &amp; Sym
-            </button>
-            <button type="button" data-ascii-range="digits" class="ascii-range-btn rounded-md border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-slate-300 hover:border-slate-600">
-              48–57 0–9
-            </button>
-            <button type="button" data-ascii-range="alpha" class="ascii-range-btn rounded-md border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-slate-300 hover:border-slate-600">
-              65–122 A–z
-            </button>
-            <button type="button" data-ascii-range="del" class="ascii-range-btn rounded-md border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-slate-300 hover:border-slate-600">
-              127 DEL
-            </button>
-          </div>
-        </div>
-
-        <div class="mt-3">
-          <input
-            id="asciiInspectorFilter"
-            type="text"
-            placeholder="Filter by dec, hex (0x1B), mnemonic (ESC, NUL, US, DEL), glyph, or description..."
-            class="w-full rounded-lg border border-slate-800 bg-[#121826] px-3 py-1.5 font-mono text-xs text-slate-100 placeholder-slate-500 focus:border-cyan-500/60 focus:outline-none"
-          />
-        </div>
-
-        <div id="asciiInspectorList" class="mt-3 max-h-52 overflow-y-auto rounded-xl border border-slate-800/90 bg-[#121826]/70 p-2 font-mono text-xs">
-          <!-- Populated dynamically when opened -->
-        </div>
-      </div>
-
-      <!-- Optional Toggleable Email & Inbox Inspector (Closed by Default) -->
-      <div
-        id="mailInspectorPanel"
-        class="hidden border-b border-slate-800 bg-[#0b0f17] px-6 py-4"
-      >
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="font-display text-xs font-bold tracking-wider text-amber-300">
-              EMAIL &amp; INBOX INSPECTOR (SESSION SNAPSHOT)
-            </h3>
-            <p class="font-mono text-[11px] text-slate-400">
-              Live Gmail API access requires an external backend/OAuth bridge outside this session. Inspect, filter, summarize, or ask about loaded inbox snapshots below.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-1.5">
-            <button
-              id="mailSummarizeAllBtn"
-              type="button"
-              class="rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] text-emerald-200 transition hover:bg-emerald-500/25"
-            >
-              AI Summarize Filtered
-            </button>
-            <button
-              id="mailAddCustomBtn"
-              type="button"
-              class="rounded-md border border-slate-700 bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-slate-300 transition hover:border-slate-500"
-            >
-              + Load Sample Email
-            </button>
-          </div>
-        </div>
-
-        <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-          <input
-            id="mailInspectorFilter"
-            type="text"
-            placeholder="Filter sender, subject, or keyword (e.g. Google, Artlist, Gemini, Phishing)..."
-            class="w-full rounded-lg border border-slate-800 bg-[#121826] px-3 py-1.5 font-mono text-xs text-slate-100 placeholder-slate-500 focus:border-amber-500/60 focus:outline-none"
-          />
-          <input
-            id="mailInspectorQuestion"
-            type="text"
-            placeholder="Ask a question about matching emails (optional)..."
-            class="w-full rounded-lg border border-slate-800 bg-[#121826] px-3 py-1.5 font-mono text-xs text-slate-100 placeholder-slate-500 focus:border-sky-500/60 focus:outline-none"
-          />
-        </div>
-
-        <div id="mailInspectorList" class="mt-3 max-h-52 space-y-2 overflow-y-auto rounded-xl border border-slate-800/90 bg-[#121826]/70 p-2.5 font-mono text-xs">
-          <!-- Populated dynamically when opened -->
         </div>
       </div>
 
@@ -474,10 +339,10 @@
       >
         <div class="rounded-xl border border-slate-800 bg-[#121826]/80 p-4 text-slate-300">
           <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-            Terminal Ready // 26 A–Z Entities, ASCII (0–127) &amp; Mail Inspector Loaded
+            Terminal Ready // 26 A–Z Entities Loaded
           </div>
           <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
-            Try <span class="text-cyan-300">ascii 27</span>, <span class="text-cyan-300">ascii-map PHANTOM</span>, <span class="text-amber-300">mail-from Google</span>, <span class="text-emerald-300">mail-summarize Google</span>, or <span class="text-sky-300">mail-ask Google: What did they write?</span> Note: Live Gmail API access requires an external backend/OAuth bridge when outside this session.
+            Enter any cybersecurity CLI command (e.g. <span class="text-sky-300">tcpdump -i eth0 port 443</span>) or ask for an in-depth explanation of any Pokémon or Yu-Gi-Oh! card in English or Arabic.
           </p>
         </div>
       </div>
@@ -493,7 +358,7 @@
               id="terminalInput"
               type="text"
               autocomplete="off"
-              placeholder="Run ascii, mail-search, mail-from, mail-summarize, mail-ask, or CLI query..."
+              placeholder="Run security command or ask about a card..."
               class="w-full rounded-xl border border-slate-800 bg-[#121826] py-3 pl-8 pr-4 font-mono text-xs text-slate-100 placeholder-slate-500 transition focus:border-emerald-500/60 focus:outline-none sm:text-sm"
             />
           </div>
@@ -937,444 +802,6 @@
     ];
 
     /**
-     * Complete 128-Entry English ASCII Table (Decimal 0–127)
-     * Each entry provides decimal, hex (0x00–0x7F), 7-bit/8-bit binary, standard mnemonic,
-     * printable glyph (or control notation), English description, and category.
-     */
-    const ASCII_CONTROL_META = {
-      0:  { mnemonic: "NUL", glyph: "␀", desc: "Null character (string terminator / zero byte)" },
-      1:  { mnemonic: "SOH", glyph: "␁", desc: "Start of Heading (frame/header boundary marker)" },
-      2:  { mnemonic: "STX", glyph: "␂", desc: "Start of Text (payload beginning delimiter)" },
-      3:  { mnemonic: "ETX", glyph: "␃", desc: "End of Text (payload termination marker; Ctrl+C)" },
-      4:  { mnemonic: "EOT", glyph: "␄", desc: "End of Transmission (stream completion; Ctrl+D)" },
-      5:  { mnemonic: "ENQ", glyph: "␅", desc: "Enquiry (remote station/session identifier request)" },
-      6:  { mnemonic: "ACK", glyph: "␆", desc: "Acknowledge (positive protocol response)" },
-      7:  { mnemonic: "BEL", glyph: "␇", desc: "Bell (audible or terminal alert signal)" },
-      8:  { mnemonic: "BS",  glyph: "␈", desc: "Backspace (cursor step back / overwrite artifact)" },
-      9:  { mnemonic: "HT",  glyph: "␉", desc: "Horizontal Tab (columnar alignment / TSV delimiter)" },
-      10: { mnemonic: "LF",  glyph: "␊", desc: "Line Feed (newline / Unix record terminator)" },
-      11: { mnemonic: "VT",  glyph: "␋", desc: "Vertical Tab (vertical spacing control)" },
-      12: { mnemonic: "FF",  glyph: "␌", desc: "Form Feed (page break / buffer flush marker)" },
-      13: { mnemonic: "CR",  glyph: "␍", desc: "Carriage Return (return to line start / CRLF)" },
-      14: { mnemonic: "SO",  glyph: "␎", desc: "Shift Out (switch to alternate character set)" },
-      15: { mnemonic: "SI",  glyph: "␏", desc: "Shift In (return to standard character set)" },
-      16: { mnemonic: "DLE", glyph: "␐", desc: "Data Link Escape (byte-stuffing escape prefix)" },
-      17: { mnemonic: "DC1", glyph: "␑", desc: "Device Control 1 / XON (resume transmission)" },
-      18: { mnemonic: "DC2", glyph: "␒", desc: "Device Control 2 (auxiliary device control)" },
-      19: { mnemonic: "DC3", glyph: "␓", desc: "Device Control 3 / XOFF (pause transmission)" },
-      20: { mnemonic: "DC4", glyph: "␔", desc: "Device Control 4 (auxiliary release control)" },
-      21: { mnemonic: "NAK", glyph: "␕", desc: "Negative Acknowledge (frame rejection / retry)" },
-      22: { mnemonic: "SYN", glyph: "␖", desc: "Synchronous Idle (byte synchronization framing)" },
-      23: { mnemonic: "ETB", glyph: "␗", desc: "End of Transmission Block (chunk boundary)" },
-      24: { mnemonic: "CAN", glyph: "␘", desc: "Cancel (discard partial or invalid sequence)" },
-      25: { mnemonic: "EM",  glyph: "␙", desc: "End of Medium (end of data storage/stream)" },
-      26: { mnemonic: "SUB", glyph: "␚", desc: "Substitute (replacement for invalid byte; Ctrl+Z)" },
-      27: { mnemonic: "ESC", glyph: "␛", desc: "Escape (control/ANSI CSI sequence initiator)" },
-      28: { mnemonic: "FS",  glyph: "␜", desc: "File Separator (hierarchical file record delimiter)" },
-      29: { mnemonic: "GS",  glyph: "␝", desc: "Group Separator (structured data group delimiter)" },
-      30: { mnemonic: "RS",  glyph: "␞", desc: "Record Separator (record boundary delimiter)" },
-      31: { mnemonic: "US",  glyph: "␟", desc: "Unit Separator (atomic field/unit delimiter)" }
-    };
-
-    const ASCII_PUNCT_DESC = {
-      32: "Space (word separator / whitespace token)",
-      33: "Exclamation Mark (logical negation / bang operator)",
-      34: "Double Quotation Mark (string literal / attribute delimiter)",
-      35: "Number Sign / Hash (comment prefix / anchor)",
-      36: "Dollar Sign (variable / shell expansion / regex end)",
-      37: "Percent Sign (modulo / URL percent-encoding prefix)",
-      38: "Ampersand (bitwise AND / logical AND / background job)",
-      39: "Apostrophe / Single Quote (literal string / character quote)",
-      40: "Left Parenthesis (grouping / function call open)",
-      41: "Right Parenthesis (grouping / function call close)",
-      42: "Asterisk (wildcard / pointer / multiplication)",
-      43: "Plus Sign (addition / concatenation / flag prefix)",
-      44: "Comma (CSV delimiter / argument separator)",
-      45: "Hyphen-Minus (CLI option dash / subtraction / range)",
-      46: "Period / Dot (member access / relative path / decimal)",
-      47: "Slash / Forward Slash (path separator / division / regex)",
-      58: "Colon (key-value / port / namespace separator)",
-      59: "Semicolon (statement terminator / command chain)",
-      60: "Less-Than Sign (input redirect / tag open / comparison)",
-      61: "Equals Sign (assignment / query parameter / comparison)",
-      62: "Greater-Than Sign (output redirect / tag close / comparison)",
-      63: "Question Mark (query string / single-char wildcard)",
-      64: "Commercial At (user@host / decorator / annotation)",
-      91: "Left Square Bracket (array index / character class open)",
-      92: "Backslash (escape character / Windows path separator)",
-      93: "Right Square Bracket (array index / character class close)",
-      94: "Caret (bitwise XOR / regex start / control notation)",
-      95: "Underscore (identifier connector / snake_case)",
-      96: "Grave Accent / Backtick (command substitution / code fence)",
-      123: "Left Curly Brace (block / object / template open)",
-      124: "Vertical Bar / Pipe (bitwise OR / shell pipeline)",
-      125: "Right Curly Brace (block / object / template close)",
-      126: "Tilde (home directory / bitwise NOT / approximation)"
-    };
-
-    function classifyAsciiCategory(dec) {
-      if (dec >= 0 && dec <= 15) return "Control (0–15)";
-      if (dec >= 16 && dec <= 31) return "Control DLE–US (16–31)";
-      if ((dec >= 32 && dec <= 47) || (dec >= 58 && dec <= 64) || (dec >= 91 && dec <= 96) || (dec >= 123 && dec <= 126)) {
-        return "Punctuation & Symbols";
-      }
-      if (dec >= 48 && dec <= 57) return "Digits (48–57)";
-      if (dec >= 65 && dec <= 90) return "Uppercase Letters (65–90)";
-      if (dec >= 97 && dec <= 122) return "Lowercase Letters (97–122)";
-      return "DEL (127)";
-    }
-
-    const ASCII_TABLE = Array.from({ length: 128 }, (_, dec) => {
-      const hex = "0x" + dec.toString(16).toUpperCase().padStart(2, "0");
-      const bin7 = dec.toString(2).padStart(7, "0");
-      const bin8 = dec.toString(2).padStart(8, "0");
-      const category = classifyAsciiCategory(dec);
-
-      if (dec <= 31) {
-        const meta = ASCII_CONTROL_META[dec];
-        return {
-          dec,
-          hex,
-          bin7,
-          bin8,
-          mnemonic: meta.mnemonic,
-          glyph: meta.glyph,
-          printable: false,
-          description: meta.desc,
-          category
-        };
-      }
-      if (dec === 127) {
-        return {
-          dec,
-          hex,
-          bin7,
-          bin8,
-          mnemonic: "DEL",
-          glyph: "␡",
-          printable: false,
-          description: "Delete (erase / rubout control byte)",
-          category
-        };
-      }
-      const ch = String.fromCharCode(dec);
-      if (dec >= 48 && dec <= 57) {
-        return {
-          dec,
-          hex,
-          bin7,
-          bin8,
-          mnemonic: `DIGIT_${ch}`,
-          glyph: ch,
-          printable: true,
-          description: `ASCII decimal digit '${ch}' (numeric character)`,
-          category
-        };
-      }
-      if (dec >= 65 && dec <= 90) {
-        return {
-          dec,
-          hex,
-          bin7,
-          bin8,
-          mnemonic: `UPPER_${ch}`,
-          glyph: ch,
-          printable: true,
-          description: `Uppercase Latin letter '${ch}'`,
-          category
-        };
-      }
-      if (dec >= 97 && dec <= 122) {
-        return {
-          dec,
-          hex,
-          bin7,
-          bin8,
-          mnemonic: `LOWER_${ch}`,
-          glyph: ch,
-          printable: true,
-          description: `Lowercase Latin letter '${ch}'`,
-          category
-        };
-      }
-      return {
-        dec,
-        hex,
-        bin7,
-        bin8,
-        mnemonic: `SYM_${dec}`,
-        glyph: ch,
-        printable: true,
-        description: ASCII_PUNCT_DESC[dec] || `Printable symbol '${ch}'`,
-        category
-      };
-    });
-
-    /**
-     * Explicit ASCII-to-Card Tactical Mappings for Offensive (Pokémon) and Defensive (Yu-Gi-Oh!) units
-     */
-    const CARD_ASCII_MAPPINGS = {
-      // Offensive (Pokémon)
-      "PHOENIX.EXE": {
-        codes: [13, 10, 33, 45],
-        focus: "CR (0x0D), LF (0x0A), '!' (0x21), '-' (0x2D)",
-        tactic: "Simulates rapid line-ending and CLI flag stress inputs to test parser responsiveness and timeout recovery."
-      },
-      "INFERNO": {
-        codes: [42, 36, 10, 127],
-        focus: "'*' (0x2A), '$' (0x24), LF (0x0A), DEL (0x7F)",
-        tactic: "Models sustained high-volume token and wildcard load sequences to evaluate throughput stability."
-      },
-      "EVOLUTION": {
-        codes: [65, 97, 48, 43],
-        focus: "'A' (0x41), 'a' (0x61), '0' (0x30), '+' (0x2B)",
-        tactic: "Cycles through uppercase, lowercase, and numeric byte classes to test adaptive input handling."
-      },
-      "PHANTOM": {
-        codes: [0, 27, 28, 31],
-        focus: "NUL (0x00), ESC (0x1B), FS (0x1C), US (0x1F)",
-        tactic: "Examines how telemetry pipelines handle null bytes, escape sequences, and FS–US (0x1C–0x1F) delimiters."
-      },
-      "OVERDRIVE": {
-        codes: [16, 17, 19, 13],
-        focus: "DLE (0x10), XON/DC1 (0x11), XOFF/DC3 (0x13), CR (0x0D)",
-        tactic: "Tests rapid flow-control and framing transitions under burst simulation conditions."
-      },
-      "DEEPFLOOD": {
-        codes: [10, 44, 59, 124],
-        focus: "LF (0x0A), ',' (0x2C), ';' (0x3B), '|' (0x7C)",
-        tactic: "Simulates high-rate stream delimiters and record boundaries to measure queue and buffer resilience."
-      },
-      "OVERMIND": {
-        codes: [30, 31, 61, 38],
-        focus: "RS (0x1E), US (0x1F), '=' (0x3D), '&' (0x26)",
-        tactic: "Analyzes structured field separators and parameter delimiters to predict parsing edge cases."
-      },
-      "SHELLBYTE": {
-        codes: [96, 36, 47, 45],
-        focus: "'`' (0x60), '$' (0x24), '/' (0x2F), '-' (0x2D)",
-        tactic: "Models lightweight reconnaissance syntax and path/flag probes in authorized test environments."
-      },
-      "BLUEVECTOR": {
-        codes: [47, 58, 63, 35],
-        focus: "'/' (0x2F), ':' (0x3A), '?' (0x3F), '#' (0x23)",
-        tactic: "Traces routing, scheme, query, and fragment delimiters across request handling paths."
-      },
-      "WATERWALL": {
-        codes: [60, 62, 34, 39],
-        focus: "'<' (0x3C), '>' (0x3E), '\"' (0x22), '\\'' (0x27)",
-        tactic: "Applies graduated markup and quote characters to verify output encoding and context boundaries."
-      },
-      "DARKTRACE": {
-        codes: [22, 23, 8, 127],
-        focus: "SYN (0x16), ETB (0x17), BS (0x08), DEL (0x7F)",
-        tactic: "Tracks synchronization markers, block ends, and backspace/delete edits across audit trails."
-      },
-      "TIDALGUARD": {
-        codes: [29, 30, 10, 13],
-        focus: "GS (0x1D), RS (0x1E), LF (0x0A), CR (0x0D)",
-        tactic: "Evaluates sustained record-stream integrity under continuous boundary framing."
-      },
-      "TRACEBYTE": {
-        codes: [7, 21, 24, 26],
-        focus: "BEL (0x07), NAK (0x15), CAN (0x18), SUB (0x1A)",
-        tactic: "Monitors alert signals, negative acknowledgements, and cancelled/substituted control bytes."
-      },
-
-      // Defensive (Yu-Gi-Oh!)
-      "WHITEOUT": {
-        codes: [0, 10, 13, 127],
-        focus: "NUL (0x00), LF (0x0A), CR (0x0D), DEL (0x7F)",
-        tactic: "Enforces strict byte-level integrity checks and canonical line-ending normalization across core systems."
-      },
-      "SHADOWCRYPT": {
-        codes: [27, 16, 92, 37],
-        focus: "ESC (0x1B), DLE (0x10), '\\\\' (0x5C), '%' (0x25)",
-        tactic: "Inspects escape prefixes and encoding markers before decoding or passing data to downstream layers."
-      },
-      "CODESLASH": {
-        codes: [60, 62, 38, 59],
-        focus: "'<' (0x3C), '>' (0x3E), '&' (0x26), ';' (0x3B)",
-        tactic: "Intercepts and safely escapes or contextualizes delimiter symbols at parser and template boundaries."
-      },
-      "CLEANROOM": {
-        codes: [12, 24, 26, 127],
-        focus: "FF (0x0C), CAN (0x18), SUB (0x1A), DEL (0x7F)",
-        tactic: "Purges stray control bytes, resets partial buffers, and sanitizes test artifacts after simulations."
-      },
-      "NULLSTATE": {
-        codes: [0, 28, 29, 30, 31],
-        focus: "NUL (0x00), FS–US (0x1C–0x1F)",
-        tactic: "Strips or rejects unexpected NUL and FS–US (0x1C–0x1F) control separators so parsers stay in a known state."
-      },
-      "CRYPTODRAGON": {
-        codes: [48, 65, 97, 43],
-        focus: "'0'–'9' (0x30–0x39), 'A'–'Z' (0x41–0x5A), 'a'–'z' (0x61–0x7A), '+' (0x2B)",
-        tactic: "Validates constrained printable alphabets and structured token formats protecting sensitive data."
-      },
-      "ZERO FORTRESS": {
-        codes: [1, 2, 3, 4],
-        focus: "SOH (0x01), STX (0x02), ETX (0x03), EOT (0x04)",
-        tactic: "Guards frame entry and exit boundaries to ensure every transmission starts and ends cleanly."
-      },
-      "CACHEVAULT": {
-        codes: [17, 19, 23, 58],
-        focus: "XON/DC1 (0x11), XOFF/DC3 (0x13), ETB (0x17), ':' (0x3A)",
-        tactic: "Regulates buffered reads, flow control, and block retention without leaking unvalidated bytes."
-      },
-      "NIGHTSTALKER": {
-        codes: [14, 15, 27, 126],
-        focus: "SO (0x0E), SI (0x0F), ESC (0x1B), '~' (0x7E)",
-        tactic: "Detects charset shifts, escape sequences, and unusual symbol distributions in off-hours logs."
-      },
-      "GODMODE": {
-        codes: [24, 25, 3, 27],
-        focus: "CAN (0x18), EM (0x19), ETX (0x03), ESC (0x1B)",
-        tactic: "Triggers immediate abort, stream halt, and safe fallback states during simulation emergencies."
-      },
-      "TITANCORE": {
-        codes: [91, 93, 123, 125],
-        focus: "'[' (0x5B), ']' (0x5D), '{' (0x7B), '}' (0x7D)",
-        tactic: "Enforces balanced structural brackets and braces across multi-layered configuration and data schemas."
-      },
-      "VULNEREX": {
-        codes: [32, 9, 34, 39],
-        focus: "SP (0x20), HT (0x09), '\"' (0x22), '\\'' (0x27)",
-        tactic: "Tests whitespace and quote boundary enforcement across input validators and parsers."
-      },
-      "IRONSTACK": {
-        codes: [10, 13, 31, 46],
-        focus: "LF (0x0A), CR (0x0D), US (0x1F), '.' (0x2E)",
-        tactic: "Hardens infrastructure parsers against malformed line endings, unit delimiters, and path/field edge cases."
-      }
-    };
-
-    function getAsciiEntriesForCard(unit) {
-      const mapping = CARD_ASCII_MAPPINGS[unit.codename];
-      if (!mapping) return [];
-      return mapping.codes
-        .map((code) => ASCII_TABLE[code])
-        .filter(Boolean);
-    }
-
-    function getCardsMappedToAscii(dec) {
-      return DATABASE.filter((unit) => {
-        const mapping = CARD_ASCII_MAPPINGS[unit.codename];
-        return mapping && mapping.codes.includes(dec);
-      });
-    }
-
-    function buildAsciiTableManifest() {
-      return ASCII_TABLE.map(
-        (e) =>
-          `${e.dec} (${e.hex}, ${e.bin7}) [${e.mnemonic}] glyph=${JSON.stringify(e.glyph)} cat="${e.category}": ${e.description}`
-      ).join("\n");
-    }
-
-    function buildCardAsciiMappingManifest() {
-      return DATABASE.map((u) => {
-        const m = CARD_ASCII_MAPPINGS[u.codename];
-        const codeList = m
-          ? m.codes.map((c) => `${c}(${ASCII_TABLE[c].hex}:${ASCII_TABLE[c].mnemonic})`).join(", ")
-          : "N/A";
-        return `[#${u.index}] ${u.name} (${u.codename}, ${u.role}) -> Codes: ${codeList} | Focus: ${m ? m.focus : ""} | Tactic: ${m ? m.tactic : u.description}`;
-      }).join("\n");
-    }
-
-    /**
-     * Loaded Inbox Snapshot Messages for Interactive Search, Summarization & Q&A
-     * Note: Live Gmail API access requires a backend/OAuth bridge outside this session.
-     */
-    const INBOX_MESSAGES = [
-      {
-        id: "MSG-01",
-        date: "2026-12-03",
-        sender: "Google",
-        fromAddress: "no-reply@google.com",
-        subject: "Updates to privacy, history, and personalization across Google Search & Play",
-        category: "Privacy & Account",
-        body: "Notification regarding updates to privacy, history, and personalization controls across Google Search services (such as Maps, Translate, and News) and Google Play, separating them from Web & App Activity and adding controls for media retention and AI model training."
-      },
-      {
-        id: "MSG-02",
-        date: "2026-12-03",
-        sender: "Artlist",
-        fromAddress: "hello@artlist.io",
-        subject: "Introducing Artlist Agent for brand-aligned creative campaigns",
-        category: "Promo / Creative AI",
-        body: "Promotional announcement for Artlist Agent to generate multi-format creative campaigns (images, video, audio, and 3D assets) tailored to a brand identity."
-      },
-      {
-        id: "MSG-03",
-        date: "2026-11-22",
-        sender: "Google Gemini",
-        fromAddress: "gemini-noreply@google.com",
-        subject: "Update to Keep Activity settings in Gemini Apps",
-        category: "Gemini Privacy",
-        body: "Notice splitting the Keep Activity setting in Gemini Apps into two independent options: how long chat history is retained, and whether conversation content can be used to improve AI models."
-      },
-      {
-        id: "MSG-04",
-        date: "2026-11-14",
-        sender: "Google",
-        fromAddress: "gemini-policy@google.com",
-        subject: "Policy use alert: Gemini usage policy notice (Phishing / deceptive content)",
-        category: "Security / Policy Alert",
-        body: "Alert regarding usage policy enforcement on Gemini related to content associated with phishing or deceptive lures. Access has not yet been restricted, though repeated policy violations may result in feature or service restrictions."
-      },
-      {
-        id: "MSG-05",
-        date: "2026-11-14",
-        sender: "Google",
-        fromAddress: "policy-support@google.com",
-        subject: "Follow-up notice: Gemini usage policy & account safeguards",
-        category: "Security / Policy Alert",
-        body: "Second policy notice reiterating Gemini usage standards against phishing and social engineering material, recommending review of automated workflows and prompts."
-      },
-      {
-        id: "MSG-06",
-        date: "2026-11-28",
-        sender: "Artlist",
-        fromAddress: "deals@artlist.io",
-        subject: "Cyber Monday & Black Friday creative subscription offers",
-        category: "Promo / Billing",
-        body: "Seasonal promotional offers from Artlist covering Cyber Monday and Black Friday discounts on AI and stock creative plans."
-      }
-    ];
-
-    function searchInboxMessages(queryStr, senderOnly = false) {
-      const q = (queryStr || "").trim().toLowerCase();
-      if (!q) return [...INBOX_MESSAGES];
-      return INBOX_MESSAGES.filter((msg) => {
-        if (senderOnly) {
-          return (
-            msg.sender.toLowerCase().includes(q) ||
-            msg.fromAddress.toLowerCase().includes(q)
-          );
-        }
-        return (
-          msg.sender.toLowerCase().includes(q) ||
-          msg.fromAddress.toLowerCase().includes(q) ||
-          msg.subject.toLowerCase().includes(q) ||
-          msg.category.toLowerCase().includes(q) ||
-          msg.body.toLowerCase().includes(q) ||
-          msg.date.includes(q) ||
-          msg.id.toLowerCase().includes(q)
-        );
-      });
-    }
-
-    function formatInboxContextForAi(messages) {
-      if (!messages.length) return "No matching inbox messages found.";
-      return messages
-        .map(
-          (m) =>
-            `[${m.id} | ${m.date}] From: ${m.sender} <${m.fromAddress}> | Subject: ${m.subject} | Category: ${m.category}\nBody: ${m.body}`
-        )
-        .join("\n---\n");
-    }
-
-    /**
      * Generates a sleek SVG holographic fallback data-URI if an external artwork image is blocked or offline
      */
     function createCyberFallbackDataUri(unit) {
@@ -1413,11 +840,6 @@
     let currentFilter = "ALL";
     let searchQuery = "";
     let activeModalUnit = null;
-    let asciiInspectorOpen = false;
-    let mailInspectorOpen = false;
-    let activeAsciiRange = "all";
-    let asciiInspectorSearch = "";
-    let mailInspectorSearch = "";
 
     // DOM Elements
     const offensiveGrid = document.getElementById("offensiveGrid");
@@ -1444,18 +866,6 @@
     const aiDrawerPanel = document.getElementById("aiDrawerPanel");
     const openAiDrawerBtn = document.getElementById("openAiDrawerBtn");
     const closeAiDrawerBtn = document.getElementById("closeAiDrawerBtn");
-    const toggleAsciiInspectorBtn = document.getElementById("toggleAsciiInspectorBtn");
-    const asciiInspectorPanel = document.getElementById("asciiInspectorPanel");
-    const asciiInspectorFilter = document.getElementById("asciiInspectorFilter");
-    const asciiInspectorList = document.getElementById("asciiInspectorList");
-    const asciiRangeBtns = document.querySelectorAll(".ascii-range-btn");
-    const toggleMailInspectorBtn = document.getElementById("toggleMailInspectorBtn");
-    const mailInspectorPanel = document.getElementById("mailInspectorPanel");
-    const mailInspectorFilter = document.getElementById("mailInspectorFilter");
-    const mailInspectorQuestion = document.getElementById("mailInspectorQuestion");
-    const mailInspectorList = document.getElementById("mailInspectorList");
-    const mailSummarizeAllBtn = document.getElementById("mailSummarizeAllBtn");
-    const mailAddCustomBtn = document.getElementById("mailAddCustomBtn");
     const clearTerminalBtn = document.getElementById("clearTerminalBtn");
     const terminalStream = document.getElementById("terminalStream");
     const terminalForm = document.getElementById("terminalForm");
@@ -1747,191 +1157,6 @@
     });
 
     /**
-     * Optional Toggleable ASCII Reference Inspector (Closed by Default)
-     */
-    function renderAsciiInspectorList() {
-      const q = asciiInspectorSearch.trim().toLowerCase();
-
-      const filtered = ASCII_TABLE.filter((entry) => {
-        let matchesRange = true;
-        if (activeAsciiRange === "control") matchesRange = entry.dec >= 0 && entry.dec <= 31;
-        else if (activeAsciiRange === "ext-ctrl") matchesRange = entry.dec >= 16 && entry.dec <= 31;
-        else if (activeAsciiRange === "symbols") matchesRange = entry.category === "Punctuation & Symbols";
-        else if (activeAsciiRange === "digits") matchesRange = entry.dec >= 48 && entry.dec <= 57;
-        else if (activeAsciiRange === "alpha") matchesRange = (entry.dec >= 65 && entry.dec <= 90) || (entry.dec >= 97 && entry.dec <= 122);
-        else if (activeAsciiRange === "del") matchesRange = entry.dec === 127;
-
-        const matchesSearch =
-          !q ||
-          String(entry.dec) === q ||
-          String(entry.dec).includes(q) ||
-          entry.hex.toLowerCase().includes(q) ||
-          entry.bin7.includes(q) ||
-          entry.mnemonic.toLowerCase().includes(q) ||
-          entry.glyph.toLowerCase().includes(q) ||
-          entry.description.toLowerCase().includes(q) ||
-          entry.category.toLowerCase().includes(q);
-
-        return matchesRange && matchesSearch;
-      });
-
-      if (filtered.length === 0) {
-        asciiInspectorList.innerHTML = `<div class="p-3 text-center text-slate-500">No ASCII entries match the current filter.</div>`;
-        return;
-      }
-
-      asciiInspectorList.innerHTML = "";
-      filtered.forEach((entry) => {
-        const row = document.createElement("button");
-        row.type = "button";
-        row.className = "flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left transition hover:bg-slate-800/80";
-        row.innerHTML = `
-          <div class="flex min-w-0 items-center gap-2.5">
-            <span class="w-8 shrink-0 text-slate-400">${entry.dec}</span>
-            <span class="w-11 shrink-0 text-cyan-300">${entry.hex}</span>
-            <span class="hidden w-16 shrink-0 text-[11px] text-slate-500 sm:inline">${entry.bin7}</span>
-            <span class="w-16 shrink-0 font-semibold text-amber-300">${escapeHtml(entry.mnemonic)}</span>
-            <span class="w-6 shrink-0 text-center text-white">${escapeHtml(entry.glyph)}</span>
-            <span class="truncate text-slate-300">${escapeHtml(entry.description)}</span>
-          </div>
-          <span class="shrink-0 rounded bg-slate-900 px-1.5 py-0.5 text-[10px] text-slate-400">${escapeHtml(entry.category)}</span>
-        `;
-        row.addEventListener("click", () => {
-          const cmd = `ascii ${entry.dec}`;
-          terminalInput.value = cmd;
-          executeTerminalQuery(cmd);
-        });
-        asciiInspectorList.appendChild(row);
-      });
-    }
-
-    function toggleAsciiInspector(forceState) {
-      asciiInspectorOpen = typeof forceState === "boolean" ? forceState : !asciiInspectorOpen;
-      toggleAsciiInspectorBtn.setAttribute("aria-expanded", String(asciiInspectorOpen));
-      asciiInspectorPanel.classList.toggle("hidden", !asciiInspectorOpen);
-      if (asciiInspectorOpen) {
-        if (mailInspectorOpen) toggleMailInspector(false);
-        renderAsciiInspectorList();
-      }
-    }
-
-    toggleAsciiInspectorBtn.addEventListener("click", () => toggleAsciiInspector());
-
-    /**
-     * Optional Toggleable Email & Inbox Inspector (Closed by Default)
-     */
-    function renderMailInspectorList() {
-      const matches = searchInboxMessages(mailInspectorSearch, false);
-      if (!matches.length) {
-        mailInspectorList.innerHTML = `<div class="p-3 text-center text-slate-500">No loaded inbox messages match "${escapeHtml(mailInspectorSearch)}".</div>`;
-        return;
-      }
-
-      mailInspectorList.innerHTML = "";
-      matches.forEach((msg) => {
-        const card = document.createElement("div");
-        card.className = "rounded-lg border border-slate-800 bg-[#0b0f17]/90 p-2.5";
-        card.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="font-semibold text-amber-300">
-              ${escapeHtml(msg.sender)} <span class="text-slate-500 font-normal">&lt;${escapeHtml(msg.fromAddress)}&gt;</span>
-            </div>
-            <div class="text-[11px] text-slate-400">${escapeHtml(msg.date)} • ${escapeHtml(msg.id)}</div>
-          </div>
-          <div class="mt-1 font-medium text-slate-100">${escapeHtml(msg.subject)}</div>
-          <p class="mt-1 text-[11px] leading-relaxed text-slate-300">${escapeHtml(msg.body)}</p>
-          <div class="mt-2 flex flex-wrap gap-1.5">
-            <button type="button" data-action="summarize" data-id="${escapeHtml(msg.id)}" class="mail-item-btn rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] text-emerald-300 hover:bg-emerald-500/20">
-              Summarize
-            </button>
-            <button type="button" data-action="ask" data-id="${escapeHtml(msg.id)}" class="mail-item-btn rounded border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[11px] text-sky-300 hover:bg-sky-500/20">
-              Ask About Email
-            </button>
-          </div>
-        `;
-
-        card.querySelectorAll(".mail-item-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const action = btn.dataset.action;
-            const customQ = (mailInspectorQuestion.value || "").trim();
-            if (action === "summarize") {
-              executeTerminalQuery(`mail-summarize ${msg.sender} ${msg.id}`);
-            } else {
-              const qText = customQ || `What did ${msg.sender} write in "${msg.subject}"?`;
-              executeTerminalQuery(`mail-ask ${msg.sender}: ${qText}`);
-            }
-          });
-        });
-
-        mailInspectorList.appendChild(card);
-      });
-    }
-
-    function toggleMailInspector(forceState) {
-      mailInspectorOpen = typeof forceState === "boolean" ? forceState : !mailInspectorOpen;
-      toggleMailInspectorBtn.setAttribute("aria-expanded", String(mailInspectorOpen));
-      mailInspectorPanel.classList.toggle("hidden", !mailInspectorOpen);
-      if (mailInspectorOpen) {
-        if (asciiInspectorOpen) toggleAsciiInspector(false);
-        renderMailInspectorList();
-      }
-    }
-
-    toggleMailInspectorBtn.addEventListener("click", () => toggleMailInspector());
-
-    mailInspectorFilter.addEventListener("input", (e) => {
-      mailInspectorSearch = e.target.value;
-      renderMailInspectorList();
-    });
-
-    mailSummarizeAllBtn.addEventListener("click", () => {
-      const target = (mailInspectorSearch || "").trim() || "all";
-      const qText = (mailInspectorQuestion.value || "").trim();
-      if (qText) {
-        executeTerminalQuery(`mail-ask ${target}: ${qText}`);
-      } else {
-        executeTerminalQuery(`mail-summarize ${target}`);
-      }
-    });
-
-    mailAddCustomBtn.addEventListener("click", () => {
-      const nextIdx = INBOX_MESSAGES.length + 1;
-      INBOX_MESSAGES.unshift({
-        id: `MSG-0${nextIdx}`,
-        date: "2026-12-07",
-        sender: "Security Lab",
-        fromAddress: "lab@cyberdb.local",
-        subject: "Authorized parser & ASCII delimiter audit log summary",
-        category: "Security Audit",
-        body: "Completed authorized sandbox audit checking NUL (0x00), ESC (0x1B), and FS-US (0x1C-0x1F) control delimiters across test parsers; all defensive rules verified."
-      });
-      renderMailInspectorList();
-      appendAiOutput(
-        `Loaded sample email \`MSG-0${nextIdx}\` from **Security Lab** into the session inbox snapshot. Run \`mail-from Security Lab\` or \`mail-summarize Security Lab\` to inspect it.`,
-        false,
-        "[MAIL SNAPSHOT // LOCAL]"
-      );
-    });
-
-    asciiRangeBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeAsciiRange = btn.dataset.asciiRange;
-        asciiRangeBtns.forEach((b) => {
-          b.classList.remove("border-cyan-500/40", "bg-cyan-500/15", "text-cyan-200");
-          b.classList.add("border-slate-800", "bg-[#121826]", "text-slate-300");
-        });
-        btn.classList.remove("border-slate-800", "bg-[#121826]", "text-slate-300");
-        btn.classList.add("border-cyan-500/40", "bg-cyan-500/15", "text-cyan-200");
-        renderAsciiInspectorList();
-      });
-    });
-
-    asciiInspectorFilter.addEventListener("input", (e) => {
-      asciiInspectorSearch = e.target.value;
-      renderAsciiInspectorList();
-    });
-
-    /**
      * AI Slide-Over Drawer Controls
      */
     function openAiDrawer() {
@@ -1961,7 +1186,7 @@
           <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">
             Terminal Cleared // Ready
           </div>
-          <p class="mt-1 text-xs text-slate-400">Run ascii &lt;0-127&gt;, ascii-table [range], ascii-map &lt;UNIT&gt;, or ask the AI analyst.</p>
+          <p class="mt-1 text-xs text-slate-400">Awaiting security command or unit query...</p>
         </div>
       `;
     });
@@ -1983,199 +1208,18 @@
 
     function triggerUnitDeepDive(unit) {
       openAiDrawer();
-      const cmd = `ascii-map ${unit.codename}`;
+      const cmd = `explain ${unit.codename} (${unit.name})`;
       terminalInput.value = cmd;
       executeTerminalQuery(cmd);
     }
 
     function escapeHtml(str) {
-      return String(str)
+      return str
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#039;");
-    }
-
-    /**
-     * Local Deterministic ASCII & Card-Mapping Command Handler
-     * Supports:
-     * - ascii <0-127 | 0x00-0x7F | single char | mnemonic>
-     * - ascii-table [all | 0-31 | 16-31 | symbols | digits | alpha | del | start-end]
-     * - ascii-map <CODENAME | NAME>
-     */
-    function tryHandleLocalAsciiCommand(rawQuery) {
-      const trimmed = rawQuery.trim();
-      const lower = trimmed.toLowerCase();
-
-      // 0. mail-search <query> and mail-from <sender> (deterministic local inbox lookup)
-      if (lower.startsWith("mail-search ") || lower === "mail-search") {
-        const q = trimmed.slice("mail-search".length).trim();
-        const hits = searchInboxMessages(q, false);
-        if (!hits.length) {
-          return `No loaded inbox messages matched query "${escapeHtml(q)}". Note: Live Gmail API access requires an external backend/OAuth bridge outside this session.`;
-        }
-        const rows = hits.map(
-          (m) => `- **[${m.id} | ${m.date}] ${m.sender}** (\`${m.fromAddress}\`) — *${m.subject}*: ${m.body}`
-        );
-        return [
-          `## INBOX SEARCH RESULTS // Query: "${escapeHtml(q || "ALL")}" (${hits.length} matched)`,
-          `> *Note: Live Gmail API access requires an external backend/OAuth bridge outside this session. Searching current loaded inbox snapshot.*`,
-          ...rows
-        ].join("\n");
-      }
-
-      if (lower.startsWith("mail-from ") || lower === "mail-from") {
-        const sender = trimmed.slice("mail-from".length).trim();
-        const hits = searchInboxMessages(sender, true);
-        if (!hits.length) {
-          return `No loaded inbox messages found from sender "${escapeHtml(sender)}". Note: Live Gmail API access requires an external backend/OAuth bridge outside this session.`;
-        }
-        const rows = hits.map(
-          (m) => `- **[${m.date} | ${m.id}] Subject:** ${m.subject}\n  - **What they wrote:** ${m.body}`
-        );
-        return [
-          `## SENDER INBOX LOG // From: "${escapeHtml(sender)}" (${hits.length} messages)`,
-          `> *Note: Live Gmail API access requires an external backend/OAuth bridge outside this session. Showing loaded session snapshot.*`,
-          ...rows,
-          `- Tip: Run \`mail-summarize ${escapeHtml(sender)}\` or \`mail-ask ${escapeHtml(sender)}: <your question>\` for an AI synthesis.`
-        ].join("\n");
-      }
-
-      // 1. ascii-table [range]
-      if (lower === "ascii-table" || lower.startsWith("ascii-table ")) {
-        const arg = lower.replace(/^ascii-table\s*/, "").trim() || "all";
-        let entries = ASCII_TABLE;
-        let label = "Full English ASCII Table (0–127)";
-
-        const rangeMatch = arg.match(/^(\d{1,3})\s*[-–]\s*(\d{1,3})$/);
-        if (rangeMatch) {
-          const start = Math.max(0, Math.min(127, parseInt(rangeMatch[1], 10)));
-          const end = Math.max(0, Math.min(127, parseInt(rangeMatch[2], 10)));
-          const lo = Math.min(start, end);
-          const hi = Math.max(start, end);
-          entries = ASCII_TABLE.filter((e) => e.dec >= lo && e.dec <= hi);
-          label = `ASCII Range ${lo}–${hi} (0x${lo.toString(16).toUpperCase().padStart(2, "0")}–0x${hi.toString(16).toUpperCase().padStart(2, "0")})`;
-        } else if (arg === "0-31" || arg === "ctrl" || arg === "control") {
-          entries = ASCII_TABLE.filter((e) => e.dec >= 0 && e.dec <= 31);
-          label = "ASCII Control Characters (0–31 / 0x00–0x1F)";
-        } else if (arg === "16-31" || arg === "dle-us" || arg === "ext-ctrl") {
-          entries = ASCII_TABLE.filter((e) => e.dec >= 16 && e.dec <= 31);
-          label = "ASCII Control Range 16–31 (DLE 0x10 through US 0x1F)";
-        } else if (arg === "symbols" || arg === "punct") {
-          entries = ASCII_TABLE.filter((e) => e.category === "Punctuation & Symbols");
-          label = "ASCII Punctuation & Printable Symbols";
-        } else if (arg === "digits" || arg === "0-9") {
-          entries = ASCII_TABLE.filter((e) => e.dec >= 48 && e.dec <= 57);
-          label = "ASCII Digits (48–57 / 0x30–0x39)";
-        } else if (arg === "alpha" || arg === "a-z" || arg === "letters") {
-          entries = ASCII_TABLE.filter((e) => (e.dec >= 65 && e.dec <= 90) || (e.dec >= 97 && e.dec <= 122));
-          label = "ASCII Letters (65–90 A–Z & 97–122 a–z)";
-        } else if (arg === "127" || arg === "del") {
-          entries = ASCII_TABLE.filter((e) => e.dec === 127);
-          label = "ASCII DEL (127 / 0x7F)";
-        }
-
-        const lines = entries.map(
-          (e) =>
-            `${String(e.dec).padStart(3, " ")} | ${e.hex} | ${e.bin7} | ${e.mnemonic.padEnd(8, " ")} | ${e.glyph.padEnd(2, " ")} | ${e.description}`
-        );
-
-        return [
-          `## ${label} (${entries.length} entries)`,
-          `DEC | HEX  | 7-BIT   | MNEMONIC | GL | DESCRIPTION`,
-          "```text",
-          ...lines,
-          "```",
-          "- Use `ascii <0-127|0xHH|char>` for detailed card & byte telemetry, or `ascii-map <CODENAME>` for a unit's ASCII profile."
-        ].join("\n");
-      }
-
-      // 2. ascii-map <CODENAME | NAME>
-      if (lower.startsWith("ascii-map ")) {
-        const target = trimmed.slice("ascii-map ".length).trim().toLowerCase();
-        const unit = DATABASE.find(
-          (u) =>
-            u.codename.toLowerCase() === target ||
-            u.codename.toLowerCase().includes(target) ||
-            u.name.toLowerCase().includes(target)
-        );
-
-        if (!unit) {
-          return `No database unit matched "${escapeHtml(target)}". Try a codename such as \`PHANTOM\`, \`OVERMIND\`, \`CLEANROOM\`, or \`NULLSTATE\`.`;
-        }
-
-        const mapping = CARD_ASCII_MAPPINGS[unit.codename];
-        const linkedEntries = getAsciiEntriesForCard(unit);
-        const entryLines = linkedEntries.map(
-          (e) =>
-            `- **${e.dec} (${e.hex}, bin ${e.bin7}) — \`${e.mnemonic}\` (\`${e.glyph}\`)**: ${e.description}`
-        );
-
-        return [
-          `## ASCII-TO-CARD MAPPING // ${unit.codename} (${unit.name})`,
-          `- **Faction & Role**: ${unit.faction} — **${unit.role}** (#${unit.index})`,
-          `- **Briefing**: ${unit.description}`,
-          `- **Mapped ASCII Bytes**: ${mapping ? mapping.focus : "N/A"}`,
-          `- **Tactical Simulation Role**: ${mapping ? mapping.tactic : unit.description}`,
-          `### Mapped ASCII Byte Entries`,
-          ...(entryLines.length ? entryLines : ["- General ASCII byte set (0–127)"])
-        ].join("\n");
-      }
-
-      // 3. ascii <0-127 | 0x00-0x7F | char | mnemonic>
-      if (lower === "ascii" || lower.startsWith("ascii ")) {
-        const arg = trimmed.slice("ascii".length).trim();
-        if (!arg) {
-          return "Usage: `ascii <0-127 | 0x00-0x7F | char | mnemonic>`, `ascii-table [range]`, or `ascii-map <CODENAME>`.";
-        }
-
-        let found = null;
-        if (/^0x[0-9a-f]{1,2}$/i.test(arg)) {
-          const val = parseInt(arg, 16);
-          if (val >= 0 && val <= 127) found = ASCII_TABLE[val];
-        } else if (/^\d{1,3}$/.test(arg)) {
-          const val = parseInt(arg, 10);
-          if (val >= 0 && val <= 127) found = ASCII_TABLE[val];
-        } else if (arg.length === 1 && arg.charCodeAt(0) <= 127) {
-          found = ASCII_TABLE[arg.charCodeAt(0)];
-        } else {
-          found = ASCII_TABLE.find(
-            (e) =>
-              e.mnemonic.toLowerCase() === arg.toLowerCase() ||
-              e.description.toLowerCase().includes(arg.toLowerCase())
-          );
-        }
-
-        if (!found) {
-          return `ASCII lookup "${escapeHtml(arg)}" out of 0–127 range or not found. Valid range is 0–127 (0x00–0x7F).`;
-        }
-
-        const mappedCards = getCardsMappedToAscii(found.dec);
-        const offenseMatches = mappedCards.filter((u) => u.role === "OFFENSIVE");
-        const defenseMatches = mappedCards.filter((u) => u.role === "DEFENSIVE");
-
-        return [
-          `## ASCII BYTE TELEMETRY // ${found.dec} (${found.hex})`,
-          `- **Decimal**: \`${found.dec}\` | **Hex**: \`${found.hex}\` | **7-Bit Binary**: \`${found.bin7}\` | **8-Bit**: \`${found.bin8}\``,
-          `- **Mnemonic**: \`${found.mnemonic}\` | **Glyph / Symbol**: \`${found.glyph}\` | **Printable**: \`${found.printable ? "YES" : "NO (Control/Non-Printable)"}\``,
-          `- **Category**: **${found.category}**`,
-          `- **English Description**: ${found.description}`,
-          `### Connected Offensive (Pokémon) & Defensive (Yu-Gi-Oh!) Cards`,
-          `- **Offensive (Pokémon)**: ${
-            offenseMatches.length
-              ? offenseMatches.map((u) => `\`${u.codename}\` (${u.name})`).join(", ")
-              : "Applicable to general input/delimiter fuzzing and stress simulation."
-          }`,
-          `- **Defensive (Yu-Gi-Oh!)**: ${
-            defenseMatches.length
-              ? defenseMatches.map((u) => `\`${u.codename}\` (${u.name})`).join(", ")
-              : "Applicable to strict byte validation, encoding normalization, and log auditing."
-          }`
-        ].join("\n");
-      }
-
-      return null;
     }
 
     /**
@@ -2233,7 +1277,7 @@
       return loader;
     }
 
-    function appendAiOutput(text, isError = false, badgeLabel = "[AI TACTICAL ANALYST // RESPONSE]") {
+    function appendAiOutput(text, isError = false) {
       const block = document.createElement("div");
       block.className = `ai-msg-content mt-2.5 rounded-xl border ${
         isError
@@ -2245,7 +1289,7 @@
         <div class="mb-2 flex items-center justify-between border-b border-slate-800/80 pb-1.5 font-mono text-[10px] uppercase tracking-widest ${
           isError ? "text-[#ff5c85]" : "text-cyan-400"
         }">
-          <span>${escapeHtml(badgeLabel)}</span>
+          <span>[AI TACTICAL ANALYST // RESPONSE]</span>
           <span>AUTHORIZED SIMULATION ONLY</span>
         </div>
         <div>${formatAiResponse(text)}</div>
@@ -2255,8 +1299,7 @@
     }
 
     /**
-     * Calls Gemini API (gemini-3-flash-preview) with full 26-card database context,
-     * full 128-entry English ASCII table (0-127), ASCII-to-card mappings, and exponential backoff
+     * Calls Gemini API (gemini-3-flash-preview) with full 26-card database context and exponential backoff
      */
     async function callGeminiSecurityAnalyst(userQuery) {
       const databaseManifest = DATABASE.map(
@@ -2264,56 +1307,21 @@
           `[#${u.index}] ${u.name} | Faction: ${u.faction} | Role: ${u.role} | Codename: ${u.codename} | Brief: ${u.description}`
       ).join("\n");
 
-      const asciiManifest = buildAsciiTableManifest();
-      const cardAsciiManifest = buildCardAsciiMappingManifest();
-
-      // Extract relevant inbox messages if the query involves mail-summarize, mail-ask, or email keywords
-      const lowerQ = userQuery.toLowerCase();
-      let mailFocus = "";
-      let relevantMessages = INBOX_MESSAGES;
-
-      if (lowerQ.startsWith("mail-summarize")) {
-        const target = userQuery.slice("mail-summarize".length).trim();
-        if (target && target.toLowerCase() !== "all") {
-          relevantMessages = searchInboxMessages(target, false);
-          if (!relevantMessages.length) relevantMessages = INBOX_MESSAGES;
-        }
-        mailFocus = `TASK MODE: Summarize the relevant loaded inbox emails clearly (key points, senders, dates, action items/alerts) and explicitly note that live Gmail API access requires a backend/OAuth bridge outside this session.\n\nRELEVANT LOADED INBOX MESSAGES:\n${formatInboxContextForAi(relevantMessages)}`;
-      } else if (lowerQ.startsWith("mail-ask")) {
-        const rest = userQuery.slice("mail-ask".length).trim();
-        const colonIdx = rest.indexOf(":");
-        let scope = "";
-        let question = rest;
-        if (colonIdx > -1) {
-          scope = rest.slice(0, colonIdx).trim();
-          question = rest.slice(colonIdx + 1).trim();
-          if (scope && scope.toLowerCase() !== "all") {
-            const scopedHits = searchInboxMessages(scope, false);
-            if (scopedHits.length) relevantMessages = scopedHits;
-          }
-        }
-        mailFocus = `TASK MODE: Answer the user's question ("${question}") strictly grounded in the loaded inbox messages below (citing sender, date, and message ID when applicable). If something is not present in the loaded messages, say so clearly and note that live Gmail API access requires a backend/OAuth bridge outside this session.\n\nRELEVANT LOADED INBOX MESSAGES:\n${formatInboxContextForAi(relevantMessages)}`;
-      } else if (/\b(email|emails|inbox|gmail|sender|wrote|mail)\b/i.test(userQuery)) {
-        mailFocus = `LOADED INBOX SNAPSHOT CONTEXT (Note: live Gmail API requires a backend/OAuth bridge outside this session):\n${formatInboxContextForAi(INBOX_MESSAGES)}`;
-      }
-
       const systemPrompt = `You are the AI Tactical Security Analyst embedded inside the "Cyberpunk Hacker Database — A–Z" terminal.
-You have four core specialties:
-1. Cybersecurity CLI & Command Intelligence: Break down networking, log forensics, packet inspection, and simulation commands clearly with safe educational examples and defensive remediation.
-2. Complete English ASCII Table (0–127) & Byte Pattern Analysis: Reference exact decimal, hex (0x00–0x7F), 7-bit binary, mnemonics, glyphs, and categories.
-3. ASCII-to-Card Tactical Mapping (Offensive Pokémon vs. Defensive Yu-Gi-Oh!): Connect ASCII control codes, delimiters, symbols, and byte patterns to the 26 cards.
-4. Email & Inbox Summarization / Q&A: Summarize and answer questions about loaded inbox messages while clearly explaining that live Gmail API access requires an external backend/OAuth bridge when outside this session.
-
-${mailFocus ? mailFocus + "\n\n" : ""}Authorized 26-Unit Database:
+You have two core specialties:
+1. Cybersecurity CLI & Command Intelligence: You understand Linux/Windows security tools, flags, networking commands, packet captures, logs, IDS/IPS rules, and simulated terminal commands (e.g., nmap, tcpdump, wireshark filters, iptables, curl, openssl, metasploit concepts, grep/awk log forensics, and custom database commands like "analyze --unit <CODENAME>", "compare <A> vs <B>", "simulate --attack <X> --defense <Y>", "audit --all-defenses"). Break down flags clearly, show safe educational examples, and highlight defensive remediation.
+2. Deep-Dive Explainer for the 26 Database Cards:
+Here is the exact authorized 26-unit database:
 ${databaseManifest}
 
-ASCII-to-Card Mappings:
-${cardAsciiManifest}
-
-Complete English ASCII Table (0–127):
-${asciiManifest}
-
-When answering:
+When explaining any card or codename:
+- Map the card's metaphorical role to real-world ethical cybersecurity concepts (e.g., Red Team authorized stress testing, threat hunting, anomaly detection, Zero Trust architecture, log forensics, DDoS resilience, packet inspection, cleanroom incident recovery).
+- Structure your breakdown clearly with:
+  1. **Unit Profile & Security Concept**
+  2. **Technical Mechanics & Flags / Telemetry**
+  3. **MITRE ATT&CK / NIST Framework Parallel**
+  4. **Indicators & Countermeasures / Hardening**
+- Language Rule: If the user writes in Arabic, respond in clear, well-structured Arabic while keeping technical CLI commands, flags, codenames, and card names in English. If the user writes in English or uses CLI syntax, respond in crisp, authoritative technical English.
 - Keep all guidance strictly defensive, educational, and authorized-simulation focused.`;
 
       const apiKey = "";
@@ -2368,29 +1376,17 @@ When answering:
       terminalInput.value = "";
 
       appendUserCommand(query);
-
-      // Check local deterministic ASCII / card-mapping commands first
-      const localResult = tryHandleLocalAsciiCommand(query);
-      if (localResult !== null) {
-        appendAiOutput(localResult, false, "[LOCAL ASCII & CARD ENGINE // 0–127]");
-        isAiLoading = false;
-        terminalSubmitBtn.disabled = false;
-        terminalInput.focus();
-        return;
-      }
-
       const loaderEl = appendLoadingIndicator();
 
       try {
         const aiReply = await callGeminiSecurityAnalyst(query);
         loaderEl.remove();
-        appendAiOutput(aiReply, false, "[AI TACTICAL ANALYST // RESPONSE]");
+        appendAiOutput(aiReply, false);
       } catch (err) {
         loaderEl.remove();
         appendAiOutput(
-          "CONNECTION INTERRUPTED: Unable to reach the AI Tactical Core. Local ASCII commands (ascii <0-127>, ascii-table [range], ascii-map <CODENAME>) remain available offline.",
-          true,
-          "[TERMINAL NOTICE]"
+          "CONNECTION INTERRUPTED: Unable to reach the AI Tactical Core. Please check your network connection and try executing the command again.",
+          true
         );
       } finally {
         isAiLoading = false;
