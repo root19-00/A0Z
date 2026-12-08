@@ -30,6 +30,7 @@
     };
   </script>
   <style>
+    /* Calm Obsidian Aesthetic & Smooth Scrollbar */
     body {
       background-color: #0b0f17;
       color: #e2e8f0;
@@ -52,6 +53,7 @@
       background: #475569;
     }
 
+    /* Refined, Low-Fatigue Card Surfaces */
     .card-base {
       background-color: #121826;
       border: 1px solid rgba(148, 163, 184, 0.14);
@@ -72,6 +74,7 @@
       background: radial-gradient(circle at center, rgba(30, 41, 59, 0.65) 0%, rgba(11, 15, 23, 0.92) 100%);
     }
 
+    /* Slide-over AI Drawer Styling */
     .drawer-backdrop {
       transition: opacity 0.25s ease;
     }
@@ -106,10 +109,11 @@
 </head>
 <body class="min-h-screen font-sans antialiased selection:bg-sky-400 selection:text-slate-950">
 
-  <!-- Sticky Header -->
+  <!-- Clean, Single-Row Sticky Header -->
   <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#0b0f17]/90 backdrop-blur-md">
     <div class="mx-auto max-w-6xl px-5 py-4 sm:px-8">
       <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <!-- Title -->
         <div class="flex items-center justify-between">
           <div>
             <h1 class="font-display text-lg font-bold tracking-wider text-slate-100 sm:text-xl">
@@ -121,6 +125,7 @@
           </div>
         </div>
 
+        <!-- Compact Search & AI Terminal Drawer Trigger -->
         <div class="flex flex-wrap items-center gap-3">
           <div class="relative flex-1 sm:w-64 sm:flex-none">
             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500">
@@ -150,11 +155,12 @@
             class="flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 font-mono text-xs font-semibold text-emerald-300 transition hover:border-emerald-400 hover:bg-emerald-500/20 hover:text-white"
           >
             <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-            <span>Security Terminal (Offline Ready)</span>
+            <span>AI Security Terminal</span>
           </button>
         </div>
       </div>
 
+      <!-- Clean Filter Tabs -->
       <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/60 pt-3">
         <div class="flex flex-wrap gap-2" role="tablist" aria-label="Faction Filters">
           <button
@@ -187,8 +193,10 @@
     </div>
   </header>
 
-  <!-- Main Content -->
+  <!-- Spacious Main Content Container -->
   <main class="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-12">
+
+    <!-- Empty Search State -->
     <div id="emptyState" class="hidden rounded-2xl border border-slate-800 bg-[#121826] p-14 text-center">
       <h3 class="font-display text-base font-bold tracking-wide text-slate-200">No Matching Units Found</h3>
       <p class="mt-1.5 font-mono text-xs text-slate-400">Try another keyword or reset the active filter.</p>
@@ -201,6 +209,7 @@
       </button>
     </div>
 
+    <!-- Section 1: Pokémon — Offensive -->
     <section id="offensiveSection" class="mb-16">
       <div class="mb-7 flex items-baseline justify-between border-b border-slate-800/80 pb-3">
         <div>
@@ -210,9 +219,13 @@
         </div>
         <span class="font-mono text-xs text-slate-500">13 Units</span>
       </div>
-      <div id="offensiveGrid" class="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+      <div id="offensiveGrid" class="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Offensive Cards Injected via JS -->
+      </div>
     </section>
 
+    <!-- Section 2: Yu-Gi-Oh! — Defensive -->
     <section id="defensiveSection">
       <div class="mb-7 flex items-baseline justify-between border-b border-slate-800/80 pb-3">
         <div>
@@ -222,18 +235,22 @@
         </div>
         <span class="font-mono text-xs text-slate-500">13 Units</span>
       </div>
-      <div id="defensiveGrid" class="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+      <div id="defensiveGrid" class="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Defensive Cards Injected via JS -->
+      </div>
     </section>
   </main>
 
+  <!-- Minimal Footer -->
   <footer class="mt-12 border-t border-slate-800/60 py-8">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 font-mono text-xs text-slate-500 sm:flex-row sm:px-8">
       <span>Cyberpunk Hacker Database — A–Z</span>
-      <span>Local Keyless Security Auditor • ASCII (0–127)</span>
+      <span>Pokémon [Offensive] • Yu-Gi-Oh! [Defensive] • ASCII (0–127) • Mail</span>
     </div>
   </footer>
 
-  <!-- Slide-Over Security Terminal Drawer -->
+  <!-- On-Demand Slide-Over AI Security Terminal Drawer -->
   <div
     id="aiDrawerBackdrop"
     class="drawer-backdrop fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-xs"
@@ -244,8 +261,9 @@
       class="drawer-panel fixed inset-y-0 right-0 flex w-full max-w-2xl translate-x-full flex-col"
       role="dialog"
       aria-modal="true"
-      aria-label="Security Terminal"
+      aria-label="AI Security Terminal"
     >
+      <!-- Drawer Header -->
       <div class="flex items-center justify-between border-b border-slate-800 px-6 py-4">
         <div class="flex items-center gap-3">
           <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 font-mono text-xs font-bold text-emerald-300">
@@ -253,10 +271,10 @@
           </span>
           <div>
             <h2 class="font-display text-sm font-bold tracking-wider text-slate-100 sm:text-base">
-              SECURITY TERMINAL <span class="text-emerald-400 text-xs">[KEYLESS LOCAL MODE]</span>
+              AI SECURITY TERMINAL
             </h2>
             <p class="font-mono text-[11px] text-slate-400">
-              Zero-Key URL &amp; Source Code Vulnerability Auditor, ASCII (0–127) &amp; Mail Inspector
+              CLI Interpreter, ASCII (0–127), Mail Inspector &amp; Tactical Analyst
             </p>
           </div>
         </div>
@@ -301,27 +319,6 @@
           <span class="font-mono text-[11px] text-slate-500">Presets:</span>
           <button
             type="button"
-            data-cmd="audit-url http://testsite.local/login?redirect=http://evil.com&amp;q=&lt;script&gt;"
-            class="quick-cmd-chip rounded-lg border border-rose-500/40 bg-rose-500/10 px-2.5 py-1 font-mono text-xs text-rose-300 transition hover:border-rose-400 hover:text-white"
-          >
-            audit-url (Test Vulns)
-          </button>
-          <button
-            type="button"
-            data-cmd="audit-url https://example.com"
-            class="quick-cmd-chip rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs text-emerald-300 transition hover:border-emerald-400 hover:text-white"
-          >
-            audit-url https://example.com
-          </button>
-          <button
-            type="button"
-            data-cmd="audit-code &lt;form action='http://site.com/pay'&gt;&lt;input type='password'&gt;&lt;script&gt;eval(location.hash); document.write(x);&lt;/script&gt;&lt;/form&gt;"
-            class="quick-cmd-chip rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 font-mono text-xs text-amber-300 transition hover:border-amber-400 hover:text-white"
-          >
-            audit-code (Sample HTML/JS)
-          </button>
-          <button
-            type="button"
             data-cmd="ascii 27"
             class="quick-cmd-chip rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-xs text-cyan-300 transition hover:border-cyan-400/50 hover:text-white"
           >
@@ -330,89 +327,162 @@
           <button
             type="button"
             data-cmd="ascii-map PHANTOM"
-            class="quick-cmd-chip rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-xs text-violet-300 transition hover:border-violet-400/50 hover:text-white"
+            class="quick-cmd-chip rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-xs text-rose-300 transition hover:border-rose-400/50 hover:text-white"
           >
             ascii-map PHANTOM
+          </button>
+          <button
+            type="button"
+            data-cmd="mail-from Google"
+            class="quick-cmd-chip rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-xs text-amber-300 transition hover:border-amber-400/50 hover:text-white"
+          >
+            mail-from Google
+          </button>
+          <button
+            type="button"
+            data-cmd="mail-summarize Google"
+            class="quick-cmd-chip rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-xs text-emerald-300 transition hover:border-emerald-400/50 hover:text-white"
+          >
+            mail-summarize Google
+          </button>
+          <button
+            type="button"
+            data-cmd="mail-ask Google: What did Google say about privacy and policy alerts?"
+            class="quick-cmd-chip rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-xs text-sky-300 transition hover:border-sky-400/50 hover:text-white"
+          >
+            mail-ask Google
+          </button>
+          <button
+            type="button"
+            data-cmd="simulate --attack DEEPFLOOD --defense IRONSTACK"
+            class="quick-cmd-chip rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-xs text-violet-300 transition hover:border-violet-400/50 hover:text-white"
+          >
+            simulate DEEPFLOOD
           </button>
         </div>
       </div>
 
-      <!-- ASCII Reference Inspector -->
-      <div id="asciiInspectorPanel" class="hidden border-b border-slate-800 bg-[#0b0f17] px-6 py-4">
+      <!-- Optional Toggleable ASCII Reference Inspector (Closed by Default) -->
+      <div
+        id="asciiInspectorPanel"
+        class="hidden border-b border-slate-800 bg-[#0b0f17] px-6 py-4"
+      >
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="font-display text-xs font-bold tracking-wider text-cyan-300">
               ENGLISH ASCII TABLE INSPECTOR (0–127)
             </h3>
             <p class="font-mono text-[11px] text-slate-400">
-              Click any entry to inspect ASCII byte telemetry in the terminal.
+              Click any entry to inspect ASCII byte telemetry &amp; card mappings in the terminal.
             </p>
           </div>
           <div class="flex flex-wrap gap-1.5">
-            <button type="button" data-ascii-range="all" class="ascii-range-btn rounded-md border border-cyan-500/40 bg-cyan-500/15 px-2.5 py-1 font-mono text-[11px] text-cyan-200">All (128)</button>
-            <button type="button" data-ascii-range="control" class="ascii-range-btn rounded-md border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-slate-300 hover:border-slate-600">0–31 Ctrl</button>
-            <button type="button" data-ascii-range="symbols" class="ascii-range-btn rounded-md border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-slate-300 hover:border-slate-600">Symbols</button>
-            <button type="button" data-ascii-range="digits" class="ascii-range-btn rounded-md border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-slate-300 hover:border-slate-600">0–9</button>
-            <button type="button" data-ascii-range="alpha" class="ascii-range-btn rounded-md border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-slate-300 hover:border-slate-600">A–z</button>
+            <button type="button" data-ascii-range="all" class="ascii-range-btn rounded-md border border-cyan-500/40 bg-cyan-500/15 px-2.5 py-1 font-mono text-[11px] text-cyan-200">
+              All (128)
+            </button>
+            <button type="button" data-ascii-range="control" class="ascii-range-btn rounded-md border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-slate-300 hover:border-slate-600">
+              0–31 Ctrl
+            </button>
+            <button type="button" data-ascii-range="ext-ctrl" class="ascii-range-btn rounded-md border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-slate-300 hover:border-slate-600">
+              16–31 DLE–US
+            </button>
+            <button type="button" data-ascii-range="symbols" class="ascii-range-btn rounded-md border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-slate-300 hover:border-slate-600">
+              Punct &amp; Sym
+            </button>
+            <button type="button" data-ascii-range="digits" class="ascii-range-btn rounded-md border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-slate-300 hover:border-slate-600">
+              48–57 0–9
+            </button>
+            <button type="button" data-ascii-range="alpha" class="ascii-range-btn rounded-md border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-slate-300 hover:border-slate-600">
+              65–122 A–z
+            </button>
+            <button type="button" data-ascii-range="del" class="ascii-range-btn rounded-md border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-slate-300 hover:border-slate-600">
+              127 DEL
+            </button>
           </div>
         </div>
+
         <div class="mt-3">
           <input
             id="asciiInspectorFilter"
             type="text"
-            placeholder="Filter by dec, hex (0x1B), mnemonic (ESC, NUL), glyph..."
+            placeholder="Filter by dec, hex (0x1B), mnemonic (ESC, NUL, US, DEL), glyph, or description..."
             class="w-full rounded-lg border border-slate-800 bg-[#121826] px-3 py-1.5 font-mono text-xs text-slate-100 placeholder-slate-500 focus:border-cyan-500/60 focus:outline-none"
           />
         </div>
-        <div id="asciiInspectorList" class="mt-3 max-h-52 overflow-y-auto rounded-xl border border-slate-800/90 bg-[#121826]/70 p-2 font-mono text-xs"></div>
+
+        <div id="asciiInspectorList" class="mt-3 max-h-52 overflow-y-auto rounded-xl border border-slate-800/90 bg-[#121826]/70 p-2 font-mono text-xs">
+          <!-- Populated dynamically when opened -->
+        </div>
       </div>
 
-      <!-- Mail Inspector -->
-      <div id="mailInspectorPanel" class="hidden border-b border-slate-800 bg-[#0b0f17] px-6 py-4">
+      <!-- Optional Toggleable Email & Inbox Inspector (Closed by Default) -->
+      <div
+        id="mailInspectorPanel"
+        class="hidden border-b border-slate-800 bg-[#0b0f17] px-6 py-4"
+      >
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="font-display text-xs font-bold tracking-wider text-amber-300">
               EMAIL &amp; INBOX INSPECTOR (SESSION SNAPSHOT)
             </h3>
             <p class="font-mono text-[11px] text-slate-400">
-              Filter and inspect loaded session inbox messages locally without external keys.
+              Live Gmail API access requires an external backend/OAuth bridge outside this session. Inspect, filter, summarize, or ask about loaded inbox snapshots below.
             </p>
           </div>
           <div class="flex flex-wrap gap-1.5">
-            <button id="mailSummarizeAllBtn" type="button" class="rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] text-emerald-200 transition hover:bg-emerald-500/25">Summarize Filtered</button>
-            <button id="mailAddCustomBtn" type="button" class="rounded-md border border-slate-700 bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-slate-300 transition hover:border-slate-500">+ Load Sample Email</button>
+            <button
+              id="mailSummarizeAllBtn"
+              type="button"
+              class="rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] text-emerald-200 transition hover:bg-emerald-500/25"
+            >
+              AI Summarize Filtered
+            </button>
+            <button
+              id="mailAddCustomBtn"
+              type="button"
+              class="rounded-md border border-slate-700 bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-slate-300 transition hover:border-slate-500"
+            >
+              + Load Sample Email
+            </button>
           </div>
         </div>
-        <div class="mt-3">
+
+        <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
           <input
             id="mailInspectorFilter"
             type="text"
-            placeholder="Filter sender, subject, or keyword..."
+            placeholder="Filter sender, subject, or keyword (e.g. Google, Artlist, Gemini, Phishing)..."
             class="w-full rounded-lg border border-slate-800 bg-[#121826] px-3 py-1.5 font-mono text-xs text-slate-100 placeholder-slate-500 focus:border-amber-500/60 focus:outline-none"
           />
+          <input
+            id="mailInspectorQuestion"
+            type="text"
+            placeholder="Ask a question about matching emails (optional)..."
+            class="w-full rounded-lg border border-slate-800 bg-[#121826] px-3 py-1.5 font-mono text-xs text-slate-100 placeholder-slate-500 focus:border-sky-500/60 focus:outline-none"
+          />
         </div>
-        <div id="mailInspectorList" class="mt-3 max-h-52 space-y-2 overflow-y-auto rounded-xl border border-slate-800/90 bg-[#121826]/70 p-2.5 font-mono text-xs"></div>
+
+        <div id="mailInspectorList" class="mt-3 max-h-52 space-y-2 overflow-y-auto rounded-xl border border-slate-800/90 bg-[#121826]/70 p-2.5 font-mono text-xs">
+          <!-- Populated dynamically when opened -->
+        </div>
       </div>
 
-      <!-- Terminal Stream -->
+      <!-- Spacious Terminal Stream -->
       <div
         id="terminalStream"
         class="flex-1 overflow-y-auto px-6 py-5 font-mono text-[14.5px] leading-[1.65] text-slate-200"
       >
         <div class="rounded-xl border border-slate-800 bg-[#121826]/80 p-4 text-slate-300">
           <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-            Local Static Security Engine Ready // No API Key Required
+            Terminal Ready // 26 A–Z Entities, ASCII (0–127) &amp; Mail Inspector Loaded
           </div>
           <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
-            Analyze any URL or raw code offline directly in your browser:<br/>
-            • <span class="text-rose-300">audit-url https://example.com</span> — Inspects URL structure, query parameters, HTTPS, headers &amp; fetched source code.<br/>
-            • <span class="text-amber-300">audit-code &lt;html/js snippet&gt;</span> — Scans pasted HTML/JS code for XSS sinks, insecure forms, and hardcoded secrets.<br/>
-            • <span class="text-cyan-300">ascii 27</span> / <span class="text-cyan-300">ascii-map PHANTOM</span> — Instant byte &amp; unit lookup.
+            Try <span class="text-cyan-300">ascii 27</span>, <span class="text-cyan-300">ascii-map PHANTOM</span>, <span class="text-amber-300">mail-from Google</span>, <span class="text-emerald-300">mail-summarize Google</span>, or <span class="text-sky-300">mail-ask Google: What did they write?</span> Note: Live Gmail API access requires an external backend/OAuth bridge when outside this session.
           </p>
         </div>
       </div>
 
-      <!-- Input Bar -->
+      <!-- Drawer Input Bar -->
       <form id="terminalForm" class="border-t border-slate-800 bg-[#0b0f17] p-4 sm:px-6">
         <div class="flex gap-2.5">
           <div class="relative flex-1">
@@ -423,7 +493,7 @@
               id="terminalInput"
               type="text"
               autocomplete="off"
-              placeholder="Enter URL (https://...) or audit-code <html> or ascii 27..."
+              placeholder="Run ascii, mail-search, mail-from, mail-summarize, mail-ask, or CLI query..."
               class="w-full rounded-xl border border-slate-800 bg-[#121826] py-3 pl-8 pr-4 font-mono text-xs text-slate-100 placeholder-slate-500 transition focus:border-emerald-500/60 focus:outline-none sm:text-sm"
             />
           </div>
@@ -439,7 +509,7 @@
     </aside>
   </div>
 
-  <!-- Detail Modal -->
+  <!-- Calm Tactical Detail Modal -->
   <div
     id="detailModal"
     class="fixed inset-0 z-40 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
@@ -447,33 +517,69 @@
     aria-modal="true"
     aria-labelledby="modalTitle"
   >
-    <div id="modalBox" class="relative w-full max-w-xl overflow-hidden rounded-2xl border border-slate-800 bg-[#121826] shadow-2xl transition-all">
+    <div
+      id="modalBox"
+      class="relative w-full max-w-xl overflow-hidden rounded-2xl border border-slate-800 bg-[#121826] shadow-2xl transition-all"
+    >
+      <!-- Top Modal Bar -->
       <div class="flex items-center justify-between border-b border-slate-800/80 px-6 py-4">
         <div class="flex items-center gap-2.5">
           <span id="modalIndex" class="rounded-md bg-slate-800 px-2 py-0.5 font-mono text-xs font-semibold text-slate-300">#01</span>
           <span id="modalFaction" class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">POKÉMON // OFFENSIVE</span>
         </div>
-        <button id="closeModalBtn" type="button" class="rounded-lg border border-slate-800 bg-slate-900 px-3 py-1 font-mono text-xs text-slate-300 transition hover:border-slate-600 hover:text-white">Close</button>
+        <button
+          id="closeModalBtn"
+          type="button"
+          class="rounded-lg border border-slate-800 bg-slate-900 px-3 py-1 font-mono text-xs text-slate-300 transition hover:border-slate-600 hover:text-white"
+        >
+          Close
+        </button>
       </div>
 
+      <!-- Modal Body -->
       <div class="p-6 sm:p-7">
         <div class="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
-          <div id="modalArtFrame" class="artwork-frame flex h-40 w-40 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-800 p-3">
+          <!-- Portrait Frame -->
+          <div
+            id="modalArtFrame"
+            class="artwork-frame flex h-40 w-40 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-800 p-3"
+          >
             <img id="modalImage" src="" alt="" class="h-full w-full object-contain" />
           </div>
+
+          <!-- Metadata & Description -->
           <div class="flex-1 text-center sm:text-left">
-            <h3 id="modalTitle" class="font-display text-2xl font-bold tracking-wide text-white">CHARACTER NAME</h3>
+            <h3 id="modalTitle" class="font-display text-2xl font-bold tracking-wide text-white">
+              CHARACTER NAME
+            </h3>
+
             <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-              <span id="modalCodename" class="rounded-md border border-slate-700/80 bg-slate-900 px-2.5 py-1 font-mono text-xs font-semibold text-amber-300">CODENAME</span>
-              <span id="modalRole" class="rounded-md px-2.5 py-1 font-mono text-xs font-semibold uppercase">ROLE: OFFENSIVE</span>
+              <span
+                id="modalCodename"
+                class="rounded-md border border-slate-700/80 bg-slate-900 px-2.5 py-1 font-mono text-xs font-semibold text-amber-300"
+              >
+                CODENAME
+              </span>
+              <span
+                id="modalRole"
+                class="rounded-md px-2.5 py-1 font-mono text-xs font-semibold uppercase"
+              >
+                ROLE: OFFENSIVE
+              </span>
             </div>
+
             <div class="mt-4 rounded-xl border border-slate-800/90 bg-[#0b0f17]/70 p-4">
-              <div class="mb-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-500">Tactical Briefing</div>
-              <p id="modalDescription" class="text-[15px] leading-relaxed text-slate-200">Description goes here.</p>
+              <div class="mb-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-500">
+                Tactical Briefing
+              </div>
+              <p id="modalDescription" class="text-[15px] leading-relaxed text-slate-200">
+                Description goes here.
+              </p>
             </div>
           </div>
         </div>
 
+        <!-- Clean Telemetry Bars -->
         <div class="mt-6 grid grid-cols-1 gap-3 border-t border-slate-800/80 pt-5 sm:grid-cols-3">
           <div class="rounded-xl border border-slate-800/80 bg-[#0b0f17]/60 p-3">
             <div class="flex justify-between font-mono text-[11px] text-slate-400">
@@ -484,6 +590,7 @@
               <div id="statPowerBar" class="h-full rounded-full bg-sky-400" style="width: 92%"></div>
             </div>
           </div>
+
           <div class="rounded-xl border border-slate-800/80 bg-[#0b0f17]/60 p-3">
             <div class="flex justify-between font-mono text-[11px] text-slate-400">
               <span>AGILITY</span>
@@ -493,6 +600,7 @@
               <div id="statSpeedBar" class="h-full rounded-full bg-sky-400" style="width: 88%"></div>
             </div>
           </div>
+
           <div class="rounded-xl border border-slate-800/80 bg-[#0b0f17]/60 p-3">
             <div class="flex justify-between font-mono text-[11px] text-slate-400">
               <span>CONTROL</span>
@@ -504,11 +612,26 @@
           </div>
         </div>
 
+        <!-- Modal Actions: Deep-Dive with AI & Copy Spec -->
         <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
-          <span id="copyFeedback" class="font-mono text-xs text-emerald-400 opacity-0 transition-opacity">✓ Copied to clipboard</span>
+          <span id="copyFeedback" class="font-mono text-xs text-emerald-400 opacity-0 transition-opacity">
+            ✓ Copied to clipboard
+          </span>
           <div class="flex flex-wrap items-center gap-2.5">
-            <button id="copyDossierBtn" type="button" class="rounded-xl border border-slate-700 bg-slate-800/90 px-4 py-2 font-mono text-xs font-medium text-slate-300 transition hover:border-slate-500 hover:text-white">Copy Spec</button>
-            <button id="modalAskAiBtn" type="button" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-2 font-mono text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25 hover:text-white">Inspect in Terminal</button>
+            <button
+              id="copyDossierBtn"
+              type="button"
+              class="rounded-xl border border-slate-700 bg-slate-800/90 px-4 py-2 font-mono text-xs font-medium text-slate-300 transition hover:border-slate-500 hover:text-white"
+            >
+              Copy Spec
+            </button>
+            <button
+              id="modalAskAiBtn"
+              type="button"
+              class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-2 font-mono text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25 hover:text-white"
+            >
+              Deep-Dive with AI
+            </button>
           </div>
         </div>
       </div>
@@ -516,395 +639,777 @@
   </div>
 
   <script>
-    // Optional: Leave empty "" to run 100% locally without any API key!
-    const GEMINI_API_KEY = "";
-
+    /**
+     * Complete 26-Unit Cyberpunk Hacker Database (Strictly English)
+     * - Pokémon (13) -> Offensive
+     * - Yu-Gi-Oh! (13) -> Defensive
+     */
     const DATABASE = [
-      { index: "01", name: "Arcanine", faction: "POKÉMON", role: "OFFENSIVE", codename: "PHOENIX.EXE", description: "Rapid fiery strike; offensive stress simulation and response testing.", imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/59.png", stats: { power: 91, speed: 95, control: 84 } },
-      { index: "02", name: "Charizard", faction: "POKÉMON", role: "OFFENSIVE", codename: "INFERNO", description: "High offensive power; symbolizes endurance testing under heavy load.", imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png", stats: { power: 97, speed: 89, control: 82 } },
-      { index: "03", name: "Eevee", faction: "POKÉMON", role: "OFFENSIVE", codename: "EVOLUTION", description: "Adapts to shifting scenarios and tests defensive resilience.", imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png", stats: { power: 78, speed: 92, control: 96 } },
-      { index: "04", name: "Gengar", faction: "POKÉMON", role: "OFFENSIVE", codename: "PHANTOM", description: "Symbolic stealth infiltration and detection of monitoring blind spots.", imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png", stats: { power: 90, speed: 96, control: 91 } },
-      { index: "05", name: "Infernape", faction: "POKÉMON", role: "OFFENSIVE", codename: "OVERDRIVE", description: "High-speed offensive burst within penetration testing simulations.", imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/392.png", stats: { power: 93, speed: 98, control: 85 } },
-      { index: "06", name: "Kyogre", faction: "POKÉMON", role: "OFFENSIVE", codename: "DEEPFLOOD", description: "Large-scale traffic pressure to test service resilience.", imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/382.png", stats: { power: 99, speed: 83, control: 90 } },
-      { index: "07", name: "Mewtwo", faction: "POKÉMON", role: "OFFENSIVE", codename: "OVERMIND", description: "Advanced threat analysis and attack pattern prediction.", imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png", stats: { power: 98, speed: 95, control: 99 } },
-      { index: "08", name: "Oshawott", faction: "POKÉMON", role: "OFFENSIVE", codename: "SHELLBYTE", description: "Lightweight reconnaissance and initial scanning within an authorized environment.", imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/501.png", stats: { power: 76, speed: 87, control: 92 } },
-      { index: "09", name: "Quaxly", faction: "POKÉMON", role: "OFFENSIVE", codename: "BLUEVECTOR", description: "Agile tactical movement and response pathway testing.", imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/912.png", stats: { power: 80, speed: 91, control: 89 } },
-      { index: "10", name: "Squirtle", faction: "POKÉMON", role: "OFFENSIVE", codename: "WATERWALL", description: "Graduated symbolic assault to test protection rules.", imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png", stats: { power: 81, speed: 82, control: 93 } },
-      { index: "11", name: "Umbreon", faction: "POKÉMON", role: "OFFENSIVE", codename: "DARKTRACE", description: "Covert tracking and activity footprint analysis.", imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/197.png", stats: { power: 84, speed: 90, control: 97 } },
-      { index: "12", name: "Wartortle", faction: "POKÉMON", role: "OFFENSIVE", codename: "TIDALGUARD", description: "Testing network defenses against sustained continuous pressure.", imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/8.png", stats: { power: 86, speed: 84, control: 91 } },
-      { index: "13", name: "Yamper", faction: "POKÉMON", role: "OFFENSIVE", codename: "TRACEBYTE", description: "Signal tracking and alerting on anomalous activity.", imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/835.png", stats: { power: 79, speed: 94, control: 90 } },
-      { index: "01", name: "Blue-Eyes White Dragon", faction: "YU-GI-OH!", role: "DEFENSIVE", codename: "WHITEOUT", description: "Powerful defensive fortress and system integrity monitoring.", imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/89631139.jpg", stats: { power: 99, speed: 88, control: 96 } },
-      { index: "02", name: "Dark Magician", faction: "YU-GI-OH!", role: "DEFENSIVE", codename: "SHADOWCRYPT", description: "Enigmatic protection layer and deep threat analysis.", imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/46986414.jpg", stats: { power: 92, speed: 90, control: 98 } },
-      { index: "03", name: "Flame Swordsman", faction: "YU-GI-OH!", role: "DEFENSIVE", codename: "CODESLASH", description: "Symbolic interception and inspection of dangerous patterns.", imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/45231177.jpg", stats: { power: 86, speed: 91, control: 89 } },
-      { index: "04", name: "Harpie's Feather Duster", faction: "YU-GI-OH!", role: "DEFENSIVE", codename: "CLEANROOM", description: "Purging test traces and removing unwanted artifacts.", imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/18144506.jpg", stats: { power: 94, speed: 96, control: 95 } },
-      { index: "05", name: "Jinzo", faction: "YU-GI-OH!", role: "DEFENSIVE", codename: "NULLSTATE", description: "Symbolic neutralization of threats and control monitoring.", imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/77585513.jpg", stats: { power: 93, speed: 89, control: 99 } },
-      { index: "06", name: "Legendary Dragon of White", faction: "YU-GI-OH!", role: "DEFENSIVE", codename: "CRYPTODRAGON", description: "Safeguarding sensitive assets and fortifying critical data.", imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/300102003.jpg", stats: { power: 97, speed: 87, control: 97 } },
-      { index: "07", name: "Number 39: Utopia", faction: "YU-GI-OH!", role: "DEFENSIVE", codename: "ZERO FORTRESS", description: "Secure defensive perimeter and entry-point monitoring.", imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/84013237.jpg", stats: { power: 95, speed: 92, control: 96 } },
-      { index: "08", name: "Pot of Greed", faction: "YU-GI-OH!", role: "DEFENSIVE", codename: "CACHEVAULT", description: "Resource management and secure information retention.", imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/55144522.jpg", stats: { power: 85, speed: 94, control: 98 } },
-      { index: "09", name: "Red-Eyes Black Dragon", faction: "YU-GI-OH!", role: "DEFENSIVE", codename: "NIGHTSTALKER", description: "Nocturnal threat detection and suspicious behavior analysis.", imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/74677422.jpg", stats: { power: 94, speed: 91, control: 92 } },
-      { index: "10", name: "The Winged Dragon of Ra", faction: "YU-GI-OH!", role: "DEFENSIVE", codename: "GODMODE", description: "Emergency defensive response within simulation environments.", imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/10000010.jpg", stats: { power: 100, speed: 93, control: 97 } },
-      { index: "11", name: "Valkyrion the Magna Warrior", faction: "YU-GI-OH!", role: "DEFENSIVE", codename: "TITANCORE", description: "Multi-layered defense and structural integrity.", imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/75347539.jpg", stats: { power: 96, speed: 80, control: 95 } },
-      { index: "12", name: "X-Head Cannon", faction: "YU-GI-OH!", role: "DEFENSIVE", codename: "VULNEREX", description: "Stress-testing the hardness of security controls.", imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/62651957.jpg", stats: { power: 88, speed: 85, control: 91 } },
-      { index: "13", name: "Z-Metal Tank", faction: "YU-GI-OH!", role: "DEFENSIVE", codename: "IRONSTACK", description: "Infrastructure hardening and fault tolerance.", imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/64500000.jpg", stats: { power: 90, speed: 79, control: 96 } }
+      // SECTION 1: POKÉMON — OFFENSIVE (A–Z)
+      {
+        index: "01",
+        name: "Arcanine",
+        faction: "POKÉMON",
+        role: "OFFENSIVE",
+        codename: "PHOENIX.EXE",
+        description: "Rapid fiery strike; offensive stress simulation and response testing.",
+        imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/59.png",
+        glyph: "🔥",
+        stats: { power: 91, speed: 95, control: 84 }
+      },
+      {
+        index: "02",
+        name: "Charizard",
+        faction: "POKÉMON",
+        role: "OFFENSIVE",
+        codename: "INFERNO",
+        description: "High offensive power; symbolizes endurance testing under heavy load.",
+        imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png",
+        glyph: "🐉",
+        stats: { power: 97, speed: 89, control: 82 }
+      },
+      {
+        index: "03",
+        name: "Eevee",
+        faction: "POKÉMON",
+        role: "OFFENSIVE",
+        codename: "EVOLUTION",
+        description: "Adapts to shifting scenarios and tests defensive resilience.",
+        imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png",
+        glyph: "🧬",
+        stats: { power: 78, speed: 92, control: 96 }
+      },
+      {
+        index: "04",
+        name: "Gengar",
+        faction: "POKÉMON",
+        role: "OFFENSIVE",
+        codename: "PHANTOM",
+        description: "Symbolic stealth infiltration and detection of monitoring blind spots.",
+        imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png",
+        glyph: "👻",
+        stats: { power: 90, speed: 96, control: 91 }
+      },
+      {
+        index: "05",
+        name: "Infernape",
+        faction: "POKÉMON",
+        role: "OFFENSIVE",
+        codename: "OVERDRIVE",
+        description: "High-speed offensive burst within penetration testing simulations.",
+        imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/392.png",
+        glyph: "⚡",
+        stats: { power: 93, speed: 98, control: 85 }
+      },
+      {
+        index: "06",
+        name: "Kyogre",
+        faction: "POKÉMON",
+        role: "OFFENSIVE",
+        codename: "DEEPFLOOD",
+        description: "Large-scale traffic pressure to test service resilience.",
+        imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/382.png",
+        glyph: "🌊",
+        stats: { power: 99, speed: 83, control: 90 }
+      },
+      {
+        index: "07",
+        name: "Mewtwo",
+        faction: "POKÉMON",
+        role: "OFFENSIVE",
+        codename: "OVERMIND",
+        description: "Advanced threat analysis and attack pattern prediction.",
+        imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png",
+        glyph: "🧠",
+        stats: { power: 98, speed: 95, control: 99 }
+      },
+      {
+        index: "08",
+        name: "Oshawott",
+        faction: "POKÉMON",
+        role: "OFFENSIVE",
+        codename: "SHELLBYTE",
+        description: "Lightweight reconnaissance and initial scanning within an authorized environment.",
+        imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/501.png",
+        glyph: "🐚",
+        stats: { power: 76, speed: 87, control: 92 }
+      },
+      {
+        index: "09",
+        name: "Quaxly",
+        faction: "POKÉMON",
+        role: "OFFENSIVE",
+        codename: "BLUEVECTOR",
+        description: "Agile tactical movement and response pathway testing.",
+        imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/912.png",
+        glyph: "🧭",
+        stats: { power: 80, speed: 91, control: 89 }
+      },
+      {
+        index: "10",
+        name: "Squirtle",
+        faction: "POKÉMON",
+        role: "OFFENSIVE",
+        codename: "WATERWALL",
+        description: "Graduated symbolic assault to test protection rules.",
+        imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png",
+        glyph: "💧",
+        stats: { power: 81, speed: 82, control: 93 }
+      },
+      {
+        index: "11",
+        name: "Umbreon",
+        faction: "POKÉMON",
+        role: "OFFENSIVE",
+        codename: "DARKTRACE",
+        description: "Covert tracking and activity footprint analysis.",
+        imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/197.png",
+        glyph: "🌘",
+        stats: { power: 84, speed: 90, control: 97 }
+      },
+      {
+        index: "12",
+        name: "Wartortle",
+        faction: "POKÉMON",
+        role: "OFFENSIVE",
+        codename: "TIDALGUARD",
+        description: "Testing network defenses against sustained continuous pressure.",
+        imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/8.png",
+        glyph: "🌀",
+        stats: { power: 86, speed: 84, control: 91 }
+      },
+      {
+        index: "13",
+        name: "Yamper",
+        faction: "POKÉMON",
+        role: "OFFENSIVE",
+        codename: "TRACEBYTE",
+        description: "Signal tracking and alerting on anomalous activity.",
+        imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/835.png",
+        glyph: "📡",
+        stats: { power: 79, speed: 94, control: 90 }
+      },
+
+      // SECTION 2: YU-GI-OH! — DEFENSIVE (A–Z)
+      {
+        index: "01",
+        name: "Blue-Eyes White Dragon",
+        faction: "YU-GI-OH!",
+        role: "DEFENSIVE",
+        codename: "WHITEOUT",
+        description: "Powerful defensive fortress and system integrity monitoring.",
+        imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/89631139.jpg",
+        glyph: "🐲",
+        stats: { power: 99, speed: 88, control: 96 }
+      },
+      {
+        index: "02",
+        name: "Dark Magician",
+        faction: "YU-GI-OH!",
+        role: "DEFENSIVE",
+        codename: "SHADOWCRYPT",
+        description: "Enigmatic protection layer and deep threat analysis.",
+        imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/46986414.jpg",
+        glyph: "🔮",
+        stats: { power: 92, speed: 90, control: 98 }
+      },
+      {
+        index: "03",
+        name: "Flame Swordsman",
+        faction: "YU-GI-OH!",
+        role: "DEFENSIVE",
+        codename: "CODESLASH",
+        description: "Symbolic interception and inspection of dangerous patterns.",
+        imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/45231177.jpg",
+        glyph: "⚔️",
+        stats: { power: 86, speed: 91, control: 89 }
+      },
+      {
+        index: "04",
+        name: "Harpie's Feather Duster",
+        faction: "YU-GI-OH!",
+        role: "DEFENSIVE",
+        codename: "CLEANROOM",
+        description: "Purging test traces and removing unwanted artifacts.",
+        imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/18144506.jpg",
+        glyph: "🪶",
+        stats: { power: 94, speed: 96, control: 95 }
+      },
+      {
+        index: "05",
+        name: "Jinzo",
+        faction: "YU-GI-OH!",
+        role: "DEFENSIVE",
+        codename: "NULLSTATE",
+        description: "Symbolic neutralization of threats and control monitoring.",
+        imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/77585513.jpg",
+        glyph: "🤖",
+        stats: { power: 93, speed: 89, control: 99 }
+      },
+      {
+        index: "06",
+        name: "Legendary Dragon of White",
+        faction: "YU-GI-OH!",
+        role: "DEFENSIVE",
+        codename: "CRYPTODRAGON",
+        description: "Safeguarding sensitive assets and fortifying critical data.",
+        imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/300102003.jpg",
+        glyph: "🛡️",
+        stats: { power: 97, speed: 87, control: 97 }
+      },
+      {
+        index: "07",
+        name: "Number 39: Utopia",
+        faction: "YU-GI-OH!",
+        role: "DEFENSIVE",
+        codename: "ZERO FORTRESS",
+        description: "Secure defensive perimeter and entry-point monitoring.",
+        imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/84013237.jpg",
+        glyph: "💠",
+        stats: { power: 95, speed: 92, control: 96 }
+      },
+      {
+        index: "08",
+        name: "Pot of Greed",
+        faction: "YU-GI-OH!",
+        role: "DEFENSIVE",
+        codename: "CACHEVAULT",
+        description: "Resource management and secure information retention.",
+        imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/55144522.jpg",
+        glyph: "🏺",
+        stats: { power: 85, speed: 94, control: 98 }
+      },
+      {
+        index: "09",
+        name: "Red-Eyes Black Dragon",
+        faction: "YU-GI-OH!",
+        role: "DEFENSIVE",
+        codename: "NIGHTSTALKER",
+        description: "Nocturnal threat detection and suspicious behavior analysis.",
+        imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/74677422.jpg",
+        glyph: "👁️",
+        stats: { power: 94, speed: 91, control: 92 }
+      },
+      {
+        index: "10",
+        name: "The Winged Dragon of Ra",
+        faction: "YU-GI-OH!",
+        role: "DEFENSIVE",
+        codename: "GODMODE",
+        description: "Emergency defensive response within simulation environments.",
+        imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/10000010.jpg",
+        glyph: "☀️",
+        stats: { power: 100, speed: 93, control: 97 }
+      },
+      {
+        index: "11",
+        name: "Valkyrion the Magna Warrior",
+        faction: "YU-GI-OH!",
+        role: "DEFENSIVE",
+        codename: "TITANCORE",
+        description: "Multi-layered defense and structural integrity.",
+        imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/75347539.jpg",
+        glyph: "🗿",
+        stats: { power: 96, speed: 80, control: 95 }
+      },
+      {
+        index: "12",
+        name: "X-Head Cannon",
+        faction: "YU-GI-OH!",
+        role: "DEFENSIVE",
+        codename: "VULNEREX",
+        description: "Stress-testing the hardness of security controls.",
+        imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/62651957.jpg",
+        glyph: "🎯",
+        stats: { power: 88, speed: 85, control: 91 }
+      },
+      {
+        index: "13",
+        name: "Z-Metal Tank",
+        faction: "YU-GI-OH!",
+        role: "DEFENSIVE",
+        codename: "IRONSTACK",
+        description: "Infrastructure hardening and fault tolerance.",
+        imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/64500000.jpg",
+        glyph: "⚙️",
+        stats: { power: 90, speed: 79, control: 96 }
+      }
     ];
 
+    /**
+     * Complete 128-Entry English ASCII Table (Decimal 0–127)
+     * Each entry provides decimal, hex (0x00–0x7F), 7-bit/8-bit binary, standard mnemonic,
+     * printable glyph (or control notation), English description, and category.
+     */
     const ASCII_CONTROL_META = {
-      0: { mnemonic: "NUL", glyph: "␀", desc: "Null character (string terminator / zero byte)" },
-      1: { mnemonic: "SOH", glyph: "␁", desc: "Start of Heading" },
-      2: { mnemonic: "STX", glyph: "␂", desc: "Start of Text" },
-      3: { mnemonic: "ETX", glyph: "␃", desc: "End of Text (Ctrl+C)" },
-      4: { mnemonic: "EOT", glyph: "␄", desc: "End of Transmission (Ctrl+D)" },
-      5: { mnemonic: "ENQ", glyph: "␅", desc: "Enquiry" },
-      6: { mnemonic: "ACK", glyph: "␆", desc: "Acknowledge" },
-      7: { mnemonic: "BEL", glyph: "␇", desc: "Bell" },
-      8: { mnemonic: "BS", glyph: "␈", desc: "Backspace" },
-      9: { mnemonic: "HT", glyph: "␉", desc: "Horizontal Tab" },
-      10: { mnemonic: "LF", glyph: "␊", desc: "Line Feed" },
-      11: { mnemonic: "VT", glyph: "␋", desc: "Vertical Tab" },
-      12: { mnemonic: "FF", glyph: "␌", desc: "Form Feed" },
-      13: { mnemonic: "CR", glyph: "␍", desc: "Carriage Return" },
-      14: { mnemonic: "SO", glyph: "␎", desc: "Shift Out" },
-      15: { mnemonic: "SI", glyph: "␏", desc: "Shift In" },
-      16: { mnemonic: "DLE", glyph: "␐", desc: "Data Link Escape" },
-      17: { mnemonic: "DC1", glyph: "␑", desc: "Device Control 1 / XON" },
-      18: { mnemonic: "DC2", glyph: "␒", desc: "Device Control 2" },
-      19: { mnemonic: "DC3", glyph: "␓", desc: "Device Control 3 / XOFF" },
-      20: { mnemonic: "DC4", glyph: "␔", desc: "Device Control 4" },
-      21: { mnemonic: "NAK", glyph: "␕", desc: "Negative Acknowledge" },
-      22: { mnemonic: "SYN", glyph: "␖", desc: "Synchronous Idle" },
-      23: { mnemonic: "ETB", glyph: "␗", desc: "End of Transmission Block" },
-      24: { mnemonic: "CAN", glyph: "␘", desc: "Cancel" },
-      25: { mnemonic: "EM", glyph: "␙", desc: "End of Medium" },
-      26: { mnemonic: "SUB", glyph: "␚", desc: "Substitute (Ctrl+Z)" },
-      27: { mnemonic: "ESC", glyph: "␛", desc: "Escape (ANSI CSI initiator)" },
-      28: { mnemonic: "FS", glyph: "␜", desc: "File Separator" },
-      29: { mnemonic: "GS", glyph: "␝", desc: "Group Separator" },
-      30: { mnemonic: "RS", glyph: "␞", desc: "Record Separator" },
-      31: { mnemonic: "US", glyph: "␟", desc: "Unit Separator" }
+      0:  { mnemonic: "NUL", glyph: "␀", desc: "Null character (string terminator / zero byte)" },
+      1:  { mnemonic: "SOH", glyph: "␁", desc: "Start of Heading (frame/header boundary marker)" },
+      2:  { mnemonic: "STX", glyph: "␂", desc: "Start of Text (payload beginning delimiter)" },
+      3:  { mnemonic: "ETX", glyph: "␃", desc: "End of Text (payload termination marker; Ctrl+C)" },
+      4:  { mnemonic: "EOT", glyph: "␄", desc: "End of Transmission (stream completion; Ctrl+D)" },
+      5:  { mnemonic: "ENQ", glyph: "␅", desc: "Enquiry (remote station/session identifier request)" },
+      6:  { mnemonic: "ACK", glyph: "␆", desc: "Acknowledge (positive protocol response)" },
+      7:  { mnemonic: "BEL", glyph: "␇", desc: "Bell (audible or terminal alert signal)" },
+      8:  { mnemonic: "BS",  glyph: "␈", desc: "Backspace (cursor step back / overwrite artifact)" },
+      9:  { mnemonic: "HT",  glyph: "␉", desc: "Horizontal Tab (columnar alignment / TSV delimiter)" },
+      10: { mnemonic: "LF",  glyph: "␊", desc: "Line Feed (newline / Unix record terminator)" },
+      11: { mnemonic: "VT",  glyph: "␋", desc: "Vertical Tab (vertical spacing control)" },
+      12: { mnemonic: "FF",  glyph: "␌", desc: "Form Feed (page break / buffer flush marker)" },
+      13: { mnemonic: "CR",  glyph: "␍", desc: "Carriage Return (return to line start / CRLF)" },
+      14: { mnemonic: "SO",  glyph: "␎", desc: "Shift Out (switch to alternate character set)" },
+      15: { mnemonic: "SI",  glyph: "␏", desc: "Shift In (return to standard character set)" },
+      16: { mnemonic: "DLE", glyph: "␐", desc: "Data Link Escape (byte-stuffing escape prefix)" },
+      17: { mnemonic: "DC1", glyph: "␑", desc: "Device Control 1 / XON (resume transmission)" },
+      18: { mnemonic: "DC2", glyph: "␒", desc: "Device Control 2 (auxiliary device control)" },
+      19: { mnemonic: "DC3", glyph: "␓", desc: "Device Control 3 / XOFF (pause transmission)" },
+      20: { mnemonic: "DC4", glyph: "␔", desc: "Device Control 4 (auxiliary release control)" },
+      21: { mnemonic: "NAK", glyph: "␕", desc: "Negative Acknowledge (frame rejection / retry)" },
+      22: { mnemonic: "SYN", glyph: "␖", desc: "Synchronous Idle (byte synchronization framing)" },
+      23: { mnemonic: "ETB", glyph: "␗", desc: "End of Transmission Block (chunk boundary)" },
+      24: { mnemonic: "CAN", glyph: "␘", desc: "Cancel (discard partial or invalid sequence)" },
+      25: { mnemonic: "EM",  glyph: "␙", desc: "End of Medium (end of data storage/stream)" },
+      26: { mnemonic: "SUB", glyph: "␚", desc: "Substitute (replacement for invalid byte; Ctrl+Z)" },
+      27: { mnemonic: "ESC", glyph: "␛", desc: "Escape (control/ANSI CSI sequence initiator)" },
+      28: { mnemonic: "FS",  glyph: "␜", desc: "File Separator (hierarchical file record delimiter)" },
+      29: { mnemonic: "GS",  glyph: "␝", desc: "Group Separator (structured data group delimiter)" },
+      30: { mnemonic: "RS",  glyph: "␞", desc: "Record Separator (record boundary delimiter)" },
+      31: { mnemonic: "US",  glyph: "␟", desc: "Unit Separator (atomic field/unit delimiter)" }
     };
+
+    const ASCII_PUNCT_DESC = {
+      32: "Space (word separator / whitespace token)",
+      33: "Exclamation Mark (logical negation / bang operator)",
+      34: "Double Quotation Mark (string literal / attribute delimiter)",
+      35: "Number Sign / Hash (comment prefix / anchor)",
+      36: "Dollar Sign (variable / shell expansion / regex end)",
+      37: "Percent Sign (modulo / URL percent-encoding prefix)",
+      38: "Ampersand (bitwise AND / logical AND / background job)",
+      39: "Apostrophe / Single Quote (literal string / character quote)",
+      40: "Left Parenthesis (grouping / function call open)",
+      41: "Right Parenthesis (grouping / function call close)",
+      42: "Asterisk (wildcard / pointer / multiplication)",
+      43: "Plus Sign (addition / concatenation / flag prefix)",
+      44: "Comma (CSV delimiter / argument separator)",
+      45: "Hyphen-Minus (CLI option dash / subtraction / range)",
+      46: "Period / Dot (member access / relative path / decimal)",
+      47: "Slash / Forward Slash (path separator / division / regex)",
+      58: "Colon (key-value / port / namespace separator)",
+      59: "Semicolon (statement terminator / command chain)",
+      60: "Less-Than Sign (input redirect / tag open / comparison)",
+      61: "Equals Sign (assignment / query parameter / comparison)",
+      62: "Greater-Than Sign (output redirect / tag close / comparison)",
+      63: "Question Mark (query string / single-char wildcard)",
+      64: "Commercial At (user@host / decorator / annotation)",
+      91: "Left Square Bracket (array index / character class open)",
+      92: "Backslash (escape character / Windows path separator)",
+      93: "Right Square Bracket (array index / character class close)",
+      94: "Caret (bitwise XOR / regex start / control notation)",
+      95: "Underscore (identifier connector / snake_case)",
+      96: "Grave Accent / Backtick (command substitution / code fence)",
+      123: "Left Curly Brace (block / object / template open)",
+      124: "Vertical Bar / Pipe (bitwise OR / shell pipeline)",
+      125: "Right Curly Brace (block / object / template close)",
+      126: "Tilde (home directory / bitwise NOT / approximation)"
+    };
+
+    function classifyAsciiCategory(dec) {
+      if (dec >= 0 && dec <= 15) return "Control (0–15)";
+      if (dec >= 16 && dec <= 31) return "Control DLE–US (16–31)";
+      if ((dec >= 32 && dec <= 47) || (dec >= 58 && dec <= 64) || (dec >= 91 && dec <= 96) || (dec >= 123 && dec <= 126)) {
+        return "Punctuation & Symbols";
+      }
+      if (dec >= 48 && dec <= 57) return "Digits (48–57)";
+      if (dec >= 65 && dec <= 90) return "Uppercase Letters (65–90)";
+      if (dec >= 97 && dec <= 122) return "Lowercase Letters (97–122)";
+      return "DEL (127)";
+    }
 
     const ASCII_TABLE = Array.from({ length: 128 }, (_, dec) => {
       const hex = "0x" + dec.toString(16).toUpperCase().padStart(2, "0");
       const bin7 = dec.toString(2).padStart(7, "0");
+      const bin8 = dec.toString(2).padStart(8, "0");
+      const category = classifyAsciiCategory(dec);
+
       if (dec <= 31) {
-        const m = ASCII_CONTROL_META[dec];
-        return { dec, hex, bin7, mnemonic: m.mnemonic, glyph: m.glyph, description: m.desc, category: "Control (0–31)" };
+        const meta = ASCII_CONTROL_META[dec];
+        return {
+          dec,
+          hex,
+          bin7,
+          bin8,
+          mnemonic: meta.mnemonic,
+          glyph: meta.glyph,
+          printable: false,
+          description: meta.desc,
+          category
+        };
       }
       if (dec === 127) {
-        return { dec, hex, bin7, mnemonic: "DEL", glyph: "␡", description: "Delete control byte", category: "DEL (127)" };
+        return {
+          dec,
+          hex,
+          bin7,
+          bin8,
+          mnemonic: "DEL",
+          glyph: "␡",
+          printable: false,
+          description: "Delete (erase / rubout control byte)",
+          category
+        };
       }
       const ch = String.fromCharCode(dec);
-      if (dec >= 48 && dec <= 57) return { dec, hex, bin7, mnemonic: `DIGIT_${ch}`, glyph: ch, description: `Digit '${ch}'`, category: "Digits (48–57)" };
-      if ((dec >= 65 && dec <= 90) || (dec >= 97 && dec <= 122)) return { dec, hex, bin7, mnemonic: `CHAR_${ch}`, glyph: ch, description: `Latin letter '${ch}'`, category: "Letters (65–122)" };
-      return { dec, hex, bin7, mnemonic: `SYM_${dec}`, glyph: ch, description: `Printable symbol '${ch}'`, category: "Symbols" };
+      if (dec >= 48 && dec <= 57) {
+        return {
+          dec,
+          hex,
+          bin7,
+          bin8,
+          mnemonic: `DIGIT_${ch}`,
+          glyph: ch,
+          printable: true,
+          description: `ASCII decimal digit '${ch}' (numeric character)`,
+          category
+        };
+      }
+      if (dec >= 65 && dec <= 90) {
+        return {
+          dec,
+          hex,
+          bin7,
+          bin8,
+          mnemonic: `UPPER_${ch}`,
+          glyph: ch,
+          printable: true,
+          description: `Uppercase Latin letter '${ch}'`,
+          category
+        };
+      }
+      if (dec >= 97 && dec <= 122) {
+        return {
+          dec,
+          hex,
+          bin7,
+          bin8,
+          mnemonic: `LOWER_${ch}`,
+          glyph: ch,
+          printable: true,
+          description: `Lowercase Latin letter '${ch}'`,
+          category
+        };
+      }
+      return {
+        dec,
+        hex,
+        bin7,
+        bin8,
+        mnemonic: `SYM_${dec}`,
+        glyph: ch,
+        printable: true,
+        description: ASCII_PUNCT_DESC[dec] || `Printable symbol '${ch}'`,
+        category
+      };
     });
 
+    /**
+     * Explicit ASCII-to-Card Tactical Mappings for Offensive (Pokémon) and Defensive (Yu-Gi-Oh!) units
+     */
     const CARD_ASCII_MAPPINGS = {
-      "PHANTOM": { codes: [0, 27, 28, 31], focus: "NUL (0x00), ESC (0x1B), FS (0x1C), US (0x1F)", tactic: "Detects null-byte termination and escape-sequence blind spots." },
-      "CODESLASH": { codes: [60, 62, 38, 59], focus: "'<' (0x3C), '>' (0x3E), '&' (0x26), ';' (0x3B)", tactic: "Intercepts XSS/HTML injection delimiters and enforces contextual output encoding." },
-      "SHADOWCRYPT": { codes: [27, 16, 92, 37], focus: "ESC (0x1B), DLE (0x10), '\\\\' (0x5C), '%' (0x25)", tactic: "Audits URL percent-encoding and escape sequences before routing or decoding." },
-      "ZERO FORTRESS": { codes: [1, 2, 3, 4], focus: "SOH (0x01), STX (0x02), ETX (0x03), EOT (0x04)", tactic: "Enforces strict transport security (HTTPS/HSTS) and perimeter headers (CSP, X-Frame-Options)." },
-      "CRYPTODRAGON": { codes: [48, 65, 97, 43], focus: "Alphanumeric & token boundaries", tactic: "Prevents secret/token exposure in client-side scripts and enforces strong credential transport." }
+      // Offensive (Pokémon)
+      "PHOENIX.EXE": {
+        codes: [13, 10, 33, 45],
+        focus: "CR (0x0D), LF (0x0A), '!' (0x21), '-' (0x2D)",
+        tactic: "Simulates rapid line-ending and CLI flag stress inputs to test parser responsiveness and timeout recovery."
+      },
+      "INFERNO": {
+        codes: [42, 36, 10, 127],
+        focus: "'*' (0x2A), '$' (0x24), LF (0x0A), DEL (0x7F)",
+        tactic: "Models sustained high-volume token and wildcard load sequences to evaluate throughput stability."
+      },
+      "EVOLUTION": {
+        codes: [65, 97, 48, 43],
+        focus: "'A' (0x41), 'a' (0x61), '0' (0x30), '+' (0x2B)",
+        tactic: "Cycles through uppercase, lowercase, and numeric byte classes to test adaptive input handling."
+      },
+      "PHANTOM": {
+        codes: [0, 27, 28, 31],
+        focus: "NUL (0x00), ESC (0x1B), FS (0x1C), US (0x1F)",
+        tactic: "Examines how telemetry pipelines handle null bytes, escape sequences, and FS–US (0x1C–0x1F) delimiters."
+      },
+      "OVERDRIVE": {
+        codes: [16, 17, 19, 13],
+        focus: "DLE (0x10), XON/DC1 (0x11), XOFF/DC3 (0x13), CR (0x0D)",
+        tactic: "Tests rapid flow-control and framing transitions under burst simulation conditions."
+      },
+      "DEEPFLOOD": {
+        codes: [10, 44, 59, 124],
+        focus: "LF (0x0A), ',' (0x2C), ';' (0x3B), '|' (0x7C)",
+        tactic: "Simulates high-rate stream delimiters and record boundaries to measure queue and buffer resilience."
+      },
+      "OVERMIND": {
+        codes: [30, 31, 61, 38],
+        focus: "RS (0x1E), US (0x1F), '=' (0x3D), '&' (0x26)",
+        tactic: "Analyzes structured field separators and parameter delimiters to predict parsing edge cases."
+      },
+      "SHELLBYTE": {
+        codes: [96, 36, 47, 45],
+        focus: "'`' (0x60), '$' (0x24), '/' (0x2F), '-' (0x2D)",
+        tactic: "Models lightweight reconnaissance syntax and path/flag probes in authorized test environments."
+      },
+      "BLUEVECTOR": {
+        codes: [47, 58, 63, 35],
+        focus: "'/' (0x2F), ':' (0x3A), '?' (0x3F), '#' (0x23)",
+        tactic: "Traces routing, scheme, query, and fragment delimiters across request handling paths."
+      },
+      "WATERWALL": {
+        codes: [60, 62, 34, 39],
+        focus: "'<' (0x3C), '>' (0x3E), '\"' (0x22), '\\'' (0x27)",
+        tactic: "Applies graduated markup and quote characters to verify output encoding and context boundaries."
+      },
+      "DARKTRACE": {
+        codes: [22, 23, 8, 127],
+        focus: "SYN (0x16), ETB (0x17), BS (0x08), DEL (0x7F)",
+        tactic: "Tracks synchronization markers, block ends, and backspace/delete edits across audit trails."
+      },
+      "TIDALGUARD": {
+        codes: [29, 30, 10, 13],
+        focus: "GS (0x1D), RS (0x1E), LF (0x0A), CR (0x0D)",
+        tactic: "Evaluates sustained record-stream integrity under continuous boundary framing."
+      },
+      "TRACEBYTE": {
+        codes: [7, 21, 24, 26],
+        focus: "BEL (0x07), NAK (0x15), CAN (0x18), SUB (0x1A)",
+        tactic: "Monitors alert signals, negative acknowledgements, and cancelled/substituted control bytes."
+      },
+
+      // Defensive (Yu-Gi-Oh!)
+      "WHITEOUT": {
+        codes: [0, 10, 13, 127],
+        focus: "NUL (0x00), LF (0x0A), CR (0x0D), DEL (0x7F)",
+        tactic: "Enforces strict byte-level integrity checks and canonical line-ending normalization across core systems."
+      },
+      "SHADOWCRYPT": {
+        codes: [27, 16, 92, 37],
+        focus: "ESC (0x1B), DLE (0x10), '\\\\' (0x5C), '%' (0x25)",
+        tactic: "Inspects escape prefixes and encoding markers before decoding or passing data to downstream layers."
+      },
+      "CODESLASH": {
+        codes: [60, 62, 38, 59],
+        focus: "'<' (0x3C), '>' (0x3E), '&' (0x26), ';' (0x3B)",
+        tactic: "Intercepts and safely escapes or contextualizes delimiter symbols at parser and template boundaries."
+      },
+      "CLEANROOM": {
+        codes: [12, 24, 26, 127],
+        focus: "FF (0x0C), CAN (0x18), SUB (0x1A), DEL (0x7F)",
+        tactic: "Purges stray control bytes, resets partial buffers, and sanitizes test artifacts after simulations."
+      },
+      "NULLSTATE": {
+        codes: [0, 28, 29, 30, 31],
+        focus: "NUL (0x00), FS–US (0x1C–0x1F)",
+        tactic: "Strips or rejects unexpected NUL and FS–US (0x1C–0x1F) control separators so parsers stay in a known state."
+      },
+      "CRYPTODRAGON": {
+        codes: [48, 65, 97, 43],
+        focus: "'0'–'9' (0x30–0x39), 'A'–'Z' (0x41–0x5A), 'a'–'z' (0x61–0x7A), '+' (0x2B)",
+        tactic: "Validates constrained printable alphabets and structured token formats protecting sensitive data."
+      },
+      "ZERO FORTRESS": {
+        codes: [1, 2, 3, 4],
+        focus: "SOH (0x01), STX (0x02), ETX (0x03), EOT (0x04)",
+        tactic: "Guards frame entry and exit boundaries to ensure every transmission starts and ends cleanly."
+      },
+      "CACHEVAULT": {
+        codes: [17, 19, 23, 58],
+        focus: "XON/DC1 (0x11), XOFF/DC3 (0x13), ETB (0x17), ':' (0x3A)",
+        tactic: "Regulates buffered reads, flow control, and block retention without leaking unvalidated bytes."
+      },
+      "NIGHTSTALKER": {
+        codes: [14, 15, 27, 126],
+        focus: "SO (0x0E), SI (0x0F), ESC (0x1B), '~' (0x7E)",
+        tactic: "Detects charset shifts, escape sequences, and unusual symbol distributions in off-hours logs."
+      },
+      "GODMODE": {
+        codes: [24, 25, 3, 27],
+        focus: "CAN (0x18), EM (0x19), ETX (0x03), ESC (0x1B)",
+        tactic: "Triggers immediate abort, stream halt, and safe fallback states during simulation emergencies."
+      },
+      "TITANCORE": {
+        codes: [91, 93, 123, 125],
+        focus: "'[' (0x5B), ']' (0x5D), '{' (0x7B), '}' (0x7D)",
+        tactic: "Enforces balanced structural brackets and braces across multi-layered configuration and data schemas."
+      },
+      "VULNEREX": {
+        codes: [32, 9, 34, 39],
+        focus: "SP (0x20), HT (0x09), '\"' (0x22), '\\'' (0x27)",
+        tactic: "Tests whitespace and quote boundary enforcement across input validators and parsers."
+      },
+      "IRONSTACK": {
+        codes: [10, 13, 31, 46],
+        focus: "LF (0x0A), CR (0x0D), US (0x1F), '.' (0x2E)",
+        tactic: "Hardens infrastructure parsers against malformed line endings, unit delimiters, and path/field edge cases."
+      }
     };
 
+    function getAsciiEntriesForCard(unit) {
+      const mapping = CARD_ASCII_MAPPINGS[unit.codename];
+      if (!mapping) return [];
+      return mapping.codes
+        .map((code) => ASCII_TABLE[code])
+        .filter(Boolean);
+    }
+
+    function getCardsMappedToAscii(dec) {
+      return DATABASE.filter((unit) => {
+        const mapping = CARD_ASCII_MAPPINGS[unit.codename];
+        return mapping && mapping.codes.includes(dec);
+      });
+    }
+
+    function buildAsciiTableManifest() {
+      return ASCII_TABLE.map(
+        (e) =>
+          `${e.dec} (${e.hex}, ${e.bin7}) [${e.mnemonic}] glyph=${JSON.stringify(e.glyph)} cat="${e.category}": ${e.description}`
+      ).join("\n");
+    }
+
+    function buildCardAsciiMappingManifest() {
+      return DATABASE.map((u) => {
+        const m = CARD_ASCII_MAPPINGS[u.codename];
+        const codeList = m
+          ? m.codes.map((c) => `${c}(${ASCII_TABLE[c].hex}:${ASCII_TABLE[c].mnemonic})`).join(", ")
+          : "N/A";
+        return `[#${u.index}] ${u.name} (${u.codename}, ${u.role}) -> Codes: ${codeList} | Focus: ${m ? m.focus : ""} | Tactic: ${m ? m.tactic : u.description}`;
+      }).join("\n");
+    }
+
+    /**
+     * Loaded Inbox Snapshot Messages for Interactive Search, Summarization & Q&A
+     * Note: Live Gmail API access requires a backend/OAuth bridge outside this session.
+     */
     const INBOX_MESSAGES = [
-      { id: "MSG-01", date: "2026-12-03", sender: "Google", fromAddress: "no-reply@google.com", subject: "Updates to privacy, history, and personalization across Google Search & Play", body: "Notification regarding updates to privacy, history, and personalization controls across Google Search services and Google Play." },
-      { id: "MSG-02", date: "2026-12-03", sender: "Artlist", fromAddress: "hello@artlist.io", subject: "Introducing Artlist Agent for brand-aligned creative campaigns", body: "Promotional announcement for Artlist Agent to generate multi-format creative campaigns." },
-      { id: "MSG-03", date: "2026-11-22", sender: "Google Gemini", fromAddress: "gemini-noreply@google.com", subject: "Update to Keep Activity settings in Gemini Apps", body: "Notice splitting the Keep Activity setting in Gemini Apps into retention duration and model improvement controls." },
-      { id: "MSG-04", date: "2026-11-14", sender: "Google", fromAddress: "gemini-policy@google.com", subject: "Policy use alert: Gemini usage policy notice", body: "Alert regarding usage policy enforcement on Gemini related to deceptive content." }
+      {
+        id: "MSG-01",
+        date: "2026-12-03",
+        sender: "Google",
+        fromAddress: "no-reply@google.com",
+        subject: "Updates to privacy, history, and personalization across Google Search & Play",
+        category: "Privacy & Account",
+        body: "Notification regarding updates to privacy, history, and personalization controls across Google Search services (such as Maps, Translate, and News) and Google Play, separating them from Web & App Activity and adding controls for media retention and AI model training."
+      },
+      {
+        id: "MSG-02",
+        date: "2026-12-03",
+        sender: "Artlist",
+        fromAddress: "hello@artlist.io",
+        subject: "Introducing Artlist Agent for brand-aligned creative campaigns",
+        category: "Promo / Creative AI",
+        body: "Promotional announcement for Artlist Agent to generate multi-format creative campaigns (images, video, audio, and 3D assets) tailored to a brand identity."
+      },
+      {
+        id: "MSG-03",
+        date: "2026-11-22",
+        sender: "Google Gemini",
+        fromAddress: "gemini-noreply@google.com",
+        subject: "Update to Keep Activity settings in Gemini Apps",
+        category: "Gemini Privacy",
+        body: "Notice splitting the Keep Activity setting in Gemini Apps into two independent options: how long chat history is retained, and whether conversation content can be used to improve AI models."
+      },
+      {
+        id: "MSG-04",
+        date: "2026-11-14",
+        sender: "Google",
+        fromAddress: "gemini-policy@google.com",
+        subject: "Policy use alert: Gemini usage policy notice (Phishing / deceptive content)",
+        category: "Security / Policy Alert",
+        body: "Alert regarding usage policy enforcement on Gemini related to content associated with phishing or deceptive lures. Access has not yet been restricted, though repeated policy violations may result in feature or service restrictions."
+      },
+      {
+        id: "MSG-05",
+        date: "2026-11-14",
+        sender: "Google",
+        fromAddress: "policy-support@google.com",
+        subject: "Follow-up notice: Gemini usage policy & account safeguards",
+        category: "Security / Policy Alert",
+        body: "Second policy notice reiterating Gemini usage standards against phishing and social engineering material, recommending review of automated workflows and prompts."
+      },
+      {
+        id: "MSG-06",
+        date: "2026-11-28",
+        sender: "Artlist",
+        fromAddress: "deals@artlist.io",
+        subject: "Cyber Monday & Black Friday creative subscription offers",
+        category: "Promo / Billing",
+        body: "Seasonal promotional offers from Artlist covering Cyber Monday and Black Friday discounts on AI and stock creative plans."
+      }
     ];
 
-    /**
-     * =========================================================================
-     * ZERO-KEY LOCAL SECURITY & VULNERABILITY AUDIT ENGINE
-     * =========================================================================
-     */
-    function isUrlAuditCommand(rawQuery) {
-      const trimmed = rawQuery.trim();
-      return /^(?:audit-url|scan-url|check-url|analyze-url)\b/i.test(trimmed) || /^https?:\/\/[^\s"'<>]+$/i.test(trimmed);
-    }
-
-    function isCodeAuditCommand(rawQuery) {
-      return /^(?:audit-code|scan-code|check-code)\b/i.test(rawQuery.trim());
-    }
-
-    function extractUrlFromCommand(rawQuery) {
-      const trimmed = rawQuery.trim();
-      const prefixMatch = trimmed.match(/^(?:audit-url|scan-url|check-url|analyze-url)\s+(.+)$/i);
-      const candidate = prefixMatch ? prefixMatch[1].trim() : trimmed;
-      const urlMatch = candidate.match(/https?:\/\/[^\s"'<>]+/i);
-      return urlMatch ? urlMatch[0] : null;
-    }
-
-    function analyzeUrlLocally(urlStr) {
-      const findings = [];
-      let parsed;
-      try {
-        parsed = new URL(urlStr);
-      } catch {
-        return {
-          valid: false,
-          findings: [{
-            severity: "HIGH",
-            title: "Malformed URL Syntax",
-            detail: "The provided URL could not be parsed by the standard WHATWG URL parser.",
-            fix: "Verify scheme (https://), hostname, and URL-encoded characters.",
-            unit: "ZERO FORTRESS"
-          }]
-        };
-      }
-
-      if (parsed.protocol === "http:") {
-        findings.push({
-          severity: "HIGH",
-          title: "Unencrypted Cleartext HTTP Protocol",
-          detail: `Target uses \`http:\` instead of \`https:\`. Credentials, session cookies, and query parameters are exposed to network interception (MitM).`,
-          fix: "Enforce HTTPS with TLS 1.2+ and add a Strict-Transport-Security (HSTS) response header.",
-          unit: "ZERO FORTRESS"
-        });
-      }
-
-      if (/^\d{1,3}(\.\d{1,3}){3}$/.test(parsed.hostname)) {
-        findings.push({
-          severity: "MEDIUM",
-          title: "Direct IP Address Hostname",
-          detail: `Host \`${parsed.hostname}\` uses a raw IPv4 address rather than a domain name, often bypassing standard TLS certificate hostname validation.`,
-          fix: "Serve the application behind a valid domain name with a trusted TLS certificate.",
-          unit: "WHITEOUT"
-        });
-      }
-
-      if (parsed.port && !["80", "443"].includes(parsed.port)) {
-        findings.push({
-          severity: "LOW",
-          title: `Exposed Non-Standard Port (${parsed.port})`,
-          detail: `Port \`${parsed.port}\` is exposed in the URL, which may indicate an internal admin panel, debug server, or staging service.`,
-          fix: "Restrict non-standard ports via firewall rules and route public traffic through a reverse proxy on port 443.",
-          unit: "IRONSTACK"
-        });
-      }
-
-      const redirectParams = ["url", "next", "redirect", "redirect_uri", "return", "returnurl", "dest", "target", "goto", "continue"];
-      const sensitiveParams = ["token", "api_key", "apikey", "secret", "password", "passwd", "auth", "jwt", "session"];
-
-      for (const [key, value] of parsed.searchParams.entries()) {
-        const lowerKey = key.toLowerCase();
-
-        if (redirectParams.includes(lowerKey) || (/^(https?:)?\/\//i.test(value) && value.length > 4)) {
-          findings.push({
-            severity: "HIGH",
-            title: `Potential Open Redirect / SSRF Parameter (\`${key}\`)`,
-            detail: `Parameter \`${key}=${value.slice(0, 60)}\` accepts a URL or redirect destination. Attackers can abuse unvalidated redirects for phishing or SSRF.`,
-            fix: "Validate redirect targets against a strict server-side allowlist of trusted relative paths or domains.",
-            unit: "SHADOWCRYPT"
-          });
+    function searchInboxMessages(queryStr, senderOnly = false) {
+      const q = (queryStr || "").trim().toLowerCase();
+      if (!q) return [...INBOX_MESSAGES];
+      return INBOX_MESSAGES.filter((msg) => {
+        if (senderOnly) {
+          return (
+            msg.sender.toLowerCase().includes(q) ||
+            msg.fromAddress.toLowerCase().includes(q)
+          );
         }
-
-        if (sensitiveParams.includes(lowerKey)) {
-          findings.push({
-            severity: "HIGH",
-            title: `Sensitive Credential/Token in URL Query (\`${key}\`)`,
-            detail: `Parameter \`${key}\` carries sensitive authentication data in the URL, which leaks into browser history, server logs, and Referer headers.`,
-            fix: "Transmit tokens and credentials in HTTP Authorization headers or HttpOnly Secure cookies, never in URL query strings.",
-            unit: "CRYPTODRAGON"
-          });
-        }
-
-        if (/<script|javascript:|on\w+\s*=|alert\s*\(|document\.cookie|onerror|onload/i.test(value)) {
-          findings.push({
-            severity: "HIGH",
-            title: `Reflected XSS Payload Pattern in Parameter (\`${key}\`)`,
-            detail: `Parameter \`${key}\` contains HTML/JavaScript execution characters or event handlers (\`${value.slice(0, 50)}\`).`,
-            fix: "Apply context-aware HTML entity encoding on output and deploy a strict Content-Security-Policy (CSP).",
-            unit: "CODESLASH"
-          });
-        }
-
-        if (/(\.\.\/|\.\.\\|%2e%2e)/i.test(value)) {
-          findings.push({
-            severity: "HIGH",
-            title: `Directory / Path Traversal Sequence in (\`${key}\`)`,
-            detail: `Parameter \`${key}\` includes \`../\` traversal sequences that could access files outside the intended root directory.`,
-            fix: "Canonicalize file paths server-side and enforce strict base-directory containment checks.",
-            unit: "NULLSTATE"
-          });
-        }
-
-        if (/('|\bOR\b\s+1=1|\bUNION\b\s+\bSELECT\b|--|;\s*DROP\b)/i.test(value)) {
-          findings.push({
-            severity: "HIGH",
-            title: `SQL Injection Signature in Parameter (\`${key}\`)`,
-            detail: `Parameter \`${key}\` contains SQL control syntax (\`${value.slice(0, 50)}\`).`,
-            fix: "Use parameterized queries (prepared statements) for all database operations.",
-            unit: "CODESLASH"
-          });
-        }
-      }
-
-      if (parsed.hash && parsed.hash.length > 1) {
-        findings.push({
-          severity: "INFO",
-          title: "URL Fragment (#) Present — DOM XSS Surface",
-          detail: `Fragment \`${parsed.hash.slice(0, 50)}\` is processed client-side by JavaScript. Unsafe use of \`location.hash\` in \`innerHTML\` or \`eval\` causes DOM XSS.`,
-          fix: "Use safe DOM APIs like \`textContent\` instead of \`innerHTML\` when reading \`location.hash\`.",
-          unit: "CODESLASH"
-        });
-      }
-
-      return { valid: true, parsed, findings };
-    }
-
-    function analyzeSourceCodeLocally(sourceText, headersInfo = null) {
-      const findings = [];
-      const titleMatch = sourceText.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-      const pageTitle = titleMatch ? titleMatch[1].replace(/\s+/g, " ").trim().slice(0, 100) : "Snippet / Untitled";
-      const scriptTags = (sourceText.match(/<script\b/gi) || []).length;
-
-      const domSinkMatches = sourceText.match(/(?:innerHTML|outerHTML|insertAdjacentHTML)\s*=|document\.write(?:ln)?\s*\(|\beval\s*\(|new\s+Function\s*\(|setTimeout\s*\(\s*["']/gi);
-      if (domSinkMatches) {
-        const uniqueSinks = [...new Set(domSinkMatches.map((s) => s.trim()))].join(", ");
-        findings.push({
-          severity: "HIGH",
-          title: "Dangerous DOM / Code Execution Sinks Detected",
-          detail: `Found high-risk sink(s): \`${uniqueSinks}\`. If user-controlled data (URL params, hash, storage) reaches these sinks, attackers can execute arbitrary JavaScript (DOM XSS).`,
-          fix: "Replace `innerHTML` with `textContent`, sanitize rich HTML with DOMPurify, and eliminate `eval()` / `document.write()`.",
-          unit: "CODESLASH"
-        });
-      }
-
-      const secretMatch = sourceText.match(/(?:api[_-]?key|secret[_-]?key|access[_-]?token|auth[_-]?token|password|aws_secret|private_key|bearer)\s*[:=]\s*["'][A-Za-z0-9_\-\.]{10,}["']/i);
-      if (secretMatch) {
-        findings.push({
-          severity: "HIGH",
-          title: "Potential Hardcoded Secret or Credential in Source",
-          detail: `Detected credential-like assignment (\`${secretMatch[0].slice(0, 32)}...\`) exposed in client-facing source code.`,
-          fix: "Revoke the exposed credential immediately and move secrets to server-side environment variables.",
-          unit: "CRYPTODRAGON"
-        });
-      }
-
-      const forms = [...sourceText.matchAll(/<form\b([^>]*)>([\s\S]*?)<\/form>/gi)];
-      forms.forEach((f, idx) => {
-        const attrs = f[1] || "";
-        const body = f[2] || "";
-        if (/action\s*=\s*["']http:\/\//i.test(attrs)) {
-          findings.push({
-            severity: "HIGH",
-            title: `Form #${idx + 1} Submits Data Over Cleartext HTTP`,
-            detail: "The form `action` points to an unencrypted `http://` endpoint, exposing submitted user data.",
-            fix: "Change the form action URL to `https://`.",
-            unit: "ZERO FORTRESS"
-          });
-        }
-        if (/type\s*=\s*["']password["']/i.test(body) && !/csrf|token|_token|authenticity/i.test(body)) {
-          findings.push({
-            severity: "MEDIUM",
-            title: `Password Form #${idx + 1} Missing Visible Anti-CSRF Token`,
-            detail: "A form containing a password field has no visible CSRF token input.",
-            fix: "Include a server-verified anti-CSRF token and set `SameSite=Lax` or `Strict` on session cookies.",
-            unit: "TITANCORE"
-          });
-        }
+        return (
+          msg.sender.toLowerCase().includes(q) ||
+          msg.fromAddress.toLowerCase().includes(q) ||
+          msg.subject.toLowerCase().includes(q) ||
+          msg.category.toLowerCase().includes(q) ||
+          msg.body.toLowerCase().includes(q) ||
+          msg.date.includes(q) ||
+          msg.id.toLowerCase().includes(q)
+        );
       });
-
-      const unsafeBlankLinks = (sourceText.match(/<a\b[^>]*target\s*=\s*["']_blank["'](?![^>]*rel\s*=\s*["'][^"']*noopener)[^>]*>/gi) || []).length;
-      if (unsafeBlankLinks > 0) {
-        findings.push({
-          severity: "LOW",
-          title: `${unsafeBlankLinks} External Link(s) Missing rel="noopener noreferrer"`,
-          detail: "Links with `target=\"_blank\"` without `noopener` allow newly opened tabs to access `window.opener` in legacy browsers.",
-          fix: "Add `rel=\"noopener noreferrer\"` to all `target=\"_blank\"` anchor tags.",
-          unit: "CLEANROOM"
-        });
-      }
-
-      const externalScriptsWithoutSri = (sourceText.match(/<script\b[^>]*src\s*=\s*["']https?:\/\/(?![^>]*\bintegrity=)[^>]*>/gi) || []).length;
-      if (externalScriptsWithoutSri > 0) {
-        findings.push({
-          severity: "LOW",
-          title: `${externalScriptsWithoutSri} External Script(s) Without Subresource Integrity (SRI)`,
-          detail: "Third-party scripts loaded without an `integrity=\"sha384-...\"` attribute can execute malicious code if the CDN is compromised.",
-          fix: "Add `integrity` hashes and `crossorigin=\"anonymous\"` to external `<script>` tags.",
-          unit: "WHITEOUT"
-        });
-      }
-
-      const hasMetaCsp = /http-equiv\s*=\s*["']Content-Security-Policy["']/i.test(sourceText);
-      const hasHeaderCsp = headersInfo && headersInfo.csp && headersInfo.csp !== "not-present-or-hidden";
-      if (!hasMetaCsp && !hasHeaderCsp) {
-        findings.push({
-          severity: "INFO",
-          title: "Content-Security-Policy (CSP) Not Detected",
-          detail: "No CSP meta tag or readable CSP response header was found. Without CSP, XSS impact increases significantly.",
-          fix: "Configure a restrictive `Content-Security-Policy` HTTP header limiting `script-src` and `object-src`.",
-          unit: "ZERO FORTRESS"
-        });
-      }
-
-      return { pageTitle, scriptTags, findings };
     }
 
-    async function fetchPageSourceForAudit(urlStr) {
-      try {
-        const res = await fetch(urlStr, { method: "GET", mode: "cors" });
-        const contentType = res.headers.get("content-type") || "unknown";
-        const csp = res.headers.get("content-security-policy") || "not-present-or-hidden";
-        const xfo = res.headers.get("x-frame-options") || "not-present-or-hidden";
-        const text = await res.text();
-        return {
-          fetched: true,
-          status: res.status,
-          contentType,
-          headersInfo: { csp, xfo },
-          html: text.slice(0, 40000)
-        };
-      } catch (err) {
-        return {
-          fetched: false,
-          reason: err?.message || "Blocked by browser CORS policy"
-        };
-      }
-    }
-
-    function formatFindingsReport(titleHeader, metaBullets, findings) {
-      const severityOrder = { HIGH: 1, MEDIUM: 2, LOW: 3, INFO: 4 };
-      const sorted = [...findings].sort((a, b) => (severityOrder[a.severity] || 9) - (severityOrder[b.severity] || 9));
-
-      const lines = [
-        `## ${titleHeader}`,
-        ...metaBullets,
-        "---"
-      ];
-
-      if (sorted.length === 0) {
-        lines.push("- **[PASS // LOW RISK]** No obvious URL parameter anomalies or static HTML/JS vulnerability patterns were flagged in this pass.");
-        lines.push("- **Recommendation**: For deeper server-side auditing, verify HTTP security headers (`CSP`, `HSTS`, `X-Frame-Options`) and authentication logic.");
-        return lines.join("\n");
-      }
-
-      lines.push(`### Detected Security Findings (${sorted.length})`);
-      sorted.forEach((item, i) => {
-        lines.push(`- **[${item.severity}] ${i + 1}. ${item.title}** (Defense Unit: \`${item.unit}\`)`);
-        lines.push(`  - **Observation**: ${item.detail}`);
-        lines.push(`  - **Remediation**: ${item.fix}`);
-      });
-
-      return lines.join("\n");
+    function formatInboxContextForAi(messages) {
+      if (!messages.length) return "No matching inbox messages found.";
+      return messages
+        .map(
+          (m) =>
+            `[${m.id} | ${m.date}] From: ${m.sender} <${m.fromAddress}> | Subject: ${m.subject} | Category: ${m.category}\nBody: ${m.body}`
+        )
+        .join("\n---\n");
     }
 
     /**
-     * =========================================================================
-     * UI RENDERING & TERMINAL HANDLERS
-     * =========================================================================
+     * Generates a sleek SVG holographic fallback data-URI if an external artwork image is blocked or offline
      */
     function createCyberFallbackDataUri(unit) {
       const isOffense = unit.role === "OFFENSIVE";
       const primary = isOffense ? "#ff2a5f" : "#00f3ff";
-      const initials = unit.name.split(/[\s:-]+/).map((w) => w[0]).join("").slice(0, 3).toUpperCase();
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320"><rect width="320" height="320" rx="24" fill="#0b1222"/><circle cx="160" cy="145" r="54" fill="#060a14" stroke="${primary}" stroke-width="2"/><text x="160" y="158" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="34" fill="#ffffff">${initials}</text><text x="160" y="232" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="13" fill="${primary}">${unit.codename}</text></svg>`;
+      const secondary = isOffense ? "#ff6b00" : "#3b82f6";
+      const initials = unit.name
+        .split(/[\s:-]+/)
+        .map((word) => word[0])
+        .join("")
+        .slice(0, 3)
+        .toUpperCase();
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+          <defs>
+            <radialGradient id="bg" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="${primary}" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#060a14" stop-opacity="0.98"/>
+            </radialGradient>
+          </defs>
+          <rect width="320" height="320" rx="24" fill="url(#bg)"/>
+          <polygon points="160,28 274,94 274,226 160,292 46,226 46,94" fill="none" stroke="${primary}" stroke-width="2.5" stroke-opacity="0.75"/>
+          <polygon points="160,48 256,104 256,216 160,272 64,216 64,104" fill="none" stroke="${secondary}" stroke-width="1.2" stroke-dasharray="6 6" stroke-opacity="0.7"/>
+          <circle cx="160" cy="145" r="54" fill="#0b1222" stroke="${primary}" stroke-width="2"/>
+          <text x="160" y="158" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="34" fill="#ffffff">${initials}</text>
+          <text x="160" y="232" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="13" fill="${primary}" letter-spacing="2">${unit.codename}</text>
+          <text x="160" y="252" text-anchor="middle" font-family="monospace" font-size="10" fill="#94a3b8" letter-spacing="1.5">${unit.faction} // #${unit.index}</text>
+        </svg>
+      `.trim();
+
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
+    // State
     let currentFilter = "ALL";
     let searchQuery = "";
     let activeModalUnit = null;
@@ -914,6 +1419,7 @@
     let asciiInspectorSearch = "";
     let mailInspectorSearch = "";
 
+    // DOM Elements
     const offensiveGrid = document.getElementById("offensiveGrid");
     const defensiveGrid = document.getElementById("defensiveGrid");
     const offensiveSection = document.getElementById("offensiveSection");
@@ -924,12 +1430,16 @@
     const clearSearchBtn = document.getElementById("clearSearchBtn");
     const filterButtons = document.querySelectorAll(".filter-btn");
     const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+
+    // Modal DOM Elements
     const detailModal = document.getElementById("detailModal");
     const modalBox = document.getElementById("modalBox");
     const closeModalBtn = document.getElementById("closeModalBtn");
     const copyDossierBtn = document.getElementById("copyDossierBtn");
     const modalAskAiBtn = document.getElementById("modalAskAiBtn");
     const copyFeedback = document.getElementById("copyFeedback");
+
+    // AI Slide-Over Drawer DOM Elements
     const aiDrawerBackdrop = document.getElementById("aiDrawerBackdrop");
     const aiDrawerPanel = document.getElementById("aiDrawerPanel");
     const openAiDrawerBtn = document.getElementById("openAiDrawerBtn");
@@ -942,6 +1452,7 @@
     const toggleMailInspectorBtn = document.getElementById("toggleMailInspectorBtn");
     const mailInspectorPanel = document.getElementById("mailInspectorPanel");
     const mailInspectorFilter = document.getElementById("mailInspectorFilter");
+    const mailInspectorQuestion = document.getElementById("mailInspectorQuestion");
     const mailInspectorList = document.getElementById("mailInspectorList");
     const mailSummarizeAllBtn = document.getElementById("mailSummarizeAllBtn");
     const mailAddCustomBtn = document.getElementById("mailAddCustomBtn");
@@ -952,76 +1463,199 @@
     const terminalSubmitBtn = document.getElementById("terminalSubmitBtn");
     const quickCmdChips = document.querySelectorAll(".quick-cmd-chip");
 
+    let isAiLoading = false;
+
+    /**
+     * Builds a clean, airy card element with generous breathing room
+     */
     function createCardElement(unit) {
       const isOffense = unit.role === "OFFENSIVE";
       const card = document.createElement("article");
       card.tabIndex = 0;
-      card.className = `card-base group flex flex-col justify-between rounded-2xl p-6 cursor-pointer focus:outline-none focus:ring-2 ${isOffense ? "card-offensive focus:ring-rose-400/60" : "card-defensive focus:ring-sky-400/60"}`;
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", `${unit.name}, Codename ${unit.codename}, Role ${unit.role}`);
+
+      card.className = `card-base group flex flex-col justify-between rounded-2xl p-6 cursor-pointer focus:outline-none focus:ring-2 ${
+        isOffense
+          ? "card-offensive focus:ring-rose-400/60"
+          : "card-defensive focus:ring-sky-400/60"
+      }`;
+
       const fallbackSrc = createCyberFallbackDataUri(unit);
 
       card.innerHTML = `
         <div>
+          <!-- Minimal Header: Index + Codename -->
           <div class="flex items-center justify-between gap-2">
-            <span class="font-mono text-xs font-semibold text-slate-500">#${unit.index}</span>
-            <span class="rounded-md border border-slate-800 bg-[#0b0f17] px-2.5 py-0.5 font-mono text-xs font-semibold tracking-wider text-amber-300/95">${unit.codename}</span>
+            <span class="font-mono text-xs font-semibold text-slate-500">
+              #${unit.index}
+            </span>
+            <span class="rounded-md border border-slate-800 bg-[#0b0f17] px-2.5 py-0.5 font-mono text-xs font-semibold tracking-wider text-amber-300/95">
+              ${unit.codename}
+            </span>
           </div>
+
+          <!-- Calm Character Artwork Frame -->
           <div class="artwork-frame mt-4 flex h-44 w-full items-center justify-center overflow-hidden rounded-xl border border-slate-800/80 p-4">
-            <img src="${unit.imageUrl}" alt="${unit.name}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSrc}';" class="h-36 w-36 object-contain transition-transform duration-300 group-hover:scale-105" />
+            <img
+              src="${unit.imageUrl}"
+              alt="${unit.name}"
+              loading="lazy"
+              onerror="this.onerror=null; this.src='${fallbackSrc}';"
+              class="h-36 w-36 object-contain transition-transform duration-300 group-hover:scale-105"
+            />
           </div>
+
+          <!-- Character Name & Role Pill -->
           <div class="mt-5 flex items-start justify-between gap-2">
-            <h3 class="font-display text-lg font-bold tracking-wide text-slate-100 group-hover:text-white">${unit.name}</h3>
-            <span class="shrink-0 rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${isOffense ? "bg-rose-500/15 text-rose-300 border border-rose-500/30" : "bg-sky-500/15 text-sky-300 border border-sky-500/30"}">${unit.role}</span>
+            <h3 class="font-display text-lg font-bold tracking-wide text-slate-100 group-hover:text-white">
+              ${unit.name}
+            </h3>
+            <span class="shrink-0 rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${
+              isOffense
+                ? "bg-rose-500/15 text-rose-300 border border-rose-500/30"
+                : "bg-sky-500/15 text-sky-300 border border-sky-500/30"
+            }">
+              ${unit.role}
+            </span>
           </div>
-          <p class="mt-3 text-sm leading-relaxed text-slate-300/90">${unit.description}</p>
+
+          <!-- Clean English Description -->
+          <p class="mt-3 text-sm leading-relaxed text-slate-300/90">
+            ${unit.description}
+          </p>
         </div>
+
+        <!-- Subtle Non-Intrusive Footer Hint -->
         <div class="mt-5 flex items-center justify-between border-t border-slate-800/70 pt-3.5 font-mono text-[11px] text-slate-500">
           <span>${unit.faction}</span>
-          <span class="transition-colors ${isOffense ? "group-hover:text-rose-300" : "group-hover:text-sky-300"}">Inspect →</span>
+          <span class="transition-colors ${
+            isOffense ? "group-hover:text-rose-300" : "group-hover:text-sky-300"
+          }">
+            Inspect →
+          </span>
         </div>
       `;
+
+      // Open modal on click or Enter/Space key
       card.addEventListener("click", () => openModal(unit));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openModal(unit);
+        }
+      });
+
       return card;
     }
 
+    /**
+     * Renders filtered cards into Offensive and Defensive grids
+     */
     function renderDatabase() {
       offensiveGrid.innerHTML = "";
       defensiveGrid.innerHTML = "";
+
       const q = searchQuery.trim().toLowerCase();
-      const filtered = DATABASE.filter((u) => {
-        const matchesFilter = currentFilter === "ALL" || u.role === currentFilter;
-        const matchesQuery = !q || u.name.toLowerCase().includes(q) || u.codename.toLowerCase().includes(q) || u.description.toLowerCase().includes(q);
+
+      const filtered = DATABASE.filter((unit) => {
+        const matchesFilter =
+          currentFilter === "ALL" || unit.role === currentFilter;
+        const matchesQuery =
+          !q ||
+          unit.name.toLowerCase().includes(q) ||
+          unit.codename.toLowerCase().includes(q) ||
+          unit.role.toLowerCase().includes(q) ||
+          unit.faction.toLowerCase().includes(q) ||
+          unit.description.toLowerCase().includes(q) ||
+          unit.index.includes(q);
+
         return matchesFilter && matchesQuery;
       });
-      const off = filtered.filter((u) => u.role === "OFFENSIVE");
-      const def = filtered.filter((u) => u.role === "DEFENSIVE");
-      off.forEach((u) => offensiveGrid.appendChild(createCardElement(u)));
-      def.forEach((u) => defensiveGrid.appendChild(createCardElement(u)));
-      offensiveSection.classList.toggle("hidden", off.length === 0);
-      defensiveSection.classList.toggle("hidden", def.length === 0);
+
+      const offensiveUnits = filtered.filter((u) => u.role === "OFFENSIVE");
+      const defensiveUnits = filtered.filter((u) => u.role === "DEFENSIVE");
+
+      offensiveUnits.forEach((unit) => {
+        offensiveGrid.appendChild(createCardElement(unit));
+      });
+
+      defensiveUnits.forEach((unit) => {
+        defensiveGrid.appendChild(createCardElement(unit));
+      });
+
+      // Toggle section visibility cleanly
+      offensiveSection.classList.toggle("hidden", offensiveUnits.length === 0);
+      defensiveSection.classList.toggle("hidden", defensiveUnits.length === 0);
       emptyState.classList.toggle("hidden", filtered.length > 0);
+
       visibleCountEl.textContent = filtered.length;
     }
 
+    /**
+     * Opens Tactical Inspection Modal for a selected unit
+     */
     function openModal(unit) {
       activeModalUnit = unit;
       const isOffense = unit.role === "OFFENSIVE";
       const fallbackSrc = createCyberFallbackDataUri(unit);
-      modalBox.className = `relative w-full max-w-xl overflow-hidden rounded-2xl border ${isOffense ? "border-rose-500/45" : "border-sky-500/45"} bg-[#121826] shadow-2xl transition-all`;
+
+      modalBox.className = `relative w-full max-w-xl overflow-hidden rounded-2xl border ${
+        isOffense ? "border-rose-500/45" : "border-sky-500/45"
+      } bg-[#121826] shadow-2xl transition-all`;
+
       document.getElementById("modalIndex").textContent = `#${unit.index}`;
-      document.getElementById("modalFaction").textContent = `${unit.faction} // ${unit.role}`;
+      const factionEl = document.getElementById("modalFaction");
+      factionEl.textContent = `${unit.faction} // ${unit.role}`;
+      factionEl.className = `font-mono text-xs font-semibold uppercase tracking-wider ${
+        isOffense ? "text-rose-300" : "text-sky-300"
+      }`;
+
+      const artFrame = document.getElementById("modalArtFrame");
+      artFrame.className = `artwork-frame flex h-40 w-40 shrink-0 items-center justify-center overflow-hidden rounded-2xl border ${
+        isOffense ? "border-rose-500/30" : "border-sky-500/30"
+      } p-3`;
+
       const modalImg = document.getElementById("modalImage");
       modalImg.src = unit.imageUrl;
-      modalImg.onerror = function () { this.onerror = null; this.src = fallbackSrc; };
+      modalImg.alt = unit.name;
+      modalImg.onerror = function () {
+        this.onerror = null;
+        this.src = fallbackSrc;
+      };
+
       document.getElementById("modalTitle").textContent = unit.name;
       document.getElementById("modalCodename").textContent = `CODENAME: ${unit.codename}`;
-      document.getElementById("modalRole").textContent = `ROLE: ${unit.role}`;
+
+      const roleEl = document.getElementById("modalRole");
+      roleEl.textContent = `ROLE: ${unit.role}`;
+      roleEl.className = `rounded-md px-2.5 py-1 font-mono text-xs font-semibold uppercase ${
+        isOffense
+          ? "bg-rose-500/15 text-rose-300 border border-rose-500/35"
+          : "bg-sky-500/15 text-sky-300 border border-sky-500/35"
+      }`;
+
       document.getElementById("modalDescription").textContent = unit.description;
+
+      // Telemetry Bars
+      const barColor = isOffense ? "bg-rose-400" : "bg-sky-400";
       document.getElementById("statPowerVal").textContent = `${unit.stats.power}%`;
       document.getElementById("statSpeedVal").textContent = `${unit.stats.speed}%`;
       document.getElementById("statControlVal").textContent = `${unit.stats.control}%`;
-      document.getElementById("statPowerBar").style.width = `${unit.stats.power}%`;
-      document.getElementById("statSpeedBar").style.width = `${unit.stats.speed}%`;
-      document.getElementById("statControlBar").style.width = `${unit.stats.control}%`;
+
+      const pBar = document.getElementById("statPowerBar");
+      const sBar = document.getElementById("statSpeedBar");
+      const cBar = document.getElementById("statControlBar");
+
+      pBar.className = `h-full rounded-full ${barColor}`;
+      sBar.className = `h-full rounded-full ${barColor}`;
+      cBar.className = `h-full rounded-full ${barColor}`;
+
+      pBar.style.width = `${unit.stats.power}%`;
+      sBar.style.width = `${unit.stats.speed}%`;
+      cBar.style.width = `${unit.stats.control}%`;
+
+      copyFeedback.classList.add("opacity-0");
       detailModal.classList.remove("hidden");
       detailModal.classList.add("flex");
     }
@@ -1032,6 +1666,7 @@
       activeModalUnit = null;
     }
 
+    // Event Listeners: Filter Tabs
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         currentFilter = btn.dataset.filter;
@@ -1039,87 +1674,535 @@
           b.classList.remove("border-slate-600", "bg-slate-800/90", "text-white");
           b.classList.add("border-slate-800", "bg-[#121826]");
         });
+        btn.classList.remove("border-slate-800", "bg-[#121826]");
         btn.classList.add("border-slate-600", "bg-slate-800/90", "text-white");
         renderDatabase();
       });
     });
 
+    // Event Listeners: Search
     searchInput.addEventListener("input", (e) => {
       searchQuery = e.target.value;
-      clearSearchBtn.classList.toggle("hidden", !searchQuery);
+      clearSearchBtn.classList.toggle("hidden", searchQuery.length === 0);
       renderDatabase();
     });
+
     clearSearchBtn.addEventListener("click", () => {
       searchQuery = "";
       searchInput.value = "";
       clearSearchBtn.classList.add("hidden");
       renderDatabase();
     });
+
     resetFiltersBtn.addEventListener("click", () => {
       currentFilter = "ALL";
       searchQuery = "";
       searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      filterButtons.forEach((b) => {
+        b.classList.remove("border-slate-600", "bg-slate-800/90", "text-white");
+        b.classList.add("border-slate-800", "bg-[#121826]");
+      });
+      filterButtons[0].classList.remove("border-slate-800", "bg-[#121826]");
+      filterButtons[0].classList.add("border-slate-600", "bg-slate-800/90", "text-white");
       renderDatabase();
     });
+
+    // Event Listeners: Modal & Drawer Escape Key
     closeModalBtn.addEventListener("click", closeModal);
-    detailModal.addEventListener("click", (e) => { if (e.target === detailModal) closeModal(); });
-    copyDossierBtn.addEventListener("click", () => {
-      if (!activeModalUnit) return;
-      navigator.clipboard?.writeText(`[#${activeModalUnit.index}] ${activeModalUnit.name} (${activeModalUnit.codename}): ${activeModalUnit.description}`);
-      copyFeedback.classList.remove("opacity-0");
-      setTimeout(() => copyFeedback.classList.add("opacity-0"), 2000);
+    detailModal.addEventListener("click", (e) => {
+      if (e.target === detailModal) closeModal();
     });
-    modalAskAiBtn.addEventListener("click", () => {
-      if (!activeModalUnit) return;
-      const u = activeModalUnit;
-      closeModal();
-      openAiDrawer();
-      executeTerminalQuery(`unit ${u.codename}`);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!detailModal.classList.contains("hidden")) closeModal();
+        if (!aiDrawerBackdrop.classList.contains("hidden")) closeAiDrawer();
+      }
     });
 
+    // Copy Entry Spec using document.execCommand('copy')
+    copyDossierBtn.addEventListener("click", () => {
+      if (!activeModalUnit) return;
+      const textToCopy = `[#${activeModalUnit.index}] ${activeModalUnit.name} | Faction: ${activeModalUnit.faction} | Codename: ${activeModalUnit.codename} | Role: ${activeModalUnit.role} | Description: ${activeModalUnit.description}`;
+      const tempTextArea = document.createElement("textarea");
+      tempTextArea.value = textToCopy;
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+      try {
+        document.execCommand("copy");
+        copyFeedback.classList.remove("opacity-0");
+        setTimeout(() => copyFeedback.classList.add("opacity-0"), 2200);
+      } catch (err) {
+        console.error("Copy failed", err);
+      }
+      document.body.removeChild(tempTextArea);
+    });
+
+    // Modal "Deep-Dive with AI" button
+    modalAskAiBtn.addEventListener("click", () => {
+      if (!activeModalUnit) return;
+      const targetUnit = activeModalUnit;
+      closeModal();
+      triggerUnitDeepDive(targetUnit);
+    });
+
+    /**
+     * Optional Toggleable ASCII Reference Inspector (Closed by Default)
+     */
+    function renderAsciiInspectorList() {
+      const q = asciiInspectorSearch.trim().toLowerCase();
+
+      const filtered = ASCII_TABLE.filter((entry) => {
+        let matchesRange = true;
+        if (activeAsciiRange === "control") matchesRange = entry.dec >= 0 && entry.dec <= 31;
+        else if (activeAsciiRange === "ext-ctrl") matchesRange = entry.dec >= 16 && entry.dec <= 31;
+        else if (activeAsciiRange === "symbols") matchesRange = entry.category === "Punctuation & Symbols";
+        else if (activeAsciiRange === "digits") matchesRange = entry.dec >= 48 && entry.dec <= 57;
+        else if (activeAsciiRange === "alpha") matchesRange = (entry.dec >= 65 && entry.dec <= 90) || (entry.dec >= 97 && entry.dec <= 122);
+        else if (activeAsciiRange === "del") matchesRange = entry.dec === 127;
+
+        const matchesSearch =
+          !q ||
+          String(entry.dec) === q ||
+          String(entry.dec).includes(q) ||
+          entry.hex.toLowerCase().includes(q) ||
+          entry.bin7.includes(q) ||
+          entry.mnemonic.toLowerCase().includes(q) ||
+          entry.glyph.toLowerCase().includes(q) ||
+          entry.description.toLowerCase().includes(q) ||
+          entry.category.toLowerCase().includes(q);
+
+        return matchesRange && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        asciiInspectorList.innerHTML = `<div class="p-3 text-center text-slate-500">No ASCII entries match the current filter.</div>`;
+        return;
+      }
+
+      asciiInspectorList.innerHTML = "";
+      filtered.forEach((entry) => {
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left transition hover:bg-slate-800/80";
+        row.innerHTML = `
+          <div class="flex min-w-0 items-center gap-2.5">
+            <span class="w-8 shrink-0 text-slate-400">${entry.dec}</span>
+            <span class="w-11 shrink-0 text-cyan-300">${entry.hex}</span>
+            <span class="hidden w-16 shrink-0 text-[11px] text-slate-500 sm:inline">${entry.bin7}</span>
+            <span class="w-16 shrink-0 font-semibold text-amber-300">${escapeHtml(entry.mnemonic)}</span>
+            <span class="w-6 shrink-0 text-center text-white">${escapeHtml(entry.glyph)}</span>
+            <span class="truncate text-slate-300">${escapeHtml(entry.description)}</span>
+          </div>
+          <span class="shrink-0 rounded bg-slate-900 px-1.5 py-0.5 text-[10px] text-slate-400">${escapeHtml(entry.category)}</span>
+        `;
+        row.addEventListener("click", () => {
+          const cmd = `ascii ${entry.dec}`;
+          terminalInput.value = cmd;
+          executeTerminalQuery(cmd);
+        });
+        asciiInspectorList.appendChild(row);
+      });
+    }
+
+    function toggleAsciiInspector(forceState) {
+      asciiInspectorOpen = typeof forceState === "boolean" ? forceState : !asciiInspectorOpen;
+      toggleAsciiInspectorBtn.setAttribute("aria-expanded", String(asciiInspectorOpen));
+      asciiInspectorPanel.classList.toggle("hidden", !asciiInspectorOpen);
+      if (asciiInspectorOpen) {
+        if (mailInspectorOpen) toggleMailInspector(false);
+        renderAsciiInspectorList();
+      }
+    }
+
+    toggleAsciiInspectorBtn.addEventListener("click", () => toggleAsciiInspector());
+
+    /**
+     * Optional Toggleable Email & Inbox Inspector (Closed by Default)
+     */
+    function renderMailInspectorList() {
+      const matches = searchInboxMessages(mailInspectorSearch, false);
+      if (!matches.length) {
+        mailInspectorList.innerHTML = `<div class="p-3 text-center text-slate-500">No loaded inbox messages match "${escapeHtml(mailInspectorSearch)}".</div>`;
+        return;
+      }
+
+      mailInspectorList.innerHTML = "";
+      matches.forEach((msg) => {
+        const card = document.createElement("div");
+        card.className = "rounded-lg border border-slate-800 bg-[#0b0f17]/90 p-2.5";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-semibold text-amber-300">
+              ${escapeHtml(msg.sender)} <span class="text-slate-500 font-normal">&lt;${escapeHtml(msg.fromAddress)}&gt;</span>
+            </div>
+            <div class="text-[11px] text-slate-400">${escapeHtml(msg.date)} • ${escapeHtml(msg.id)}</div>
+          </div>
+          <div class="mt-1 font-medium text-slate-100">${escapeHtml(msg.subject)}</div>
+          <p class="mt-1 text-[11px] leading-relaxed text-slate-300">${escapeHtml(msg.body)}</p>
+          <div class="mt-2 flex flex-wrap gap-1.5">
+            <button type="button" data-action="summarize" data-id="${escapeHtml(msg.id)}" class="mail-item-btn rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] text-emerald-300 hover:bg-emerald-500/20">
+              Summarize
+            </button>
+            <button type="button" data-action="ask" data-id="${escapeHtml(msg.id)}" class="mail-item-btn rounded border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[11px] text-sky-300 hover:bg-sky-500/20">
+              Ask About Email
+            </button>
+          </div>
+        `;
+
+        card.querySelectorAll(".mail-item-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const action = btn.dataset.action;
+            const customQ = (mailInspectorQuestion.value || "").trim();
+            if (action === "summarize") {
+              executeTerminalQuery(`mail-summarize ${msg.sender} ${msg.id}`);
+            } else {
+              const qText = customQ || `What did ${msg.sender} write in "${msg.subject}"?`;
+              executeTerminalQuery(`mail-ask ${msg.sender}: ${qText}`);
+            }
+          });
+        });
+
+        mailInspectorList.appendChild(card);
+      });
+    }
+
+    function toggleMailInspector(forceState) {
+      mailInspectorOpen = typeof forceState === "boolean" ? forceState : !mailInspectorOpen;
+      toggleMailInspectorBtn.setAttribute("aria-expanded", String(mailInspectorOpen));
+      mailInspectorPanel.classList.toggle("hidden", !mailInspectorOpen);
+      if (mailInspectorOpen) {
+        if (asciiInspectorOpen) toggleAsciiInspector(false);
+        renderMailInspectorList();
+      }
+    }
+
+    toggleMailInspectorBtn.addEventListener("click", () => toggleMailInspector());
+
+    mailInspectorFilter.addEventListener("input", (e) => {
+      mailInspectorSearch = e.target.value;
+      renderMailInspectorList();
+    });
+
+    mailSummarizeAllBtn.addEventListener("click", () => {
+      const target = (mailInspectorSearch || "").trim() || "all";
+      const qText = (mailInspectorQuestion.value || "").trim();
+      if (qText) {
+        executeTerminalQuery(`mail-ask ${target}: ${qText}`);
+      } else {
+        executeTerminalQuery(`mail-summarize ${target}`);
+      }
+    });
+
+    mailAddCustomBtn.addEventListener("click", () => {
+      const nextIdx = INBOX_MESSAGES.length + 1;
+      INBOX_MESSAGES.unshift({
+        id: `MSG-0${nextIdx}`,
+        date: "2026-12-07",
+        sender: "Security Lab",
+        fromAddress: "lab@cyberdb.local",
+        subject: "Authorized parser & ASCII delimiter audit log summary",
+        category: "Security Audit",
+        body: "Completed authorized sandbox audit checking NUL (0x00), ESC (0x1B), and FS-US (0x1C-0x1F) control delimiters across test parsers; all defensive rules verified."
+      });
+      renderMailInspectorList();
+      appendAiOutput(
+        `Loaded sample email \`MSG-0${nextIdx}\` from **Security Lab** into the session inbox snapshot. Run \`mail-from Security Lab\` or \`mail-summarize Security Lab\` to inspect it.`,
+        false,
+        "[MAIL SNAPSHOT // LOCAL]"
+      );
+    });
+
+    asciiRangeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeAsciiRange = btn.dataset.asciiRange;
+        asciiRangeBtns.forEach((b) => {
+          b.classList.remove("border-cyan-500/40", "bg-cyan-500/15", "text-cyan-200");
+          b.classList.add("border-slate-800", "bg-[#121826]", "text-slate-300");
+        });
+        btn.classList.remove("border-slate-800", "bg-[#121826]", "text-slate-300");
+        btn.classList.add("border-cyan-500/40", "bg-cyan-500/15", "text-cyan-200");
+        renderAsciiInspectorList();
+      });
+    });
+
+    asciiInspectorFilter.addEventListener("input", (e) => {
+      asciiInspectorSearch = e.target.value;
+      renderAsciiInspectorList();
+    });
+
+    /**
+     * AI Slide-Over Drawer Controls
+     */
     function openAiDrawer() {
       aiDrawerBackdrop.classList.remove("hidden");
-      requestAnimationFrame(() => aiDrawerPanel.classList.remove("translate-x-full"));
-      setTimeout(() => terminalInput.focus(), 250);
+      requestAnimationFrame(() => {
+        aiDrawerPanel.classList.remove("translate-x-full");
+      });
+      setTimeout(() => terminalInput.focus(), 260);
     }
+
     function closeAiDrawer() {
       aiDrawerPanel.classList.add("translate-x-full");
-      setTimeout(() => aiDrawerBackdrop.classList.add("hidden"), 250);
+      setTimeout(() => {
+        aiDrawerBackdrop.classList.add("hidden");
+      }, 280);
     }
 
     openAiDrawerBtn.addEventListener("click", openAiDrawer);
     closeAiDrawerBtn.addEventListener("click", closeAiDrawer);
-    aiDrawerBackdrop.addEventListener("click", (e) => { if (e.target === aiDrawerBackdrop) closeAiDrawer(); });
+    aiDrawerBackdrop.addEventListener("click", (e) => {
+      if (e.target === aiDrawerBackdrop) closeAiDrawer();
+    });
 
     clearTerminalBtn.addEventListener("click", () => {
-      terminalStream.innerHTML = `<div class="rounded-xl border border-slate-800 bg-[#121826]/80 p-4 text-xs text-slate-400">Terminal Cleared // Keyless Local Engine Ready.</div>`;
+      terminalStream.innerHTML = `
+        <div class="rounded-xl border border-slate-800 bg-[#121826]/80 p-4 text-slate-300">
+          <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+            Terminal Cleared // Ready
+          </div>
+          <p class="mt-1 text-xs text-slate-400">Run ascii &lt;0-127&gt;, ascii-table [range], ascii-map &lt;UNIT&gt;, or ask the AI analyst.</p>
+        </div>
+      `;
     });
 
     quickCmdChips.forEach((chip) => {
       chip.addEventListener("click", () => {
-        terminalInput.value = chip.dataset.cmd;
-        executeTerminalQuery(chip.dataset.cmd);
+        const cmd = chip.dataset.cmd;
+        terminalInput.value = cmd;
+        executeTerminalQuery(cmd);
       });
     });
 
     terminalForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const q = terminalInput.value.trim();
-      if (q) executeTerminalQuery(q);
+      const query = terminalInput.value.trim();
+      if (!query || isAiLoading) return;
+      executeTerminalQuery(query);
     });
 
-    function escapeHtml(str) {
-      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    function triggerUnitDeepDive(unit) {
+      openAiDrawer();
+      const cmd = `ascii-map ${unit.codename}`;
+      terminalInput.value = cmd;
+      executeTerminalQuery(cmd);
     }
 
-    function formatOutputHtml(rawText) {
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    /**
+     * Local Deterministic ASCII & Card-Mapping Command Handler
+     * Supports:
+     * - ascii <0-127 | 0x00-0x7F | single char | mnemonic>
+     * - ascii-table [all | 0-31 | 16-31 | symbols | digits | alpha | del | start-end]
+     * - ascii-map <CODENAME | NAME>
+     */
+    function tryHandleLocalAsciiCommand(rawQuery) {
+      const trimmed = rawQuery.trim();
+      const lower = trimmed.toLowerCase();
+
+      // 0. mail-search <query> and mail-from <sender> (deterministic local inbox lookup)
+      if (lower.startsWith("mail-search ") || lower === "mail-search") {
+        const q = trimmed.slice("mail-search".length).trim();
+        const hits = searchInboxMessages(q, false);
+        if (!hits.length) {
+          return `No loaded inbox messages matched query "${escapeHtml(q)}". Note: Live Gmail API access requires an external backend/OAuth bridge outside this session.`;
+        }
+        const rows = hits.map(
+          (m) => `- **[${m.id} | ${m.date}] ${m.sender}** (\`${m.fromAddress}\`) — *${m.subject}*: ${m.body}`
+        );
+        return [
+          `## INBOX SEARCH RESULTS // Query: "${escapeHtml(q || "ALL")}" (${hits.length} matched)`,
+          `> *Note: Live Gmail API access requires an external backend/OAuth bridge outside this session. Searching current loaded inbox snapshot.*`,
+          ...rows
+        ].join("\n");
+      }
+
+      if (lower.startsWith("mail-from ") || lower === "mail-from") {
+        const sender = trimmed.slice("mail-from".length).trim();
+        const hits = searchInboxMessages(sender, true);
+        if (!hits.length) {
+          return `No loaded inbox messages found from sender "${escapeHtml(sender)}". Note: Live Gmail API access requires an external backend/OAuth bridge outside this session.`;
+        }
+        const rows = hits.map(
+          (m) => `- **[${m.date} | ${m.id}] Subject:** ${m.subject}\n  - **What they wrote:** ${m.body}`
+        );
+        return [
+          `## SENDER INBOX LOG // From: "${escapeHtml(sender)}" (${hits.length} messages)`,
+          `> *Note: Live Gmail API access requires an external backend/OAuth bridge outside this session. Showing loaded session snapshot.*`,
+          ...rows,
+          `- Tip: Run \`mail-summarize ${escapeHtml(sender)}\` or \`mail-ask ${escapeHtml(sender)}: <your question>\` for an AI synthesis.`
+        ].join("\n");
+      }
+
+      // 1. ascii-table [range]
+      if (lower === "ascii-table" || lower.startsWith("ascii-table ")) {
+        const arg = lower.replace(/^ascii-table\s*/, "").trim() || "all";
+        let entries = ASCII_TABLE;
+        let label = "Full English ASCII Table (0–127)";
+
+        const rangeMatch = arg.match(/^(\d{1,3})\s*[-–]\s*(\d{1,3})$/);
+        if (rangeMatch) {
+          const start = Math.max(0, Math.min(127, parseInt(rangeMatch[1], 10)));
+          const end = Math.max(0, Math.min(127, parseInt(rangeMatch[2], 10)));
+          const lo = Math.min(start, end);
+          const hi = Math.max(start, end);
+          entries = ASCII_TABLE.filter((e) => e.dec >= lo && e.dec <= hi);
+          label = `ASCII Range ${lo}–${hi} (0x${lo.toString(16).toUpperCase().padStart(2, "0")}–0x${hi.toString(16).toUpperCase().padStart(2, "0")})`;
+        } else if (arg === "0-31" || arg === "ctrl" || arg === "control") {
+          entries = ASCII_TABLE.filter((e) => e.dec >= 0 && e.dec <= 31);
+          label = "ASCII Control Characters (0–31 / 0x00–0x1F)";
+        } else if (arg === "16-31" || arg === "dle-us" || arg === "ext-ctrl") {
+          entries = ASCII_TABLE.filter((e) => e.dec >= 16 && e.dec <= 31);
+          label = "ASCII Control Range 16–31 (DLE 0x10 through US 0x1F)";
+        } else if (arg === "symbols" || arg === "punct") {
+          entries = ASCII_TABLE.filter((e) => e.category === "Punctuation & Symbols");
+          label = "ASCII Punctuation & Printable Symbols";
+        } else if (arg === "digits" || arg === "0-9") {
+          entries = ASCII_TABLE.filter((e) => e.dec >= 48 && e.dec <= 57);
+          label = "ASCII Digits (48–57 / 0x30–0x39)";
+        } else if (arg === "alpha" || arg === "a-z" || arg === "letters") {
+          entries = ASCII_TABLE.filter((e) => (e.dec >= 65 && e.dec <= 90) || (e.dec >= 97 && e.dec <= 122));
+          label = "ASCII Letters (65–90 A–Z & 97–122 a–z)";
+        } else if (arg === "127" || arg === "del") {
+          entries = ASCII_TABLE.filter((e) => e.dec === 127);
+          label = "ASCII DEL (127 / 0x7F)";
+        }
+
+        const lines = entries.map(
+          (e) =>
+            `${String(e.dec).padStart(3, " ")} | ${e.hex} | ${e.bin7} | ${e.mnemonic.padEnd(8, " ")} | ${e.glyph.padEnd(2, " ")} | ${e.description}`
+        );
+
+        return [
+          `## ${label} (${entries.length} entries)`,
+          `DEC | HEX  | 7-BIT   | MNEMONIC | GL | DESCRIPTION`,
+          "```text",
+          ...lines,
+          "```",
+          "- Use `ascii <0-127|0xHH|char>` for detailed card & byte telemetry, or `ascii-map <CODENAME>` for a unit's ASCII profile."
+        ].join("\n");
+      }
+
+      // 2. ascii-map <CODENAME | NAME>
+      if (lower.startsWith("ascii-map ")) {
+        const target = trimmed.slice("ascii-map ".length).trim().toLowerCase();
+        const unit = DATABASE.find(
+          (u) =>
+            u.codename.toLowerCase() === target ||
+            u.codename.toLowerCase().includes(target) ||
+            u.name.toLowerCase().includes(target)
+        );
+
+        if (!unit) {
+          return `No database unit matched "${escapeHtml(target)}". Try a codename such as \`PHANTOM\`, \`OVERMIND\`, \`CLEANROOM\`, or \`NULLSTATE\`.`;
+        }
+
+        const mapping = CARD_ASCII_MAPPINGS[unit.codename];
+        const linkedEntries = getAsciiEntriesForCard(unit);
+        const entryLines = linkedEntries.map(
+          (e) =>
+            `- **${e.dec} (${e.hex}, bin ${e.bin7}) — \`${e.mnemonic}\` (\`${e.glyph}\`)**: ${e.description}`
+        );
+
+        return [
+          `## ASCII-TO-CARD MAPPING // ${unit.codename} (${unit.name})`,
+          `- **Faction & Role**: ${unit.faction} — **${unit.role}** (#${unit.index})`,
+          `- **Briefing**: ${unit.description}`,
+          `- **Mapped ASCII Bytes**: ${mapping ? mapping.focus : "N/A"}`,
+          `- **Tactical Simulation Role**: ${mapping ? mapping.tactic : unit.description}`,
+          `### Mapped ASCII Byte Entries`,
+          ...(entryLines.length ? entryLines : ["- General ASCII byte set (0–127)"])
+        ].join("\n");
+      }
+
+      // 3. ascii <0-127 | 0x00-0x7F | char | mnemonic>
+      if (lower === "ascii" || lower.startsWith("ascii ")) {
+        const arg = trimmed.slice("ascii".length).trim();
+        if (!arg) {
+          return "Usage: `ascii <0-127 | 0x00-0x7F | char | mnemonic>`, `ascii-table [range]`, or `ascii-map <CODENAME>`.";
+        }
+
+        let found = null;
+        if (/^0x[0-9a-f]{1,2}$/i.test(arg)) {
+          const val = parseInt(arg, 16);
+          if (val >= 0 && val <= 127) found = ASCII_TABLE[val];
+        } else if (/^\d{1,3}$/.test(arg)) {
+          const val = parseInt(arg, 10);
+          if (val >= 0 && val <= 127) found = ASCII_TABLE[val];
+        } else if (arg.length === 1 && arg.charCodeAt(0) <= 127) {
+          found = ASCII_TABLE[arg.charCodeAt(0)];
+        } else {
+          found = ASCII_TABLE.find(
+            (e) =>
+              e.mnemonic.toLowerCase() === arg.toLowerCase() ||
+              e.description.toLowerCase().includes(arg.toLowerCase())
+          );
+        }
+
+        if (!found) {
+          return `ASCII lookup "${escapeHtml(arg)}" out of 0–127 range or not found. Valid range is 0–127 (0x00–0x7F).`;
+        }
+
+        const mappedCards = getCardsMappedToAscii(found.dec);
+        const offenseMatches = mappedCards.filter((u) => u.role === "OFFENSIVE");
+        const defenseMatches = mappedCards.filter((u) => u.role === "DEFENSIVE");
+
+        return [
+          `## ASCII BYTE TELEMETRY // ${found.dec} (${found.hex})`,
+          `- **Decimal**: \`${found.dec}\` | **Hex**: \`${found.hex}\` | **7-Bit Binary**: \`${found.bin7}\` | **8-Bit**: \`${found.bin8}\``,
+          `- **Mnemonic**: \`${found.mnemonic}\` | **Glyph / Symbol**: \`${found.glyph}\` | **Printable**: \`${found.printable ? "YES" : "NO (Control/Non-Printable)"}\``,
+          `- **Category**: **${found.category}**`,
+          `- **English Description**: ${found.description}`,
+          `### Connected Offensive (Pokémon) & Defensive (Yu-Gi-Oh!) Cards`,
+          `- **Offensive (Pokémon)**: ${
+            offenseMatches.length
+              ? offenseMatches.map((u) => `\`${u.codename}\` (${u.name})`).join(", ")
+              : "Applicable to general input/delimiter fuzzing and stress simulation."
+          }`,
+          `- **Defensive (Yu-Gi-Oh!)**: ${
+            defenseMatches.length
+              ? defenseMatches.map((u) => `\`${u.codename}\` (${u.name})`).join(", ")
+              : "Applicable to strict byte validation, encoding normalization, and log auditing."
+          }`
+        ].join("\n");
+      }
+
+      return null;
+    }
+
+    /**
+     * Lightweight Markdown-to-HTML formatter for clean terminal rendering
+     */
+    function formatAiResponse(rawText) {
       let safe = escapeHtml(rawText);
-      safe = safe.replace(/```([\w-]*)\n([\s\S]*?)```/g, (_, lang, code) => `<pre><code>${code.trim()}</code></pre>`);
+
+      // Fenced code blocks ```...```
+      safe = safe.replace(/```([\w-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
+        return `<pre><code>${code.trim()}</code></pre>`;
+      });
+
+      // Inline code `...`
       safe = safe.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+
+      // Bold **...**
       safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong class="text-white font-bold">$1</strong>');
+
+      // Section headers ### or ##
       safe = safe.replace(/^###\s+(.+)$/gm, '<div class="mt-3 mb-1 font-display text-xs font-bold uppercase tracking-wider text-cyan-300">$1</div>');
       safe = safe.replace(/^##\s+(.+)$/gm, '<div class="mt-3 mb-1 font-display text-sm font-bold uppercase tracking-wider text-emerald-300">$1</div>');
+
+      // Bullet points
       safe = safe.replace(/^[-*]\s+(.+)$/gm, '<div class="ml-3 flex gap-2"><span class="text-emerald-400">▸</span><span>$1</span></div>');
+
+      // Line breaks
       safe = safe.replace(/\n/g, "<br />");
       return safe;
     }
@@ -1127,189 +2210,196 @@
     function appendUserCommand(cmd) {
       const entry = document.createElement("div");
       entry.className = "mt-4 border-l-2 border-emerald-400 pl-3";
-      entry.innerHTML = `<div class="flex items-center gap-2 text-xs text-emerald-400"><span class="font-bold">root@cyberdb:~#</span><span class="text-white font-semibold">${escapeHtml(cmd)}</span></div>`;
+      entry.innerHTML = `
+        <div class="flex items-center gap-2 text-xs text-emerald-400">
+          <span class="font-bold">root@cyberdb:~#</span>
+          <span class="text-white font-semibold">${escapeHtml(cmd)}</span>
+        </div>
+      `;
       terminalStream.appendChild(entry);
       terminalStream.scrollTop = terminalStream.scrollHeight;
     }
 
-    function appendOutputBlock(text, badgeLabel = "[LOCAL SECURITY ENGINE // OFFLINE]") {
+    function appendLoadingIndicator() {
+      const loader = document.createElement("div");
+      loader.id = "aiLoadingEntry";
+      loader.className = "mt-2.5 flex items-center gap-2.5 rounded-lg border border-violet-500/30 bg-violet-500/10 px-3 py-2 text-xs text-violet-300";
+      loader.innerHTML = `
+        <span class="inline-block h-2.5 w-2.5 animate-ping rounded-full bg-violet-400"></span>
+        <span>DECRYPTING TELEMETRY & ANALYZING SECURITY VECTORS...</span>
+      `;
+      terminalStream.appendChild(loader);
+      terminalStream.scrollTop = terminalStream.scrollHeight;
+      return loader;
+    }
+
+    function appendAiOutput(text, isError = false, badgeLabel = "[AI TACTICAL ANALYST // RESPONSE]") {
       const block = document.createElement("div");
-      block.className = "ai-msg-content mt-2.5 rounded-xl border border-slate-800 bg-slate-900/80 p-3.5 text-xs leading-relaxed text-slate-200 sm:text-sm";
+      block.className = `ai-msg-content mt-2.5 rounded-xl border ${
+        isError
+          ? "border-[#ff2a5f]/50 bg-[#ff2a5f]/10 text-[#ff8aa6]"
+          : "border-slate-800 bg-slate-900/80 text-slate-200"
+      } p-3.5 text-xs leading-relaxed sm:text-sm`;
+
       block.innerHTML = `
-        <div class="mb-2 flex items-center justify-between border-b border-slate-800/80 pb-1.5 font-mono text-[10px] uppercase tracking-widest text-cyan-400">
+        <div class="mb-2 flex items-center justify-between border-b border-slate-800/80 pb-1.5 font-mono text-[10px] uppercase tracking-widest ${
+          isError ? "text-[#ff5c85]" : "text-cyan-400"
+        }">
           <span>${escapeHtml(badgeLabel)}</span>
-          <span>ZERO-KEY LOCAL AUDIT</span>
+          <span>AUTHORIZED SIMULATION ONLY</span>
         </div>
-        <div>${formatOutputHtml(text)}</div>
+        <div>${formatAiResponse(text)}</div>
       `;
       terminalStream.appendChild(block);
       terminalStream.scrollTop = terminalStream.scrollHeight;
     }
 
-    function renderAsciiInspectorList() {
-      const q = asciiInspectorSearch.trim().toLowerCase();
-      const filtered = ASCII_TABLE.filter((e) => {
-        let ok = true;
-        if (activeAsciiRange === "control") ok = e.dec <= 31;
-        else if (activeAsciiRange === "symbols") ok = e.category === "Symbols";
-        else if (activeAsciiRange === "digits") ok = e.dec >= 48 && e.dec <= 57;
-        else if (activeAsciiRange === "alpha") ok = (e.dec >= 65 && e.dec <= 90) || (e.dec >= 97 && e.dec <= 122);
-        return ok && (!q || String(e.dec).includes(q) || e.hex.toLowerCase().includes(q) || e.mnemonic.toLowerCase().includes(q));
-      });
-      asciiInspectorList.innerHTML = filtered.map((e) => `
-        <button type="button" onclick="executeTerminalQuery('ascii ${e.dec}')" class="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left hover:bg-slate-800/80">
-          <span class="text-slate-400">${e.dec} | <span class="text-cyan-300">${e.hex}</span> | <span class="text-amber-300">${escapeHtml(e.mnemonic)}</span> (${escapeHtml(e.glyph)})</span>
-          <span class="text-[10px] text-slate-500">${escapeHtml(e.description)}</span>
-        </button>
-      `).join("");
-    }
+    /**
+     * Calls Gemini API (gemini-3-flash-preview) with full 26-card database context,
+     * full 128-entry English ASCII table (0-127), ASCII-to-card mappings, and exponential backoff
+     */
+    async function callGeminiSecurityAnalyst(userQuery) {
+      const databaseManifest = DATABASE.map(
+        (u) =>
+          `[#${u.index}] ${u.name} | Faction: ${u.faction} | Role: ${u.role} | Codename: ${u.codename} | Brief: ${u.description}`
+      ).join("\n");
 
-    toggleAsciiInspectorBtn.addEventListener("click", () => {
-      asciiInspectorOpen = !asciiInspectorOpen;
-      asciiInspectorPanel.classList.toggle("hidden", !asciiInspectorOpen);
-      if (asciiInspectorOpen) {
-        mailInspectorOpen = false;
-        mailInspectorPanel.classList.add("hidden");
-        renderAsciiInspectorList();
-      }
-    });
-    asciiRangeBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeAsciiRange = btn.dataset.asciiRange;
-        renderAsciiInspectorList();
-      });
-    });
-    asciiInspectorFilter.addEventListener("input", (e) => { asciiInspectorSearch = e.target.value; renderAsciiInspectorList(); });
+      const asciiManifest = buildAsciiTableManifest();
+      const cardAsciiManifest = buildCardAsciiMappingManifest();
 
-    function renderMailInspectorList() {
-      const q = mailInspectorSearch.trim().toLowerCase();
-      const hits = INBOX_MESSAGES.filter((m) => !q || m.sender.toLowerCase().includes(q) || m.subject.toLowerCase().includes(q) || m.body.toLowerCase().includes(q));
-      mailInspectorList.innerHTML = hits.map((m) => `
-        <div class="rounded-lg border border-slate-800 bg-[#0b0f17]/90 p-2.5">
-          <div class="flex justify-between text-amber-300 font-semibold"><span>${escapeHtml(m.sender)}</span><span class="text-slate-500 text-[11px]">${m.date}</span></div>
-          <div class="text-slate-100 mt-1">${escapeHtml(m.subject)}</div>
-          <div class="text-slate-400 text-[11px] mt-1">${escapeHtml(m.body)}</div>
-        </div>
-      `).join("");
-    }
+      // Extract relevant inbox messages if the query involves mail-summarize, mail-ask, or email keywords
+      const lowerQ = userQuery.toLowerCase();
+      let mailFocus = "";
+      let relevantMessages = INBOX_MESSAGES;
 
-    toggleMailInspectorBtn.addEventListener("click", () => {
-      mailInspectorOpen = !mailInspectorOpen;
-      mailInspectorPanel.classList.toggle("hidden", !mailInspectorOpen);
-      if (mailInspectorOpen) {
-        asciiInspectorOpen = false;
-        asciiInspectorPanel.classList.add("hidden");
-        renderMailInspectorList();
-      }
-    });
-    mailInspectorFilter.addEventListener("input", (e) => { mailInspectorSearch = e.target.value; renderMailInspectorList(); });
-    mailSummarizeAllBtn.addEventListener("click", () => executeTerminalQuery(`mail-search ${mailInspectorSearch}`));
-    mailAddCustomBtn.addEventListener("click", () => {
-      INBOX_MESSAGES.unshift({ id: `MSG-0${INBOX_MESSAGES.length + 1}`, date: "2026-12-08", sender: "Security Lab", fromAddress: "lab@cyberdb.local", subject: "Local Static Audit Complete", body: "Verified URL & HTML/JS static ruleset offline." });
-      renderMailInspectorList();
-    });
-
-    function handleLocalUtilityCommand(rawQuery) {
-      const trimmed = rawQuery.trim();
-      const lower = trimmed.toLowerCase();
-
-      if (lower.startsWith("ascii ")) {
-        const arg = trimmed.slice(6).trim();
-        let found = null;
-        if (/^0x[0-9a-f]{1,2}$/i.test(arg)) found = ASCII_TABLE[parseInt(arg, 16)];
-        else if (/^\d{1,3}$/.test(arg)) found = ASCII_TABLE[parseInt(arg, 10)];
-        else if (arg.length === 1) found = ASCII_TABLE[arg.charCodeAt(0)];
-        else found = ASCII_TABLE.find((e) => e.mnemonic.toLowerCase() === arg.toLowerCase());
-        if (!found) return `ASCII entry "${escapeHtml(arg)}" not found in 0–127.`;
-        return `## ASCII BYTE // ${found.dec} (${found.hex})\n- **Mnemonic**: \`${found.mnemonic}\` | **7-Bit**: \`${found.bin7}\` | **Glyph**: \`${found.glyph}\`\n- **Description**: ${found.description}`;
+      if (lowerQ.startsWith("mail-summarize")) {
+        const target = userQuery.slice("mail-summarize".length).trim();
+        if (target && target.toLowerCase() !== "all") {
+          relevantMessages = searchInboxMessages(target, false);
+          if (!relevantMessages.length) relevantMessages = INBOX_MESSAGES;
+        }
+        mailFocus = `TASK MODE: Summarize the relevant loaded inbox emails clearly (key points, senders, dates, action items/alerts) and explicitly note that live Gmail API access requires a backend/OAuth bridge outside this session.\n\nRELEVANT LOADED INBOX MESSAGES:\n${formatInboxContextForAi(relevantMessages)}`;
+      } else if (lowerQ.startsWith("mail-ask")) {
+        const rest = userQuery.slice("mail-ask".length).trim();
+        const colonIdx = rest.indexOf(":");
+        let scope = "";
+        let question = rest;
+        if (colonIdx > -1) {
+          scope = rest.slice(0, colonIdx).trim();
+          question = rest.slice(colonIdx + 1).trim();
+          if (scope && scope.toLowerCase() !== "all") {
+            const scopedHits = searchInboxMessages(scope, false);
+            if (scopedHits.length) relevantMessages = scopedHits;
+          }
+        }
+        mailFocus = `TASK MODE: Answer the user's question ("${question}") strictly grounded in the loaded inbox messages below (citing sender, date, and message ID when applicable). If something is not present in the loaded messages, say so clearly and note that live Gmail API access requires a backend/OAuth bridge outside this session.\n\nRELEVANT LOADED INBOX MESSAGES:\n${formatInboxContextForAi(relevantMessages)}`;
+      } else if (/\b(email|emails|inbox|gmail|sender|wrote|mail)\b/i.test(userQuery)) {
+        mailFocus = `LOADED INBOX SNAPSHOT CONTEXT (Note: live Gmail API requires a backend/OAuth bridge outside this session):\n${formatInboxContextForAi(INBOX_MESSAGES)}`;
       }
 
-      if (lower.startsWith("ascii-map ") || lower.startsWith("unit ")) {
-        const target = trimmed.replace(/^(?:ascii-map|unit)\s+/i, "").trim().toLowerCase();
-        const u = DATABASE.find((item) => item.codename.toLowerCase().includes(target) || item.name.toLowerCase().includes(target));
-        if (!u) return `No unit matched "${escapeHtml(target)}".`;
-        const m = CARD_ASCII_MAPPINGS[u.codename];
-        return `## UNIT PROFILE // ${u.codename} (${u.name})\n- **Role**: ${u.faction} — **${u.role}**\n- **Briefing**: ${u.description}\n- **ASCII / Security Focus**: ${m ? `${m.focus} — ${m.tactic}` : "Standard protocol & payload boundary checks."}`;
-      }
+      const systemPrompt = `You are the AI Tactical Security Analyst embedded inside the "Cyberpunk Hacker Database — A–Z" terminal.
+You have four core specialties:
+1. Cybersecurity CLI & Command Intelligence: Break down networking, log forensics, packet inspection, and simulation commands clearly with safe educational examples and defensive remediation.
+2. Complete English ASCII Table (0–127) & Byte Pattern Analysis: Reference exact decimal, hex (0x00–0x7F), 7-bit binary, mnemonics, glyphs, and categories.
+3. ASCII-to-Card Tactical Mapping (Offensive Pokémon vs. Defensive Yu-Gi-Oh!): Connect ASCII control codes, delimiters, symbols, and byte patterns to the 26 cards.
+4. Email & Inbox Summarization / Q&A: Summarize and answer questions about loaded inbox messages while clearly explaining that live Gmail API access requires an external backend/OAuth bridge when outside this session.
 
-      if (lower.startsWith("mail-search") || lower.startsWith("mail-from")) {
-        const q = trimmed.replace(/^mail-(?:search|from)\s*/i, "").trim().toLowerCase();
-        const hits = INBOX_MESSAGES.filter((m) => !q || m.sender.toLowerCase().includes(q) || m.subject.toLowerCase().includes(q) || m.body.toLowerCase().includes(q));
-        if (!hits.length) return `No loaded inbox messages matched "${escapeHtml(q)}".`;
-        return `## INBOX SNAPSHOT (${hits.length} match)\n` + hits.map((m) => `- **[${m.date}] ${m.sender}**: *${m.subject}* — ${m.body}`).join("\n");
-      }
+${mailFocus ? mailFocus + "\n\n" : ""}Authorized 26-Unit Database:
+${databaseManifest}
 
-      return null;
+ASCII-to-Card Mappings:
+${cardAsciiManifest}
+
+Complete English ASCII Table (0–127):
+${asciiManifest}
+
+When answering:
+- Keep all guidance strictly defensive, educational, and authorized-simulation focused.`;
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userQuery }] }],
+        systemInstruction: {
+          parts: [{ text: systemPrompt }]
+        }
+      };
+
+      const maxRetries = 4;
+      let delay = 1000;
+
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            if (attempt < maxRetries && (response.status === 429 || response.status >= 500)) {
+              await new Promise((res) => setTimeout(res, delay));
+              delay *= 2;
+              continue;
+            }
+            throw new Error(`API status ${response.status}`);
+          }
+
+          const result = await response.json();
+          const candidateText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!candidateText) {
+            throw new Error("Empty response from AI core");
+          }
+          return candidateText;
+        } catch (err) {
+          if (attempt === maxRetries) {
+            throw err;
+          }
+          await new Promise((res) => setTimeout(res, delay));
+          delay *= 2;
+        }
+      }
     }
 
     async function executeTerminalQuery(query) {
+      isAiLoading = true;
+      terminalSubmitBtn.disabled = true;
       terminalInput.value = "";
+
       appendUserCommand(query);
 
-      const utilityOutput = handleLocalUtilityCommand(query);
-      if (utilityOutput !== null) {
-        appendOutputBlock(utilityOutput, "[LOCAL TELEMETRY ENGINE]");
+      // Check local deterministic ASCII / card-mapping commands first
+      const localResult = tryHandleLocalAsciiCommand(query);
+      if (localResult !== null) {
+        appendAiOutput(localResult, false, "[LOCAL ASCII & CARD ENGINE // 0–127]");
+        isAiLoading = false;
+        terminalSubmitBtn.disabled = false;
+        terminalInput.focus();
         return;
       }
 
-      if (isCodeAuditCommand(query)) {
-        const rawCode = query.replace(/^(?:audit-code|scan-code|check-code)\s*/i, "").trim();
-        if (!rawCode) {
-          appendOutputBlock("Paste HTML or JavaScript after `audit-code` (e.g. `audit-code <script>eval(x)</script>`).", "[USAGE NOTICE]");
-          return;
-        }
-        const codeAudit = analyzeSourceCodeLocally(rawCode);
-        const report = formatFindingsReport(
-          "STATIC SOURCE CODE VULNERABILITY REPORT",
-          [
-            `- **Analyzed Characters**: \`${rawCode.length}\` chars | **Script Tags**: \`${codeAudit.scriptTags}\``,
-            `- **Engine**: Local Static Pattern & Sink Analyzer (No API Key)`
-          ],
-          codeAudit.findings
+      const loaderEl = appendLoadingIndicator();
+
+      try {
+        const aiReply = await callGeminiSecurityAnalyst(query);
+        loaderEl.remove();
+        appendAiOutput(aiReply, false, "[AI TACTICAL ANALYST // RESPONSE]");
+      } catch (err) {
+        loaderEl.remove();
+        appendAiOutput(
+          "CONNECTION INTERRUPTED: Unable to reach the AI Tactical Core. Local ASCII commands (ascii <0-127>, ascii-table [range], ascii-map <CODENAME>) remain available offline.",
+          true,
+          "[TERMINAL NOTICE]"
         );
-        appendOutputBlock(report, "[LOCAL STATIC CODE AUDITOR]");
-        return;
+      } finally {
+        isAiLoading = false;
+        terminalSubmitBtn.disabled = false;
+        terminalInput.focus();
       }
-
-      if (isUrlAuditCommand(query)) {
-        const targetUrl = extractUrlFromCommand(query);
-        if (!targetUrl) {
-          appendOutputBlock("Please provide a valid `http://` or `https://` URL.", "[INVALID URL]");
-          return;
-        }
-
-        const urlAnalysis = analyzeUrlLocally(targetUrl);
-        const fetchResult = await fetchPageSourceForAudit(targetUrl);
-
-        let allFindings = [...urlAnalysis.findings];
-        const metaBullets = [
-          `- **Target**: \`${targetUrl}\``,
-          `- **Analysis Mode**: 100% Local Browser Static Engine (No API Key Needed)`
-        ];
-
-        if (fetchResult.fetched) {
-          const codeAnalysis = analyzeSourceCodeLocally(fetchResult.html, fetchResult.headersInfo);
-          allFindings = [...allFindings, ...codeAnalysis.findings];
-          metaBullets.push(`- **HTTP Fetch**: Success (Status \`${fetchResult.status}\`, Title: \`${codeAnalysis.pageTitle}\`, Scripts: \`${codeAnalysis.scriptTags}\`)`);
-          metaBullets.push(`- **Visible Headers**: \`CSP=${fetchResult.headersInfo.csp}\` | \`X-Frame-Options=${fetchResult.headersInfo.xfo}\``);
-        } else {
-          metaBullets.push(`- **Source Fetch**: Cross-Origin blocked by browser CORS (\`${fetchResult.reason}\`). Audited URL structure, protocol & query parameters; paste source with \`audit-code\` to scan HTML/JS directly.`);
-        }
-
-        const report = formatFindingsReport(`URL & PAGE SECURITY AUDIT // ${targetUrl}`, metaBullets, allFindings);
-        appendOutputBlock(report, "[LOCAL URL & CODE SECURITY AUDITOR]");
-        return;
-      }
-
-      appendOutputBlock(
-        `Command not recognized by local parser. Available **zero-key** commands:\n` +
-        `- \`audit-url https://example.com\` — Scan URL structure, parameters, HTTPS, and page code.\n` +
-        `- \`audit-code <html/js>\` — Scan pasted HTML or JavaScript code for XSS sinks, secrets, and insecure forms.\n` +
-        `- \`unit PHANTOM\` / \`ascii 27\` / \`mail-from Google\` — Query local database & ASCII tables.`,
-        "[LOCAL TERMINAL HELP]"
-      );
     }
 
+    // Initial Render
     renderDatabase();
   </script>
 </body>
