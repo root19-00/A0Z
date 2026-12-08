@@ -301,7 +301,7 @@
           <span class="font-mono text-[11px] text-slate-500">Presets:</span>
           <button
             type="button"
-            data-cmd="audit-url http://testsite.local/login?redirect=http://evil.com&q=<script>"
+            data-cmd="audit-url http://testsite.local/login?redirect=http://evil.com&amp;q=&lt;script&gt;"
             class="quick-cmd-chip rounded-lg border border-rose-500/40 bg-rose-500/10 px-2.5 py-1 font-mono text-xs text-rose-300 transition hover:border-rose-400 hover:text-white"
           >
             audit-url (Test Vulns)
@@ -315,7 +315,7 @@
           </button>
           <button
             type="button"
-            data-cmd="audit-code <form action='http://site.com/pay'><input type='password'><script>eval(location.hash); document.write(x);</script></form>"
+            data-cmd="audit-code &lt;form action='http://site.com/pay'&gt;&lt;input type='password'&gt;&lt;script&gt;eval(location.hash); document.write(x);&lt;/script&gt;&lt;/form&gt;"
             class="quick-cmd-chip rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 font-mono text-xs text-amber-300 transition hover:border-amber-400 hover:text-white"
           >
             audit-code (Sample HTML/JS)
@@ -654,7 +654,6 @@
         };
       }
 
-      // 1. Transport Security Check
       if (parsed.protocol === "http:") {
         findings.push({
           severity: "HIGH",
@@ -665,7 +664,6 @@
         });
       }
 
-      // 2. Raw IP Host Check
       if (/^\d{1,3}(\.\d{1,3}){3}$/.test(parsed.hostname)) {
         findings.push({
           severity: "MEDIUM",
@@ -676,7 +674,6 @@
         });
       }
 
-      // 3. Non-Standard Port Check
       if (parsed.port && !["80", "443"].includes(parsed.port)) {
         findings.push({
           severity: "LOW",
@@ -687,7 +684,6 @@
         });
       }
 
-      // 4. Query Parameter Vulnerability Scan (Open Redirect, XSS, SQLi, Path Traversal)
       const redirectParams = ["url", "next", "redirect", "redirect_uri", "return", "returnurl", "dest", "target", "goto", "continue"];
       const sensitiveParams = ["token", "api_key", "apikey", "secret", "password", "passwd", "auth", "jwt", "session"];
 
@@ -745,7 +741,6 @@
         }
       }
 
-      // 5. URL Fragment Check
       if (parsed.hash && parsed.hash.length > 1) {
         findings.push({
           severity: "INFO",
@@ -765,7 +760,6 @@
       const pageTitle = titleMatch ? titleMatch[1].replace(/\s+/g, " ").trim().slice(0, 100) : "Snippet / Untitled";
       const scriptTags = (sourceText.match(/<script\b/gi) || []).length;
 
-      // 1. Dangerous DOM & JS Execution Sinks (DOM XSS / Code Injection)
       const domSinkMatches = sourceText.match(/(?:innerHTML|outerHTML|insertAdjacentHTML)\s*=|document\.write(?:ln)?\s*\(|\beval\s*\(|new\s+Function\s*\(|setTimeout\s*\(\s*["']/gi);
       if (domSinkMatches) {
         const uniqueSinks = [...new Set(domSinkMatches.map((s) => s.trim()))].join(", ");
@@ -778,7 +772,6 @@
         });
       }
 
-      // 2. Hardcoded Secrets / API Keys / Tokens
       const secretMatch = sourceText.match(/(?:api[_-]?key|secret[_-]?key|access[_-]?token|auth[_-]?token|password|aws_secret|private_key|bearer)\s*[:=]\s*["'][A-Za-z0-9_\-\.]{10,}["']/i);
       if (secretMatch) {
         findings.push({
@@ -790,7 +783,6 @@
         });
       }
 
-      // 3. Insecure Form Submissions & Password Inputs
       const forms = [...sourceText.matchAll(/<form\b([^>]*)>([\s\S]*?)<\/form>/gi)];
       forms.forEach((f, idx) => {
         const attrs = f[1] || "";
@@ -815,7 +807,6 @@
         }
       });
 
-      // 4. Reverse Tabnabbing (target="_blank" without rel="noopener")
       const unsafeBlankLinks = (sourceText.match(/<a\b[^>]*target\s*=\s*["']_blank["'](?![^>]*rel\s*=\s*["'][^"']*noopener)[^>]*>/gi) || []).length;
       if (unsafeBlankLinks > 0) {
         findings.push({
@@ -827,7 +818,6 @@
         });
       }
 
-      // 5. External Script Integrity (SRI) Check
       const externalScriptsWithoutSri = (sourceText.match(/<script\b[^>]*src\s*=\s*["']https?:\/\/(?![^>]*\bintegrity=)[^>]*>/gi) || []).length;
       if (externalScriptsWithoutSri > 0) {
         findings.push({
@@ -839,7 +829,6 @@
         });
       }
 
-      // 6. Content-Security-Policy & Frame Headers Check
       const hasMetaCsp = /http-equiv\s*=\s*["']Content-Security-Policy["']/i.test(sourceText);
       const hasHeaderCsp = headersInfo && headersInfo.csp && headersInfo.csp !== "not-present-or-hidden";
       if (!hasMetaCsp && !hasHeaderCsp) {
@@ -1257,14 +1246,12 @@
       terminalInput.value = "";
       appendUserCommand(query);
 
-      // 1. Check ASCII / Unit / Mail local commands
       const utilityOutput = handleLocalUtilityCommand(query);
       if (utilityOutput !== null) {
         appendOutputBlock(utilityOutput, "[LOCAL TELEMETRY ENGINE]");
         return;
       }
 
-      // 2. Direct Code Snippet Audit (audit-code <html/js>)
       if (isCodeAuditCommand(query)) {
         const rawCode = query.replace(/^(?:audit-code|scan-code|check-code)\s*/i, "").trim();
         if (!rawCode) {
@@ -1284,7 +1271,6 @@
         return;
       }
 
-      // 3. URL + Fetched Page Source Audit (Zero-Key Local Engine)
       if (isUrlAuditCommand(query)) {
         const targetUrl = extractUrlFromCommand(query);
         if (!targetUrl) {
@@ -1315,7 +1301,6 @@
         return;
       }
 
-      // 4. Default Help / Command Hint (No API Key Needed)
       appendOutputBlock(
         `Command not recognized by local parser. Available **zero-key** commands:\n` +
         `- \`audit-url https://example.com\` — Scan URL structure, parameters, HTTPS, and page code.\n` +
