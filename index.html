@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cyberpunk Hacker Database — A–Z</title>
+  <title>A0Z</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -17,25 +18,37 @@
             sans: ['Rajdhani', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           },
-          colors: {
-            cyberbg: '#060a14',
-            cybercard: '#0b1222',
-            offense: '#ff2a5f',
-            offenseGlow: '#ff6b00',
-            defense: '#00f3ff',
-            defenseDark: '#006680',
-          },
         },
       },
     };
   </script>
   <style>
-    /* Calm Obsidian Aesthetic & Smooth Scrollbar */
+    /* Calm Obsidian Aesthetic */
     body {
       background-color: #0b0f17;
       color: #e2e8f0;
-      background-image: radial-gradient(circle at 50% 0%, rgba(30, 41, 59, 0.32) 0%, transparent 65%);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.11) 0%, transparent 62%),
+        radial-gradient(circle at 50% 50%, transparent 58%, rgba(4, 7, 13, 0.72) 100%);
       background-attachment: fixed;
+    }
+
+    /* Static A & Z Repeating Grid Canvas Layer */
+    #matrixRainCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Keep Interactive UI Layers Cleanly Above Backdrop */
+    header,
+    main,
+    footer {
+      position: relative;
+      z-index: 10;
     }
 
     ::-webkit-scrollbar {
@@ -46,14 +59,14 @@
       background: #0b0f17;
     }
     ::-webkit-scrollbar-thumb {
-      background: #1e293b;
+      background: rgba(148, 163, 184, 0.28);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #475569;
+      background: rgba(52, 211, 153, 0.45);
     }
 
-    /* Refined, Low-Fatigue Card Surfaces */
+    /* Low-Fatigue Card Surfaces */
     .card-base {
       background-color: #121826;
       border: 1px solid rgba(148, 163, 184, 0.14);
@@ -61,33 +74,37 @@
     }
     .card-offensive:hover {
       transform: translateY(-3px);
-      border-color: rgba(244, 63, 94, 0.55);
-      box-shadow: 0 14px 32px -10px rgba(244, 63, 94, 0.16);
+      border-color: rgba(244, 63, 94, 0.6);
+      box-shadow: 0 14px 32px -12px rgba(244, 63, 94, 0.22);
     }
     .card-defensive:hover {
       transform: translateY(-3px);
-      border-color: rgba(56, 189, 248, 0.55);
-      box-shadow: 0 14px 32px -10px rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.6);
+      box-shadow: 0 14px 32px -12px rgba(56, 189, 248, 0.22);
+    }
+    .card-agent-claimed {
+      border-color: rgba(52, 211, 153, 0.65) !important;
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.28), 0 14px 34px -12px rgba(16, 185, 129, 0.26);
     }
 
     .artwork-frame {
-      background: radial-gradient(circle at center, rgba(30, 41, 59, 0.65) 0%, rgba(11, 15, 23, 0.92) 100%);
+      background: radial-gradient(circle at center, rgba(30, 41, 59, 0.55) 0%, #0b0f17 100%);
     }
 
     /* Slide-over AI Drawer Styling */
     .drawer-backdrop {
-      transition: opacity 0.25s ease;
+      transition: opacity 0.22s ease;
     }
     .drawer-panel {
-      background-color: #0e131f;
-      border-left: 1px solid rgba(148, 163, 184, 0.16);
+      background-color: #0b0f17;
+      border-left: 1px solid rgba(148, 163, 184, 0.18);
       box-shadow: -20px 0 50px rgba(0, 0, 0, 0.65);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .ai-msg-content code {
-      background: rgba(15, 23, 42, 0.95);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: #0b0f17;
+      border: 1px solid rgba(56, 189, 248, 0.3);
       color: #7dd3fc;
       padding: 0.12rem 0.38rem;
       border-radius: 0.35rem;
@@ -95,7 +112,7 @@
       font-size: 0.85em;
     }
     .ai-msg-content pre {
-      background: #080b12;
+      background: #070a10;
       border: 1px solid rgba(52, 211, 153, 0.25);
       border-radius: 0.65rem;
       padding: 0.85rem 1rem;
@@ -103,121 +120,554 @@
       margin: 0.65rem 0;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.82rem;
-      color: #6ee7b7;
+      color: #a7f3d0;
+    }
+
+    /* Structured Inspection Modal Scroll & Ratio Track Styling */
+    .modal-scroll-body {
+      max-height: min(76vh, 660px);
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+    }
+    .ratio-track {
+      position: relative;
+      height: 0.55rem;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 9999px;
+      background-color: #070a10;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .ratio-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Interactive A0Z Network Graph Surface */
+    .network-graph-stage {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.08) 0%, rgba(11, 15, 23, 0.96) 72%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
+    }
+
+    /* Slim Periodic Top Symbolism Banner (>_ ) */
+    #symbolismTopBanner {
+      transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.3s ease,
+                  transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 0px;
+      opacity: 0;
+      transform: translateY(-6px);
+      overflow: hidden;
+      pointer-events: none;
+    }
+    #symbolismTopBanner.is-visible {
+      max-height: 120px;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
     }
   </style>
 </head>
-<body class="min-h-screen font-sans antialiased selection:bg-sky-400 selection:text-slate-950">
+<body class="min-h-screen overflow-x-hidden font-sans text-slate-200 antialiased selection:bg-sky-400 selection:text-slate-950">
+
+  <!-- Static Green A/Z Grid Canvas -->
+  <canvas id="matrixRainCanvas" aria-hidden="true"></canvas>
 
   <!-- Clean, Single-Row Sticky Header -->
   <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#0b0f17]/90 backdrop-blur-md">
+    <!-- Periodic Slim Top Bar (>_ ) -->
+    <div
+      id="symbolismTopBanner"
+      role="status"
+      aria-live="polite"
+      aria-hidden="true"
+      class="border-b border-emerald-500/25 bg-[#070b12]/95"
+    >
+      <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-3 py-1.5 sm:px-6">
+        <div class="flex min-w-0 flex-1 items-start gap-2 font-mono text-[11px] leading-snug text-slate-300 sm:items-center">
+          <span class="mt-0.5 shrink-0 rounded border border-emerald-500/35 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-emerald-400 sm:mt-0">
+            &gt;_
+          </span>
+          <span class="whitespace-normal break-words">
+            Quite simply, the significance of this system lies in its symbolism.
+          </span>
+        </div>
+        <button
+          id="dismissSymbolismBannerBtn"
+          type="button"
+          aria-label="Dismiss message"
+          title="Dismiss"
+          class="shrink-0 rounded px-1.5 py-0.5 font-mono text-[11px] text-slate-400 transition hover:bg-slate-800 hover:text-slate-200"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+
     <div class="mx-auto max-w-6xl px-5 py-4 sm:px-8">
       <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <!-- Title -->
-        <div class="flex items-center justify-between">
-          <div>
+        <!-- Title & A0Z Architecture Summary -->
+        <div class="max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2.5">
             <h1 class="font-display text-lg font-bold tracking-wider text-slate-100 sm:text-xl">
-              CYBERPUNK HACKER DATABASE <span class="text-slate-400 font-semibold">— A–Z</span>
+              CYBERPUNK HACKER DATABASE <span class="font-semibold text-slate-400">— A0Z</span>
             </h1>
-            <p class="mt-0.5 font-mono text-[11px] text-slate-400">
-              Pokémon Offensive &amp; Yu-Gi-Oh! Defensive Tactical Archive
-            </p>
+            <span class="rounded-md border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-emerald-300">
+              A0Z-CLASSIFIED
+            </span>
           </div>
+          <p class="mt-1 font-mono text-[11px] leading-relaxed text-slate-400">
+            End-to-End A0Z Security Taxonomy: A0Z Offensive Matrix [Pokemon] &amp; A0Z Defensive Matrix [Yu-Gi-Oh!] across Letters A–Z
+          </p>
         </div>
 
-        <!-- Compact Search & AI Terminal Drawer Trigger -->
-        <div class="flex flex-wrap items-center gap-3">
-          <div class="relative flex-1 sm:w-64 sm:flex-none">
-            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500">
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-            </div>
-            <input
-              id="searchInput"
-              type="text"
-              placeholder="Search units..."
-              class="w-full rounded-xl border border-slate-800 bg-[#121826] py-2 pl-9 pr-8 font-mono text-xs text-slate-100 placeholder-slate-500 transition focus:border-slate-600 focus:outline-none"
-            />
-            <button
-              id="clearSearchBtn"
-              type="button"
-              aria-label="Clear search"
-              class="hidden absolute inset-y-0 right-0 flex items-center pr-2.5 text-xs text-slate-400 hover:text-white"
-            >
-              ✕
-            </button>
-          </div>
-
+        <!-- AI Terminal Drawer Trigger & Share Route -->
+        <div class="flex flex-wrap items-center gap-3 sm:shrink-0">
           <button
             id="openAiDrawerBtn"
             type="button"
-            class="flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 font-mono text-xs font-semibold text-emerald-300 transition hover:border-emerald-400 hover:bg-emerald-500/20 hover:text-white"
+            class="flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 font-mono text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
           >
             <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
             <span>AI Security Terminal</span>
           </button>
+
+          <a
+            id="shareRouteLink123696321"
+            href="https://share.gemini.google/vKLLU6WX05Gs"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-route-code="123696321"
+            title="Open Shared Route #123696321 on Gemini Share"
+            class="flex items-center gap-1.5 rounded-xl border border-sky-400/40 bg-sky-500/10 px-3.5 py-2 font-mono text-xs font-semibold text-sky-300 transition hover:border-sky-300/70 hover:bg-sky-500/20"
+          >
+            <span>↗</span>
+            <span>#123696321</span>
+          </a>
         </div>
       </div>
 
-      <!-- Clean Filter Tabs -->
-      <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/60 pt-3">
-        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Faction Filters">
+      <!-- Filter Tabs & Live Counter -->
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/70 pt-3.5">
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Faction Filters">
           <button
             type="button"
             data-filter="ALL"
-            class="filter-btn rounded-lg border border-slate-700 bg-slate-800/90 px-3.5 py-1.5 font-mono text-xs font-medium text-white transition"
+            class="filter-btn rounded-lg border border-slate-600 bg-slate-800/90 px-3.5 py-1.5 font-mono text-xs font-medium text-white transition"
           >
             All (26)
           </button>
           <button
             type="button"
             data-filter="OFFENSIVE"
-            class="filter-btn rounded-lg border border-slate-800 bg-[#121826] px-3.5 py-1.5 font-mono text-xs font-medium text-rose-300/90 transition hover:border-rose-500/40"
+            class="filter-btn rounded-lg border border-slate-800 bg-[#121826] px-3.5 py-1.5 font-mono text-xs font-medium text-rose-300 transition hover:border-rose-500/40"
           >
-            Offensive — Pokémon
+            Pokemon [Offensive]
           </button>
           <button
             type="button"
             data-filter="DEFENSIVE"
-            class="filter-btn rounded-lg border border-slate-800 bg-[#121826] px-3.5 py-1.5 font-mono text-xs font-medium text-sky-300/90 transition hover:border-sky-500/40"
+            class="filter-btn rounded-lg border border-slate-800 bg-[#121826] px-3.5 py-1.5 font-mono text-xs font-medium text-sky-300 transition hover:border-sky-500/40"
           >
-            Defensive — Yu-Gi-Oh!
+            Yu-Gi-Oh! [Defensive]
+          </button>
+          <button
+            id="headerNetworkGraphBtn"
+            type="button"
+            class="flex items-center gap-1.5 rounded-lg border border-amber-400/40 bg-amber-500/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-amber-300 transition hover:bg-amber-500/20"
+          >
+            <span>◈</span>
+            <span>Network Graph</span>
           </button>
         </div>
 
-        <span class="font-mono text-xs text-slate-500">
-          Showing <strong id="visibleCount" class="text-slate-300">26</strong> of 26
-        </span>
+        <div class="rounded-lg border border-slate-800/80 bg-[#121826]/80 px-3 py-1 font-mono text-xs text-slate-400">
+          Showing <strong id="visibleCount" class="text-slate-100">26</strong> of 26 A0Z Units
+        </div>
       </div>
     </div>
   </header>
 
   <!-- Spacious Main Content Container -->
-  <main class="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-12">
+  <main class="mx-auto max-w-6xl space-y-12 px-5 py-8 sm:px-8 sm:py-10">
+
+    <!-- Persistent Top Identity Strip (Shown when user claims an Agent Card) -->
+    <section
+      id="agentIdentityStrip"
+      aria-label="Active Agent Identity"
+      class="hidden rounded-2xl border border-emerald-500/45 bg-gradient-to-r from-[#121826] via-[#0f1c24] to-[#121826] p-4 shadow-lg shadow-emerald-950/30 sm:px-6"
+    >
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex items-center gap-4">
+          <div
+            id="agentStripBadge"
+            class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-emerald-400/50 bg-emerald-500/15 font-display text-xl font-extrabold text-emerald-300 shadow-inner"
+          >
+            A
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-emerald-400">
+                ACTIVE AGENT IDENTITY
+              </span>
+              <span
+                id="agentStripRole"
+                class="rounded-md border border-rose-500/35 bg-rose-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-rose-300"
+              >
+                OFFENSIVE
+              </span>
+              <span
+                id="agentStripBranch"
+                class="rounded-md border border-slate-700 bg-[#0b0f17] px-2 py-0.5 font-mono text-[10px] text-sky-300"
+              >
+                Perimeter &amp; Access
+              </span>
+            </div>
+            <div class="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h2 id="agentStripTitle" class="font-display text-base font-bold tracking-wide text-white sm:text-lg">
+                [A] ATTACK
+              </h2>
+              <span id="agentStripCodename" class="font-mono text-xs font-semibold text-amber-300">
+                CODENAME: ACCESS
+              </span>
+              <span id="agentStripRatios" class="font-mono text-[11px] text-slate-400">
+                IMP 91% · AGI 95% · CTL 84%
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 sm:shrink-0">
+          <button
+            id="stripRoadmapBtn"
+            type="button"
+            class="rounded-xl border border-amber-400/45 bg-amber-500/15 px-3.5 py-2 font-mono text-xs font-semibold text-amber-300 transition hover:bg-amber-500/25"
+          >
+            Step-by-Step Learning Roadmap
+          </button>
+          <button
+            id="inspectAgentIdentityBtn"
+            type="button"
+            class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3.5 py-2 font-mono text-xs font-medium text-slate-200 transition hover:border-emerald-400/50 hover:text-white"
+          >
+            Inspect Identity
+          </button>
+          <button
+            id="briefAgentAiBtn"
+            type="button"
+            class="rounded-xl border border-emerald-500/45 bg-emerald-500/15 px-3.5 py-2 font-mono text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25"
+          >
+            Brief AI on My Role
+          </button>
+          <button
+            id="clearAgentIdentityBtn"
+            type="button"
+            title="Clear assigned Agent Identity Card"
+            class="rounded-xl border border-slate-800 bg-[#0b0f17]/80 px-3 py-2 font-mono text-xs text-slate-400 transition hover:border-rose-500/40 hover:text-rose-300"
+          >
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Engineering Goal / Reason Editor & Saved Display -->
+      <div class="mt-4 border-t border-slate-800/80 pt-3.5">
+        <div id="agentGoalDisplayRow" class="hidden flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div class="min-w-0 flex-1 font-mono text-xs text-slate-300">
+            <span class="font-semibold uppercase tracking-wider text-emerald-400">Engineering Goal / Reason:</span>
+            <span id="agentGoalSavedText" class="ml-1.5 text-slate-100"></span>
+          </div>
+          <button
+            id="editAgentGoalBtn"
+            type="button"
+            class="w-fit shrink-0 rounded-lg border border-slate-700 bg-[#0b0f17] px-3 py-1.5 font-mono text-[11px] font-semibold text-sky-300 transition hover:border-sky-400/50 hover:text-white"
+          >
+            Edit Goal
+          </button>
+        </div>
+
+        <div id="agentGoalEditorRow" class="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+          <div class="relative flex-1">
+            <input
+              id="agentGoalInput"
+              type="text"
+              placeholder="Write your Engineering Goal or reason for choosing this card (e.g., master boundary probing & zero-trust perimeter hardening)..."
+              class="w-full rounded-xl border border-slate-700/90 bg-[#0b0f17] px-3.5 py-2 font-mono text-xs text-slate-100 placeholder-slate-500 transition focus:border-emerald-400/70 focus:outline-none"
+            />
+          </div>
+          <div class="flex flex-wrap items-center gap-2 sm:shrink-0">
+            <button
+              id="saveGoalLaunchRoadmapBtn"
+              type="button"
+              class="rounded-xl border border-emerald-400/55 bg-emerald-500/20 px-3.5 py-2 font-mono text-xs font-bold text-emerald-200 transition hover:bg-emerald-500/30"
+            >
+              Save &amp; Launch Roadmap
+            </button>
+            <button
+              id="saveGoalOnlyBtn"
+              type="button"
+              class="rounded-xl border border-slate-700 bg-[#121826] px-3.5 py-2 font-mono text-xs font-semibold text-slate-200 transition hover:border-slate-500 hover:text-white"
+            >
+              Save Only
+            </button>
+            <span id="goalSavedFeedback" class="font-mono text-[11px] text-emerald-400 opacity-0 transition-opacity">
+              ✓ Saved
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive A0Z Matrix Network Graph Section -->
+    <section
+      id="networkGraphSection"
+      aria-label="A0Z Matrix Network Graph"
+      class="rounded-3xl border border-slate-800/90 bg-[#0b0f17]/85 p-6 shadow-2xl sm:p-8"
+    >
+      <!-- Top Graph Header & Collapsible Toggle -->
+      <div class="flex flex-col gap-4 border-b border-slate-800/80 pb-5 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-emerald-400">
+              A0Z Topology // 26-Unit Cross-Matrix Links
+            </span>
+            <span class="rounded-md border border-slate-700/80 bg-[#121826] px-2 py-0.5 font-mono text-[10px] text-slate-300">
+              INTERACTIVE GRAPH
+            </span>
+          </div>
+          <h2 class="mt-1 font-display text-lg font-bold tracking-wide text-slate-100 sm:text-xl">
+            A0Z Matrix Network Graph <span class="ml-1.5 font-mono text-xs font-normal text-slate-400">(Hover to Trace · Click to Focus)</span>
+          </h2>
+        </div>
+
+        <!-- Layout Switcher & Collapse Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl border border-slate-800 bg-[#121826] p-1" role="group" aria-label="Graph Layout Mode">
+            <button
+              type="button"
+              data-graph-layout="DUAL"
+              class="graph-layout-btn rounded-lg bg-slate-800 px-3 py-1.5 font-mono text-xs font-semibold text-white transition"
+            >
+              Dual-Track Matrix
+            </button>
+            <button
+              type="button"
+              data-graph-layout="ORBITAL"
+              class="graph-layout-btn rounded-lg px-3 py-1.5 font-mono text-xs font-medium text-slate-400 transition hover:text-slate-200"
+            >
+              A–Z Orbital Ring
+            </button>
+          </div>
+
+          <button
+            id="highlightMyAgentGraphBtn"
+            type="button"
+            class="hidden items-center gap-1.5 rounded-xl border border-amber-400/45 bg-amber-500/15 px-3 py-2 font-mono text-xs font-semibold text-amber-300 transition hover:bg-amber-500/25"
+          >
+            <span>★</span>
+            <span>Highlight My Agent</span>
+          </button>
+
+          <button
+            id="toggleNetworkGraphBtn"
+            type="button"
+            aria-expanded="true"
+            class="rounded-xl border border-slate-700 bg-[#121826] px-3.5 py-2 font-mono text-xs font-medium text-slate-200 transition hover:border-slate-500 hover:text-white"
+          >
+            Collapse Graph
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Body -->
+      <div id="networkGraphBody" class="mt-5 space-y-4">
+        <!-- Branch Filter Pills & Legend -->
+        <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Matrix Branch Filter">
+            <button
+              type="button"
+              data-graph-branch="ALL"
+              class="graph-branch-btn rounded-lg border border-emerald-500/45 bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300 transition"
+            >
+              All Branches
+            </button>
+            <button
+              type="button"
+              data-graph-branch="Perimeter & Access"
+              class="graph-branch-btn rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-slate-300 transition hover:border-slate-600"
+            >
+              Perimeter &amp; Access
+            </button>
+            <button
+              type="button"
+              data-graph-branch="Cryptography & Payload"
+              class="graph-branch-btn rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-slate-300 transition hover:border-slate-600"
+            >
+              Cryptography &amp; Payload
+            </button>
+            <button
+              type="button"
+              data-graph-branch="Runtime & Core Execution"
+              class="graph-branch-btn rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-slate-300 transition hover:border-slate-600"
+            >
+              Runtime &amp; Core Execution
+            </button>
+            <button
+              type="button"
+              data-graph-branch="Network & Edge Telemetry"
+              class="graph-branch-btn rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-slate-300 transition hover:border-slate-600"
+            >
+              Network &amp; Edge Telemetry
+            </button>
+            <button
+              type="button"
+              data-graph-branch="Endpoint & Resilience"
+              class="graph-branch-btn rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-[11px] text-slate-300 transition hover:border-slate-600"
+            >
+              Endpoint &amp; Resilience
+            </button>
+          </div>
+
+          <!-- Color Legend -->
+          <div class="flex flex-wrap items-center gap-3 font-mono text-[11px] text-slate-400">
+            <span class="flex items-center gap-1.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-rose-500"></span>
+              <span>Offensive (Pokemon)</span>
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-sky-400"></span>
+              <span>Defensive (Yu-Gi-Oh!)</span>
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+              <span>Agent ID</span>
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="h-0.5 w-4 bg-emerald-400"></span>
+              <span>Active Link</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive SVG Canvas Container -->
+        <div
+          id="networkGraphContainer"
+          class="network-graph-stage relative w-full overflow-hidden rounded-2xl border border-slate-800/90"
+        >
+          <svg
+            id="a0zNetworkSvg"
+            viewBox="0 0 1000 540"
+            class="block h-[420px] w-full select-none sm:h-[500px] lg:h-[540px]"
+            role="img"
+            aria-label="Interactive A0Z 26-Unit Network Graph"
+          ></svg>
+
+          <!-- Floating Telemetry Tooltip -->
+          <div
+            id="graphHoverTooltip"
+            class="pointer-events-none absolute z-20 hidden w-72 rounded-xl border border-slate-700/90 bg-[#0b0f17]/95 p-3.5 shadow-2xl backdrop-blur-md"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span id="tooltipTitle" class="font-display text-xs font-bold tracking-wide text-white">[A] ATTACK</span>
+              <span id="tooltipRole" class="rounded px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase bg-rose-500/20 text-rose-300">OFFENSIVE</span>
+            </div>
+            <div class="mt-1 flex items-center justify-between font-mono text-[10px] text-amber-300">
+              <span id="tooltipCodename">CODENAME: ACCESS</span>
+              <span id="tooltipLinkCount" class="text-emerald-400">4 Links</span>
+            </div>
+            <div id="tooltipBranch" class="mt-1 font-mono text-[10px] text-sky-300">
+              Branch: Perimeter &amp; Access
+            </div>
+            <p id="tooltipMission" class="mt-1.5 line-clamp-3 font-sans text-xs leading-snug text-slate-300">
+              Mission summary snippet...
+            </p>
+          </div>
+        </div>
+
+        <!-- Compact Bottom Inspector Bar -->
+        <div
+          id="graphInspectorBar"
+          class="flex flex-col gap-3 rounded-2xl border border-slate-800/90 bg-[#121826]/95 p-4 lg:flex-row lg:items-center lg:justify-between"
+        >
+          <div id="graphInspectorEmpty" class="flex flex-wrap items-center justify-between gap-2 w-full">
+            <div class="font-mono text-xs text-slate-400">
+              Select any node (<span class="text-rose-300">[A]</span>–<span class="text-sky-300">[Z]</span>) in the graph to lock its cross-matrix links and inspect its operational dossier.
+            </div>
+            <span class="font-mono text-[11px] text-slate-500">26 Nodes · Bidirectional Cross-Matrix Edges</span>
+          </div>
+
+          <div id="graphInspectorActive" class="hidden w-full flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="graphSelBadge" class="rounded-md bg-rose-500/20 px-2 py-0.5 font-mono text-xs font-bold text-rose-300">[A] ATTACK</span>
+                <span id="graphSelCodename" class="font-mono text-xs font-semibold text-amber-300">ACCESS</span>
+                <span id="graphSelBranch" class="rounded-md border border-slate-700 bg-[#0b0f17] px-2 py-0.5 font-mono text-[10px] text-sky-300">Perimeter &amp; Access</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-slate-400">
+                <span>Linked Units:</span>
+                <div id="graphSelLinks" class="flex flex-wrap gap-1.5"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 sm:shrink-0">
+              <button
+                id="graphInspectDossierBtn"
+                type="button"
+                class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3.5 py-2 font-mono text-xs font-semibold text-slate-100 transition hover:border-sky-400/60 hover:text-white"
+              >
+                Inspect Dossier
+              </button>
+              <button
+                id="graphAnalyzeLinksAiBtn"
+                type="button"
+                class="rounded-xl border border-emerald-500/45 bg-emerald-500/15 px-3.5 py-2 font-mono text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25"
+              >
+                Analyze Links in AI Terminal
+              </button>
+              <button
+                id="graphClearFocusBtn"
+                type="button"
+                class="rounded-xl border border-slate-800 bg-[#0b0f17]/80 px-3 py-2 font-mono text-xs text-slate-400 transition hover:text-white"
+              >
+                Reset Focus
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Empty Search State -->
-    <div id="emptyState" class="hidden rounded-2xl border border-slate-800 bg-[#121826] p-14 text-center">
-      <h3 class="font-display text-base font-bold tracking-wide text-slate-200">No Matching Units Found</h3>
-      <p class="mt-1.5 font-mono text-xs text-slate-400">Try another keyword or reset the active filter.</p>
+    <div id="emptyState" class="hidden rounded-2xl border border-slate-800 bg-[#121826]/95 p-14 text-center">
+      <h3 class="font-display text-base font-bold tracking-wide text-slate-100">No Matching A0Z Units Found</h3>
+      <p class="mt-1.5 font-mono text-xs text-slate-400">Try another A0Z letter, branch, term, codename, or reset the active filter.</p>
       <button
         id="resetFiltersBtn"
         type="button"
-        class="mt-5 rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 font-mono text-xs font-semibold text-slate-200 transition hover:border-slate-500 hover:text-white"
+        class="mt-5 rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 font-mono text-xs font-semibold text-white transition hover:bg-slate-700"
       >
         Reset Filters
       </button>
     </div>
 
-    <!-- Section 1: Pokémon — Offensive -->
-    <section id="offensiveSection" class="mb-16">
-      <div class="mb-7 flex items-baseline justify-between border-b border-slate-800/80 pb-3">
+    <!-- Section 1: A0Z Offensive Matrix — Pokemon -->
+    <section id="offensiveSection" class="rounded-3xl border border-slate-800/80 bg-[#0b0f17]/75 p-6 sm:p-8">
+      <div class="mb-7 flex flex-col gap-2 border-b border-slate-800/80 pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 class="font-display text-lg font-bold tracking-wide text-slate-100 sm:text-xl">
-            Pokémon — Offensive <span class="ml-1.5 font-mono text-xs font-normal text-rose-400">(A–Z)</span>
+          <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-rose-400/90">
+            A0Z Offensive Matrix // Adversarial Track
+          </span>
+          <h2 class="mt-0.5 font-display text-lg font-bold tracking-wide text-slate-100 sm:text-xl">
+            A0Z Offensive Matrix — Pokemon <span class="ml-1.5 font-mono text-xs font-normal text-rose-300/90">(Initial Probing [A] → Edge Tuning [W])</span>
           </h2>
         </div>
-        <span class="font-mono text-xs text-slate-500">13 Units</span>
+        <span class="w-fit rounded-md border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-xs text-slate-400">
+          13 Units
+        </span>
       </div>
 
       <div id="offensiveGrid" class="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
@@ -225,15 +675,20 @@
       </div>
     </section>
 
-    <!-- Section 2: Yu-Gi-Oh! — Defensive -->
-    <section id="defensiveSection">
-      <div class="mb-7 flex items-baseline justify-between border-b border-slate-800/80 pb-3">
+    <!-- Section 2: A0Z Defensive Matrix — Yu-Gi-Oh! -->
+    <section id="defensiveSection" class="rounded-3xl border border-slate-800/80 bg-[#0b0f17]/75 p-6 sm:p-8">
+      <div class="mb-7 flex flex-col gap-2 border-b border-slate-800/80 pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 class="font-display text-lg font-bold tracking-wide text-slate-100 sm:text-xl">
-            Yu-Gi-Oh! — Defensive <span class="ml-1.5 font-mono text-xs font-normal text-sky-400">(A–Z)</span>
+          <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-sky-400/90">
+            A0Z Defensive Matrix // Assurance Track
+          </span>
+          <h2 class="mt-0.5 font-display text-lg font-bold tracking-wide text-slate-100 sm:text-xl">
+            A0Z Defensive Matrix — Yu-Gi-Oh! <span class="ml-1.5 font-mono text-xs font-normal text-sky-300/90">(Foundational Defense [B] → Zero-Day Resilience [Z])</span>
           </h2>
         </div>
-        <span class="font-mono text-xs text-slate-500">13 Units</span>
+        <span class="w-fit rounded-md border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-xs text-slate-400">
+          13 Units
+        </span>
       </div>
 
       <div id="defensiveGrid" class="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
@@ -243,14 +698,42 @@
   </main>
 
   <!-- Minimal Footer -->
-  <footer class="mt-12 border-t border-slate-800/60 py-8">
-    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 font-mono text-xs text-slate-500 sm:flex-row sm:px-8">
-      <span>Cyberpunk Hacker Database — A–Z</span>
-      <span>Pokémon [Offensive] • Yu-Gi-Oh! [Defensive]</span>
+  <footer class="mt-8 border-t border-slate-800/80 bg-[#0b0f17]/90 py-8">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="flex flex-col items-center justify-between gap-3 sm:flex-row">
+        <div class="flex items-center gap-2.5 text-sm font-medium text-slate-200">
+          <!-- Natural Multi-Color Gemini Four-Point Star Watermark -->
+          <svg
+            class="h-5 w-5 shrink-0"
+            viewBox="0 0 28 28"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="geminiNaturalStarGrad" x1="3" y1="25" x2="25" y2="3" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4285F4" />
+                <stop offset="35%" stop-color="#9B72CB" />
+                <stop offset="70%" stop-color="#D96570" />
+                <stop offset="100%" stop-color="#34A853" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M14 2C14.7 8.8 19.2 13.3 26 14C19.2 14.7 14.7 19.2 14 26C13.3 19.2 8.8 14.7 2 14C8.8 13.3 13.3 8.8 14 2Z"
+              fill="url(#geminiNaturalStarGrad)"
+            />
+          </svg>
+          <span>Engineered by Gemini for the A0Z Security Archive.</span>
+        </div>
+
+        <div class="font-mono text-xs text-slate-400">
+          GEMINI-A0Z // Cyberpunk Hacker Database — A0Z
+        </div>
+      </div>
     </div>
   </footer>
 
-  <!-- On-Demand Slide-Over AI Security Terminal Drawer -->
+  <!-- Slide-Over AI Security Terminal Drawer -->
   <div
     id="aiDrawerBackdrop"
     class="drawer-backdrop fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-xs"
@@ -271,10 +754,10 @@
           </span>
           <div>
             <h2 class="font-display text-sm font-bold tracking-wider text-slate-100 sm:text-base">
-              AI SECURITY TERMINAL
+              AI SECURITY TERMINAL // A0Z SYMBOLIC MENTOR
             </h2>
             <p class="font-mono text-[11px] text-slate-400">
-              CLI Command Interpreter &amp; Tactical Card Analyst
+              A0Z Card Missions, Cross-Matrix Links, Step-by-Step Roadmaps &amp; ASCII (0–127)
             </p>
           </div>
         </div>
@@ -283,66 +766,58 @@
           <button
             id="clearTerminalBtn"
             type="button"
-            class="rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 font-mono text-xs text-slate-400 transition hover:border-slate-600 hover:text-slate-200"
+            class="rounded-lg border border-slate-800 bg-[#121826] px-3 py-1.5 font-mono text-xs text-slate-300 transition hover:border-slate-700 hover:text-white"
           >
             Clear
           </button>
           <button
             id="closeAiDrawerBtn"
             type="button"
-            class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 font-mono text-xs font-semibold text-slate-200 transition hover:border-slate-500 hover:text-white"
+            class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 font-mono text-xs font-semibold text-white transition hover:bg-slate-700"
           >
             Close
           </button>
         </div>
       </div>
 
-      <!-- Preset Command Pills -->
-      <div class="border-b border-slate-800/80 bg-[#0b0f17]/70 px-6 py-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="font-mono text-[11px] text-slate-500">Presets:</span>
+      <!-- Quick Action Buttons inside AI Security Terminal -->
+      <div class="border-b border-slate-800/90 bg-[#0d1320] px-6 py-3">
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Quick Symbolic Mentor Actions">
           <button
+            id="quickRoleRoadmapBtn"
             type="button"
-            data-cmd="explain PHOENIX.EXE"
-            class="quick-cmd-chip rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-xs text-slate-300 transition hover:border-rose-400/50 hover:text-white"
+            class="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 font-mono text-[11px] font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
           >
-            explain PHOENIX.EXE
+            ▸ Step-by-Step Role Roadmap
           </button>
           <button
+            id="quickDiagnoseMindsetBtn"
             type="button"
-            data-cmd="nmap -sV -sC -p- 10.0.42.15"
-            class="quick-cmd-chip rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-xs text-emerald-300 transition hover:border-emerald-400/50 hover:text-white"
+            class="rounded-lg border border-sky-500/40 bg-sky-500/10 px-3 py-1.5 font-mono text-[11px] font-semibold text-sky-300 transition hover:bg-sky-500/20"
           >
-            nmap -sV -sC
+            ▸ Diagnose My Mindset &amp; Fit
           </button>
           <button
+            id="quickCoordinationDrillBtn"
             type="button"
-            data-cmd="compare INFERNO vs WHITEOUT"
-            class="quick-cmd-chip rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-xs text-sky-300 transition hover:border-sky-400/50 hover:text-white"
+            class="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 font-mono text-[11px] font-semibold text-amber-300 transition hover:bg-amber-500/20"
           >
-            compare INFERNO vs WHITEOUT
-          </button>
-          <button
-            type="button"
-            data-cmd="simulate --attack DEEPFLOOD --defense IRONSTACK"
-            class="quick-cmd-chip rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-xs text-amber-300 transition hover:border-amber-400/50 hover:text-white"
-          >
-            simulate DEEPFLOOD
+            ▸ Cross-Matrix Coordination Drill
           </button>
         </div>
       </div>
 
-      <!-- Spacious Terminal Stream -->
+      <!-- Terminal Output Stream -->
       <div
         id="terminalStream"
-        class="flex-1 overflow-y-auto px-6 py-5 font-mono text-[14.5px] leading-[1.65] text-slate-200"
+        class="flex-1 overflow-y-auto px-6 py-5 font-mono text-[14px] leading-[1.65] text-slate-200"
       >
         <div class="rounded-xl border border-slate-800 bg-[#121826]/80 p-4 text-slate-300">
           <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-            Terminal Ready // 26 A–Z Entities Loaded
+            A0Z Symbolic Mentor Ready // Agent Identity, Goal &amp; Matrix Links Online
           </div>
           <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
-            Enter any cybersecurity CLI command (e.g. <span class="text-sky-300">tcpdump -i eth0 port 443</span>) or ask for an in-depth explanation of any Pokémon or Yu-Gi-Oh! card in English or Arabic.
+            Analyze A0Z cards (`[A] ATTACK` through `[Z] ZERO-DAY`), launch a 4-step role roadmap (`Step 1 → Step 2 → Step 3 → Step 4`), diagnose mindset fit, trace cross-matrix links, or inspect ASCII (`0–127`) codes — e.g. `ascii 65`, `compare [A] ATTACK vs [B] BASTION`, or `map links for [M] MALWARE`.
           </p>
         </div>
       </div>
@@ -358,14 +833,14 @@
               id="terminalInput"
               type="text"
               autocomplete="off"
-              placeholder="Run security command or ask about a card..."
-              class="w-full rounded-xl border border-slate-800 bg-[#121826] py-3 pl-8 pr-4 font-mono text-xs text-slate-100 placeholder-slate-500 transition focus:border-emerald-500/60 focus:outline-none sm:text-sm"
+              placeholder="Analyze an A0Z card, launch Step 1→4 roadmap, decode ASCII 0–127, or trace matrix links..."
+              class="w-full rounded-xl border border-slate-800 bg-[#121826] py-3 pl-8 pr-4 font-mono text-xs text-slate-100 placeholder-slate-500 transition focus:border-emerald-400/60 focus:outline-none sm:text-sm"
             />
           </div>
           <button
             id="terminalSubmitBtn"
             type="submit"
-            class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-5 py-3 font-mono text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+            class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-5 py-3 font-mono text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Run
           </button>
@@ -374,7 +849,7 @@
     </aside>
   </div>
 
-  <!-- Calm Tactical Detail Modal -->
+  <!-- Tactical Detail Modal -->
   <div
     id="detailModal"
     class="fixed inset-0 z-40 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
@@ -384,46 +859,72 @@
   >
     <div
       id="modalBox"
-      class="relative w-full max-w-xl overflow-hidden rounded-2xl border border-slate-800 bg-[#121826] shadow-2xl transition-all"
+      class="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-700 bg-[#121826] shadow-2xl transition-all"
     >
       <!-- Top Modal Bar -->
-      <div class="flex items-center justify-between border-b border-slate-800/80 px-6 py-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-6 py-4">
         <div class="flex items-center gap-2.5">
           <span id="modalIndex" class="rounded-md bg-slate-800 px-2 py-0.5 font-mono text-xs font-semibold text-slate-300">#01</span>
-          <span id="modalFaction" class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">POKÉMON // OFFENSIVE</span>
+          <span id="modalFaction" class="font-mono text-xs font-semibold uppercase tracking-wider text-rose-300">POKEMON // OFFENSIVE</span>
+          <span class="rounded-md border border-emerald-500/30 bg-[#0b0f17] px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">
+            GEMINI-A0Z
+          </span>
         </div>
-        <button
-          id="closeModalBtn"
-          type="button"
-          class="rounded-lg border border-slate-800 bg-slate-900 px-3 py-1 font-mono text-xs text-slate-300 transition hover:border-slate-600 hover:text-white"
-        >
-          Close
-        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="modalRoadmapBtn"
+            type="button"
+            class="flex items-center gap-1.5 rounded-lg border border-amber-400/45 bg-amber-500/15 px-3 py-1.5 font-mono text-xs font-semibold text-amber-300 transition hover:bg-amber-500/25"
+          >
+            <span>▸</span>
+            <span>Step-by-Step Learning Roadmap</span>
+          </button>
+          <button
+            id="setAgentCardBtn"
+            type="button"
+            class="flex items-center gap-1.5 rounded-lg border border-emerald-500/45 bg-emerald-500/15 px-3 py-1.5 font-mono text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25"
+          >
+            <span id="setAgentCardIcon">◈</span>
+            <span id="setAgentCardLabel">Set as My Agent Card</span>
+          </button>
+          <button
+            id="closeModalBtn"
+            type="button"
+            class="rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 font-mono text-xs text-slate-200 transition hover:bg-slate-700 hover:text-white"
+          >
+            Close
+          </button>
+        </div>
       </div>
 
-      <!-- Modal Body -->
-      <div class="p-6 sm:p-7">
+      <!-- Scrollable Modal Body -->
+      <div class="modal-scroll-body space-y-5 p-6 sm:p-7">
         <div class="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
           <!-- Portrait Frame -->
           <div
             id="modalArtFrame"
-            class="artwork-frame flex h-40 w-40 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-800 p-3"
+            class="artwork-frame flex h-40 w-40 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-700/80 p-3"
           >
             <img id="modalImage" src="" alt="" class="h-full w-full object-contain" />
           </div>
 
-          <!-- Metadata & Description -->
-          <div class="flex-1 text-center sm:text-left">
-            <h3 id="modalTitle" class="font-display text-2xl font-bold tracking-wide text-white">
-              CHARACTER NAME
-            </h3>
+          <!-- Metadata & Structured Briefing -->
+          <div class="w-full flex-1 space-y-3.5 text-center sm:text-left">
+            <div>
+              <div id="modalStageTag" class="font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-400">
+                A0Z STAGE // INITIAL PROBING
+              </div>
+              <h3 id="modalTitle" class="mt-0.5 font-display text-2xl font-bold tracking-wide text-white">
+                [A] ATTACK
+              </h3>
+            </div>
 
-            <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
               <span
                 id="modalCodename"
-                class="rounded-md border border-slate-700/80 bg-slate-900 px-2.5 py-1 font-mono text-xs font-semibold text-amber-300"
+                class="rounded-md border border-amber-400/30 bg-amber-500/10 px-2.5 py-1 font-mono text-xs font-semibold text-amber-300"
               >
-                CODENAME
+                CODENAME: ACCESS
               </span>
               <span
                 id="modalRole"
@@ -431,54 +932,135 @@
               >
                 ROLE: OFFENSIVE
               </span>
+              <span
+                id="modalRatioSummary"
+                class="rounded-md border border-slate-700/80 bg-[#0b0f17] px-2.5 py-1 font-mono text-[11px] text-slate-300"
+              >
+                RATIO: 91 / 95 / 84
+              </span>
             </div>
 
-            <div class="mt-4 rounded-xl border border-slate-800/90 bg-[#0b0f17]/70 p-4">
-              <div class="mb-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-500">
-                Tactical Briefing
+            <div class="rounded-xl border border-slate-800/90 bg-[#0b0f17]/85 p-4 text-left">
+              <div class="mb-1.5 flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-400">
+                <span>Engineering Briefing</span>
+                <span id="modalTrackScope" class="text-slate-500">A0Z OFFENSIVE MATRIX</span>
               </div>
               <p id="modalDescription" class="text-[15px] leading-relaxed text-slate-200">
                 Description goes here.
               </p>
+              <div id="modalOperationalFocus" class="mt-3 border-t border-slate-800/80 pt-2.5 font-mono text-[11px] leading-relaxed text-slate-400">
+                Primary Verification Scope: Edge exposure, alert latency, and containment response.
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Clean Telemetry Bars -->
-        <div class="mt-6 grid grid-cols-1 gap-3 border-t border-slate-800/80 pt-5 sm:grid-cols-3">
-          <div class="rounded-xl border border-slate-800/80 bg-[#0b0f17]/60 p-3">
-            <div class="flex justify-between font-mono text-[11px] text-slate-400">
-              <span>IMPACT</span>
-              <span id="statPowerVal" class="font-semibold text-slate-200">92%</span>
-            </div>
-            <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
-              <div id="statPowerBar" class="h-full rounded-full bg-sky-400" style="width: 92%"></div>
-            </div>
+        <!-- System Mission, Matrix Branch & Cross-Unit Links -->
+        <div class="rounded-2xl border border-slate-800/90 bg-[#0b0f17]/85 p-4">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
+            <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-amber-300">
+              System Mission, Matrix Branch &amp; Cross-Unit Links
+            </span>
+            <span
+              id="modalBranchBadge"
+              class="rounded-md border border-sky-500/35 bg-sky-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-sky-300"
+            >
+              BRANCH: Perimeter &amp; Access
+            </span>
           </div>
 
-          <div class="rounded-xl border border-slate-800/80 bg-[#0b0f17]/60 p-3">
-            <div class="flex justify-between font-mono text-[11px] text-slate-400">
-              <span>AGILITY</span>
-              <span id="statSpeedVal" class="font-semibold text-slate-200">88%</span>
+          <div class="space-y-3 text-left">
+            <div>
+              <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                System Mission
+              </div>
+              <p id="modalMissionText" class="mt-1 text-sm leading-relaxed text-slate-200">
+                Executes initial boundary reconnaissance and measures edge detection latency across external entry points.
+              </p>
             </div>
-            <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
-              <div id="statSpeedBar" class="h-full rounded-full bg-sky-400" style="width: 88%"></div>
-            </div>
-          </div>
 
-          <div class="rounded-xl border border-slate-800/80 bg-[#0b0f17]/60 p-3">
-            <div class="flex justify-between font-mono text-[11px] text-slate-400">
-              <span>CONTROL</span>
-              <span id="statControlVal" class="font-semibold text-slate-200">90%</span>
-            </div>
-            <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
-              <div id="statControlBar" class="h-full rounded-full bg-sky-400" style="width: 90%"></div>
+            <div class="border-t border-slate-800/70 pt-3">
+              <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                  Linked Units (Click to Jump &amp; Inspect)
+                </span>
+                <button
+                  id="analyzeLinksAiBtn"
+                  type="button"
+                  class="font-mono text-[11px] font-semibold text-emerald-400 transition hover:text-emerald-300"
+                >
+                  Analyze Links with AI →
+                </button>
+              </div>
+              <div id="modalLinksContainer" class="flex flex-wrap gap-2">
+                <!-- Interactive Linked Unit Buttons Injected via JS -->
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Modal Actions: Deep-Dive with AI & Copy Spec -->
-        <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <!-- ASCII (0–127) Reference Strip -->
+        <div class="rounded-xl border border-slate-800/90 bg-[#0b0f17]/85 p-4 font-mono text-xs text-slate-300">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-emerald-400">
+              ASCII (0–127) Character Reference
+            </span>
+            <span id="modalAsciiMeta" class="text-[11px] text-sky-300">CHAR 'A' | DEC 65 | HEX 0x41 | BIN 1000001</span>
+          </div>
+          <p id="modalAsciiNote" class="mt-1.5 text-[11px] leading-relaxed text-slate-400">
+            Uppercase Latin letter (0x41–0x5A); case-folding/normalization relevance.
+          </p>
+        </div>
+
+        <!-- Telemetry Ratio Bars -->
+        <div class="rounded-2xl border border-slate-800/90 bg-[#0b0f17]/75 p-4">
+          <div class="mb-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2.5">
+            <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-300">
+              Telemetry Ratio Breakdown (0–100%)
+            </span>
+            <span id="modalMeanRatio" class="font-mono text-[11px] text-emerald-300">
+              COMPOSITE INDEX: 90%
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+            <div class="rounded-xl border border-slate-800/80 bg-[#121826]/90 p-3.5">
+              <div class="flex items-center justify-between font-mono text-xs">
+                <span class="font-semibold tracking-wider text-slate-300">IMPACT</span>
+                <span id="statPowerVal" class="font-bold text-white">91%</span>
+              </div>
+              <div class="ratio-track mt-2.5" role="progressbar" aria-label="Impact ratio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="91">
+                <div id="statPowerBar" class="ratio-fill bg-rose-400" style="width: 91%"></div>
+              </div>
+              <div id="statPowerTier" class="mt-2 font-mono text-[10px] text-slate-400">Ratio: 0.91 / 1.00</div>
+            </div>
+
+            <div class="rounded-xl border border-slate-800/80 bg-[#121826]/90 p-3.5">
+              <div class="flex items-center justify-between font-mono text-xs">
+                <span class="font-semibold tracking-wider text-slate-300">AGILITY</span>
+                <span id="statSpeedVal" class="font-bold text-white">95%</span>
+              </div>
+              <div class="ratio-track mt-2.5" role="progressbar" aria-label="Agility ratio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="95">
+                <div id="statSpeedBar" class="ratio-fill bg-rose-400" style="width: 95%"></div>
+              </div>
+              <div id="statSpeedTier" class="mt-2 font-mono text-[10px] text-slate-400">Ratio: 0.95 / 1.00</div>
+            </div>
+
+            <div class="rounded-xl border border-slate-800/80 bg-[#121826]/90 p-3.5">
+              <div class="flex items-center justify-between font-mono text-xs">
+                <span class="font-semibold tracking-wider text-slate-300">CONTROL</span>
+                <span id="statControlVal" class="font-bold text-white">84%</span>
+              </div>
+              <div class="ratio-track mt-2.5" role="progressbar" aria-label="Control ratio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="84">
+                <div id="statControlBar" class="ratio-fill bg-rose-400" style="width: 84%"></div>
+              </div>
+              <div id="statControlTier" class="mt-2 font-mono text-[10px] text-slate-400">Ratio: 0.84 / 1.00</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Actions -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
           <span id="copyFeedback" class="font-mono text-xs text-emerald-400 opacity-0 transition-opacity">
             ✓ Copied to clipboard
           </span>
@@ -486,14 +1068,14 @@
             <button
               id="copyDossierBtn"
               type="button"
-              class="rounded-xl border border-slate-700 bg-slate-800/90 px-4 py-2 font-mono text-xs font-medium text-slate-300 transition hover:border-slate-500 hover:text-white"
+              class="rounded-xl border border-slate-700 bg-[#0b0f17] px-4 py-2 font-mono text-xs font-medium text-slate-200 transition hover:border-slate-500 hover:text-white"
             >
               Copy Spec
             </button>
             <button
               id="modalAskAiBtn"
               type="button"
-              class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-2 font-mono text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25 hover:text-white"
+              class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-2 font-mono text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25"
             >
               Deep-Dive with AI
             </button>
@@ -505,341 +1087,764 @@
 
   <script>
     /**
-     * Complete 26-Unit Cyberpunk Hacker Database (Strictly English)
-     * - Pokémon (13) -> Offensive
-     * - Yu-Gi-Oh! (13) -> Defensive
+     * Complete 26-Unit A0Z Cyberpunk Hacker Database
+     * - 13 Pokemon -> A0Z Offensive Matrix
+     * - 13 Yu-Gi-Oh! -> A0Z Defensive Matrix
+     * Each unit includes System Mission, Matrix Branch, and Cross-Unit Links.
      */
     const DATABASE = [
-      // SECTION 1: POKÉMON — OFFENSIVE (A–Z)
+      // SECTION 1: POKEMON — OFFENSIVE (13 Units)
       {
         index: "01",
-        name: "Arcanine",
-        faction: "POKÉMON",
+        letter: "A",
+        name: "ATTACK",
+        faction: "POKEMON",
         role: "OFFENSIVE",
-        codename: "PHOENIX.EXE",
-        description: "Rapid fiery strike; offensive stress simulation and response testing.",
+        codename: "ACCESS",
+        branch: "Perimeter & Access",
+        mission: "Initiates structured external reconnaissance and entry-vector probing to benchmark perimeter sensor responsiveness, alert latency, and initial containment readiness.",
+        links: [
+          { letter: "B", relation: "Primary Perimeter Counter" },
+          { letter: "G", relation: "Boundary Traversal Escalation" },
+          { letter: "F", relation: "Ingress Policy Verification" }
+        ],
+        description: "[A — Initial Probing] Models high-tempo offensive entry at the start of the A0Z cycle to measure alert latency, edge exposure, and initial containment readiness.",
         imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/59.png",
-        glyph: "🔥",
         stats: { power: 91, speed: 95, control: 84 }
       },
       {
         index: "02",
-        name: "Charizard",
-        faction: "POKÉMON",
+        letter: "C",
+        name: "CIPHER",
+        faction: "POKEMON",
         role: "OFFENSIVE",
-        codename: "INFERNO",
-        description: "High offensive power; symbolizes endurance testing under heavy load.",
+        codename: "CRYPTOFLUX",
+        branch: "Cryptography & Payload",
+        mission: "Stress-tests cryptographic handshakes, cipher negotiation, and encrypted channel throughput to uncover downgrade paths or weak key-handling behavior.",
+        links: [
+          { letter: "D", relation: "Cryptographic Governance Counter" },
+          { letter: "V", relation: "Key Vault Isolation Target" },
+          { letter: "U", relation: "Encrypted Uplink Telemetry" }
+        ],
+        description: "[C — Cryptographic Stress] Evaluates encrypted channel throughput, key-handling resilience, and sustained processing load under authorized high-volume testing.",
         imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png",
-        glyph: "🐉",
         stats: { power: 97, speed: 89, control: 82 }
       },
       {
         index: "03",
-        name: "Eevee",
-        faction: "POKÉMON",
+        letter: "E",
+        name: "EXPLOIT",
+        faction: "POKEMON",
         role: "OFFENSIVE",
-        codename: "EVOLUTION",
-        description: "Adapts to shifting scenarios and tests defensive resilience.",
+        codename: "EXECUTION",
+        branch: "Runtime & Core Execution",
+        mission: "Validates exploitability of unpatched software flaws across dynamic runtime states to confirm behavioral anomaly detection and patch effectiveness.",
+        links: [
+          { letter: "P", relation: "Patch Remediation Counter" },
+          { letter: "K", relation: "Kernel Privilege Follow-Through" },
+          { letter: "Z", relation: "Zero-Day Sandbox Boundary" }
+        ],
+        description: "[E — Adaptive Execution] Simulates multi-branch exploit pathways across shifting runtime states to verify patch coverage and behavioral anomaly detection.",
         imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png",
-        glyph: "🧬",
         stats: { power: 78, speed: 92, control: 96 }
       },
       {
         index: "04",
-        name: "Gengar",
-        faction: "POKÉMON",
+        letter: "G",
+        name: "GATEWAY",
+        faction: "POKEMON",
         role: "OFFENSIVE",
-        codename: "PHANTOM",
-        description: "Symbolic stealth infiltration and detection of monitoring blind spots.",
+        codename: "GATECRASHER",
+        branch: "Perimeter & Access",
+        mission: "Audits network trust boundaries, reverse proxies, and API gateways for routing mismatches, header smuggling, and segmentation blind spots.",
+        links: [
+          { letter: "F", relation: "Stateful Firewall Enforcement" },
+          { letter: "N", relation: "Micro-Segmentation Mesh" },
+          { letter: "A", relation: "Upstream Access Probing" }
+        ],
+        description: "[G — Boundary Traversal] Audits trust boundaries, ingress/egress gateways, and segmentation seams for subtle routing gaps and telemetry blind spots.",
         imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png",
-        glyph: "👻",
         stats: { power: 90, speed: 96, control: 91 }
       },
       {
         index: "05",
-        name: "Infernape",
-        faction: "POKÉMON",
+        letter: "I",
+        name: "INJECTION",
+        faction: "POKEMON",
         role: "OFFENSIVE",
-        codename: "OVERDRIVE",
-        description: "High-speed offensive burst within penetration testing simulations.",
+        codename: "INPUTSTRIKE",
+        branch: "Cryptography & Payload",
+        mission: "Delivers crafted delimiter, command, and query payloads into application parsers to verify strict parameterization and context-aware sanitization.",
+        links: [
+          { letter: "X", relation: "Context-Aware Sanitization Counter" },
+          { letter: "W", relation: "WAF Normalization & Evasion" },
+          { letter: "Q", relation: "API Query Surface Probe" }
+        ],
+        description: "[I — Input Boundary Validation] Tests structured input parsers, command interpreters, and query interfaces against malformed payloads and delimiter ambiguity.",
         imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/392.png",
-        glyph: "⚡",
         stats: { power: 93, speed: 98, control: 85 }
       },
       {
         index: "06",
-        name: "Kyogre",
-        faction: "POKÉMON",
+        letter: "K",
+        name: "KERNEL",
+        faction: "POKEMON",
         role: "OFFENSIVE",
-        codename: "DEEPFLOOD",
-        description: "Large-scale traffic pressure to test service resilience.",
+        codename: "KERNELPULSE",
+        branch: "Runtime & Core Execution",
+        mission: "Applies high-concurrency syscall and memory stress against OS kernel interfaces to evaluate scheduler fairness, isolation boundaries, and crash resilience.",
+        links: [
+          { letter: "R", relation: "Root Privilege Escalation Link" },
+          { letter: "O", relation: "Memory Bounds Auditing" },
+          { letter: "J", relation: "Control Signal Suppression" }
+        ],
+        description: "[K — Core Concurrency Load] Applies heavy concurrent pressure against core system resources to assess scheduler fairness, memory stability, and fault isolation.",
         imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/382.png",
-        glyph: "🌊",
         stats: { power: 99, speed: 83, control: 90 }
       },
       {
         index: "07",
-        name: "Mewtwo",
-        faction: "POKÉMON",
+        letter: "M",
+        name: "MALWARE",
+        faction: "POKEMON",
         role: "OFFENSIVE",
-        codename: "OVERMIND",
-        description: "Advanced threat analysis and attack pattern prediction.",
+        codename: "MALVECTOR",
+        branch: "Endpoint & Resilience",
+        mission: "Emulates multi-stage adversary tradecraft, persistence mechanisms, and lateral movement sequences to benchmark EDR detection and SOC response speed.",
+        links: [
+          { letter: "Y", relation: "YARA Rule Hunting Counter" },
+          { letter: "H", relation: "Honeypot Decoy Containment" },
+          { letter: "L", relation: "Immutable Audit Trail" }
+        ],
+        description: "[M — Autonomous Threat Modeling] Emulates multi-stage adversary tradecraft and lateral propagation logic to benchmark endpoint detection and response workflows.",
         imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png",
-        glyph: "🧠",
         stats: { power: 98, speed: 95, control: 99 }
       },
       {
         index: "08",
-        name: "Oshawott",
-        faction: "POKÉMON",
+        letter: "O",
+        name: "OVERFLOW",
+        faction: "POKEMON",
         role: "OFFENSIVE",
-        codename: "SHELLBYTE",
-        description: "Lightweight reconnaissance and initial scanning within an authorized environment.",
+        codename: "OVERBOUND",
+        branch: "Runtime & Core Execution",
+        mission: "Tests buffer allocation boundaries, integer arithmetic limits, and serialization lengths in controlled sandboxes to prevent memory corruption defects.",
+        links: [
+          { letter: "P", relation: "Binary & Dependency Patching" },
+          { letter: "K", relation: "Kernel Memory Stability" },
+          { letter: "Z", relation: "Zero-Day Runtime Containment" }
+        ],
+        description: "[O — Buffer & Bounds Auditing] Probes length checks, allocation limits, and byte-boundary handling in controlled environments to prevent memory corruption.",
         imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/501.png",
-        glyph: "🐚",
         stats: { power: 76, speed: 87, control: 92 }
       },
       {
         index: "09",
-        name: "Quaxly",
-        faction: "POKÉMON",
+        letter: "Q",
+        name: "QUERY",
+        faction: "POKEMON",
         role: "OFFENSIVE",
-        codename: "BLUEVECTOR",
-        description: "Agile tactical movement and response pathway testing.",
+        codename: "QUERYPROBE",
+        branch: "Network & Edge Telemetry",
+        mission: "Executes targeted API, GraphQL, and data-store queries to verify object-level authorization, schema exposure limits, and rate governance.",
+        links: [
+          { letter: "L", relation: "Audit Telemetry & Query Logging" },
+          { letter: "I", relation: "Input Parser Stress Pair" },
+          { letter: "W", relation: "Edge WAF Rate & Rule Check" }
+        ],
+        description: "[Q — Endpoint & Access Verification] Executes targeted, methodical requests across APIs and data services to validate authorization controls and rate governance.",
         imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/912.png",
-        glyph: "🧭",
         stats: { power: 80, speed: 91, control: 89 }
       },
       {
         index: "10",
-        name: "Squirtle",
-        faction: "POKÉMON",
+        letter: "R",
+        name: "ROOT",
+        faction: "POKEMON",
         role: "OFFENSIVE",
-        codename: "WATERWALL",
-        description: "Graduated symbolic assault to test protection rules.",
-        imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png",
-        glyph: "💧",
-        stats: { power: 81, speed: 82, control: 93 }
+        codename: "ROOTESCALATE",
+        branch: "Runtime & Core Execution",
+        mission: "Audits administrative privilege paths, sudo/IAM policies, and token delegation chains to verify strict least-privilege isolation on critical hosts.",
+        links: [
+          { letter: "V", relation: "Vault Privileged Secret Guard" },
+          { letter: "K", relation: "Kernel Execution Surface" },
+          { letter: "B", relation: "Core Integrity Bastion" }
+        ],
+        description: "[R — Privilege Escalation Assurance] Inspects top-level administrative trust paths and privilege boundaries to verify least-privilege enforcement across critical hosts.",
+        imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/384.png",
+        stats: { power: 99, speed: 96, control: 94 }
       },
       {
         index: "11",
-        name: "Umbreon",
-        faction: "POKÉMON",
+        letter: "S",
+        name: "SPOOFING",
+        faction: "POKEMON",
         role: "OFFENSIVE",
-        codename: "DARKTRACE",
-        description: "Covert tracking and activity footprint analysis.",
-        imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/197.png",
-        glyph: "🌘",
-        stats: { power: 84, speed: 90, control: 97 }
+        codename: "SPOOFIDENTITY",
+        branch: "Perimeter & Access",
+        mission: "Tests source origin validation, cryptographic identity attestation, and session binding against forged headers, ARP/DNS spoofing, and replay signals.",
+        links: [
+          { letter: "N", relation: "Zero-Trust Network Mesh" },
+          { letter: "D", relation: "Cryptographic Signature Check" },
+          { letter: "T", relation: "Threat-Intel Indicator Match" }
+        ],
+        description: "[S — Identity & Origin Verification] Tests source authentication, sender attestation, and anti-spoofing controls against forged identity and session signals.",
+        imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png",
+        stats: { power: 81, speed: 82, control: 93 }
       },
       {
         index: "12",
-        name: "Wartortle",
-        faction: "POKÉMON",
+        letter: "U",
+        name: "UPLINK",
+        faction: "POKEMON",
         role: "OFFENSIVE",
-        codename: "TIDALGUARD",
-        description: "Testing network defenses against sustained continuous pressure.",
-        imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/8.png",
-        glyph: "🌀",
-        stats: { power: 86, speed: 84, control: 91 }
+        codename: "UPLINKTRACE",
+        branch: "Network & Edge Telemetry",
+        mission: "Simulates covert egress beacons and DNS/TLS tunneling patterns to verify outbound telemetry visibility, proxy inspection, and exfiltration controls.",
+        links: [
+          { letter: "F", relation: "Egress Firewall Policy Gate" },
+          { letter: "T", relation: "C2 Threat-Intel Correlation" },
+          { letter: "L", relation: "Network Flow Audit Ledger" }
+        ],
+        description: "[U — Egress & C2 Visibility] Evaluates outbound traffic inspection, DNS/TLS telemetry, and covert channel detection across monitored network uplinks.",
+        imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/197.png",
+        stats: { power: 84, speed: 90, control: 97 }
       },
       {
         index: "13",
-        name: "Yamper",
-        faction: "POKÉMON",
+        letter: "W",
+        name: "WAF",
+        faction: "POKEMON",
         role: "OFFENSIVE",
-        codename: "TRACEBYTE",
-        description: "Signal tracking and alerting on anomalous activity.",
-        imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/835.png",
-        glyph: "📡",
-        stats: { power: 79, speed: 94, control: 90 }
+        codename: "WAFTUNE",
+        branch: "Network & Edge Telemetry",
+        mission: "Benchmarks web application firewall rulesets using Unicode/ASCII encoding mutations and HTTP normalization edge cases to eliminate false negatives.",
+        links: [
+          { letter: "X", relation: "DOM & Output XSS-Shield" },
+          { letter: "I", relation: "Payload Normalization Pair" },
+          { letter: "Z", relation: "Pre-Zero-Day Edge Hardening" }
+        ],
+        description: "[W — Application Edge Tuning] Advances late-cycle offensive testing against web application firewall rules, normalization logic, and encoded evasion patterns.",
+        imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/8.png",
+        stats: { power: 86, speed: 84, control: 91 }
       },
 
-      // SECTION 2: YU-GI-OH! — DEFENSIVE (A–Z)
+      // SECTION 2: YU-GI-OH! — DEFENSIVE (13 Units)
       {
         index: "01",
-        name: "Blue-Eyes White Dragon",
+        letter: "B",
+        name: "BASTION",
         faction: "YU-GI-OH!",
         role: "DEFENSIVE",
-        codename: "WHITEOUT",
-        description: "Powerful defensive fortress and system integrity monitoring.",
+        codename: "BASTIONWARD",
+        branch: "Perimeter & Access",
+        mission: "Anchors hardened perimeter defense, immutable baseline verification, and first-line ingress hardening immediately countering initial [A] probing.",
+        links: [
+          { letter: "A", relation: "Counters Initial Attack Probing" },
+          { letter: "F", relation: "Layered Firewall Enforcement" },
+          { letter: "V", relation: "Core Asset Protection Pair" }
+        ],
+        description: "[B — Foundational Defense] Establishes high-assurance system integrity and primary perimeter defense at the opening of the A0Z defensive track against [A] probing.",
         imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/89631139.jpg",
-        glyph: "🐲",
         stats: { power: 99, speed: 88, control: 96 }
       },
       {
         index: "02",
-        name: "Dark Magician",
+        letter: "D",
+        name: "DECRYPT",
         faction: "YU-GI-OH!",
         role: "DEFENSIVE",
-        codename: "SHADOWCRYPT",
-        description: "Enigmatic protection layer and deep threat analysis.",
+        codename: "DECRYPTLOCK",
+        branch: "Cryptography & Payload",
+        mission: "Enforces strong TLS/AEAD cipher suites, automated certificate rotation, and authorized payload inspection to protect confidentiality and integrity.",
+        links: [
+          { letter: "C", relation: "Counters Cipher Stress Attacks" },
+          { letter: "V", relation: "HSM & Vault Key Custody" },
+          { letter: "S", relation: "Attests Sender Identity" }
+        ],
+        description: "[D — Cryptographic Governance] Governs key lifecycle integrity, authorized decryption workflows, and payload inspection to protect sensitive data at rest and in transit.",
         imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/46986414.jpg",
-        glyph: "🔮",
         stats: { power: 92, speed: 90, control: 98 }
       },
       {
         index: "03",
-        name: "Flame Swordsman",
+        letter: "F",
+        name: "FIREWALL",
         faction: "YU-GI-OH!",
         role: "DEFENSIVE",
-        codename: "CODESLASH",
-        description: "Symbolic interception and inspection of dangerous patterns.",
+        codename: "FIREWALLGATE",
+        branch: "Perimeter & Access",
+        mission: "Enforces default-deny stateful packet filtering, north-south/east-west zone rules, and automated IP/session blocking across network borders.",
+        links: [
+          { letter: "G", relation: "Counters Gateway Traversal" },
+          { letter: "U", relation: "Blocks Unauthorized Uplink C2" },
+          { letter: "N", relation: "Micro-Segmentation Enforcement" }
+        ],
+        description: "[F — Policy & Flow Enforcement] Enforces stateful packet filtering, zone access policies, and ingress/egress restrictions to block unauthorized connection flows.",
         imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/45231177.jpg",
-        glyph: "⚔️",
         stats: { power: 86, speed: 91, control: 89 }
       },
       {
         index: "04",
-        name: "Harpie's Feather Duster",
+        letter: "H",
+        name: "HONEYPOT",
         faction: "YU-GI-OH!",
         role: "DEFENSIVE",
-        codename: "CLEANROOM",
-        description: "Purging test traces and removing unwanted artifacts.",
+        codename: "HONEYDECOY",
+        branch: "Endpoint & Resilience",
+        mission: "Deploys high-interaction decoy services and canary tokens to divert adversaries, capture high-fidelity TTPs, and trigger automated cleanroom recovery.",
+        links: [
+          { letter: "M", relation: "Traps Autonomous Malware" },
+          { letter: "T", relation: "Feeds Threat-Intel Telemetry" },
+          { letter: "L", relation: "Forensic Decoy Capture Log" }
+        ],
+        description: "[H — Deception & Cleanroom Sweep] Captures high-signal reconnaissance inside isolated decoys while executing structured artifact cleanup and environment recovery.",
         imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/18144506.jpg",
-        glyph: "🪶",
         stats: { power: 94, speed: 96, control: 95 }
       },
       {
         index: "05",
-        name: "Jinzo",
+        letter: "J",
+        name: "JAMMING",
         faction: "YU-GI-OH!",
         role: "DEFENSIVE",
-        codename: "NULLSTATE",
-        description: "Symbolic neutralization of threats and control monitoring.",
+        codename: "JAMMINGNULL",
+        branch: "Runtime & Core Execution",
+        mission: "Interrupts unauthorized control loops, rogue automation triggers, and anomalous IPC signals to preserve deterministic system execution.",
+        links: [
+          { letter: "K", relation: "Stabilizes Kernel Load Spikes" },
+          { letter: "E", relation: "Disrupts Exploit Chain Execution" },
+          { letter: "Z", relation: "Runtime Containment Support" }
+        ],
+        description: "[J — Control Signal Suppression] Neutralizes unauthorized trigger mechanisms and anomalous control commands to preserve deterministic operational state.",
         imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/77585513.jpg",
-        glyph: "🤖",
         stats: { power: 93, speed: 89, control: 99 }
       },
       {
         index: "06",
-        name: "Legendary Dragon of White",
+        letter: "L",
+        name: "LOGGING",
         faction: "YU-GI-OH!",
         role: "DEFENSIVE",
-        codename: "CRYPTODRAGON",
-        description: "Safeguarding sensitive assets and fortifying critical data.",
+        codename: "LOGGINGLEDGER",
+        branch: "Network & Edge Telemetry",
+        mission: "Streams cryptographically signed, append-only audit logs from endpoints, gateways, and databases into SIEM pipelines for real-time correlation.",
+        links: [
+          { letter: "Q", relation: "Audits Endpoint Query Activity" },
+          { letter: "T", relation: "Enriches Threat-Intel Hunting" },
+          { letter: "M", relation: "Records Malware Behavior Chain" }
+        ],
+        description: "[L — Immutable Audit Telemetry] Maintains structured, tamper-evident event logs across the stack to support continuous monitoring, correlation, and forensics.",
         imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/300102003.jpg",
-        glyph: "🛡️",
         stats: { power: 97, speed: 87, control: 97 }
       },
       {
         index: "07",
-        name: "Number 39: Utopia",
+        letter: "N",
+        name: "NETWORK",
         faction: "YU-GI-OH!",
         role: "DEFENSIVE",
-        codename: "ZERO FORTRESS",
-        description: "Secure defensive perimeter and entry-point monitoring.",
+        codename: "NETWORKMESH",
+        branch: "Perimeter & Access",
+        mission: "Implements zero-trust micro-segmentation, mutual TLS service meshes, and identity-aware routing to prevent lateral movement across workloads.",
+        links: [
+          { letter: "S", relation: "Counters Identity & Origin Spoofing" },
+          { letter: "G", relation: "Seals Internal Gateway Seams" },
+          { letter: "F", relation: "Coordinates Zone Policy Rules" }
+        ],
+        description: "[N — Micro-Segmentation & Mesh] Structures network trust zones, east-west inspection, and containment boundaries to limit lateral movement across infrastructure.",
         imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/84013237.jpg",
-        glyph: "💠",
         stats: { power: 95, speed: 92, control: 96 }
       },
       {
         index: "08",
-        name: "Pot of Greed",
+        letter: "P",
+        name: "PATCH",
         faction: "YU-GI-OH!",
         role: "DEFENSIVE",
-        codename: "CACHEVAULT",
-        description: "Resource management and secure information retention.",
+        codename: "PATCHFIX",
+        branch: "Runtime & Core Execution",
+        mission: "Orchestrates rapid vulnerability remediation, SBOM dependency updates, and immutable image rebuilds to close known CVE exposure windows.",
+        links: [
+          { letter: "E", relation: "Eliminates Exploit Pathways" },
+          { letter: "O", relation: "Fixes Buffer & Bounds Defects" },
+          { letter: "B", relation: "Maintains Hardened Baseline" }
+        ],
+        description: "[P — Vulnerability Remediation] Accelerates verified patch rollouts, configuration baselines, and dependency updates to shrink exploitable exposure windows.",
         imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/55144522.jpg",
-        glyph: "🏺",
         stats: { power: 85, speed: 94, control: 98 }
       },
       {
         index: "09",
-        name: "Red-Eyes Black Dragon",
+        letter: "T",
+        name: "THREAT-INTEL",
         faction: "YU-GI-OH!",
         role: "DEFENSIVE",
-        codename: "NIGHTSTALKER",
-        description: "Nocturnal threat detection and suspicious behavior analysis.",
-        imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/74677422.jpg",
-        glyph: "👁️",
-        stats: { power: 94, speed: 91, control: 92 }
-      },
-      {
-        index: "10",
-        name: "The Winged Dragon of Ra",
-        faction: "YU-GI-OH!",
-        role: "DEFENSIVE",
-        codename: "GODMODE",
-        description: "Emergency defensive response within simulation environments.",
+        codename: "THREATSENSE",
+        branch: "Network & Edge Telemetry",
+        mission: "Correlates IOCs, TTPs, and telemetry anomalies across the A0Z matrix to proactively tune detections and prioritize defensive countermeasures.",
+        links: [
+          { letter: "U", relation: "Detects Covert Uplink Beacons" },
+          { letter: "Y", relation: "Drives Custom YARA Signatures" },
+          { letter: "L", relation: "Queries Immutable Audit Logs" }
+        ],
+        description: "[T — Intelligence-Led Defense] Synthesizes adversary intelligence, vulnerability context, and telemetry correlation to prioritize high-impact defensive actions.",
         imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/10000010.jpg",
-        glyph: "☀️",
         stats: { power: 100, speed: 93, control: 97 }
       },
       {
-        index: "11",
-        name: "Valkyrion the Magna Warrior",
+        index: "10",
+        letter: "V",
+        name: "VAULT",
         faction: "YU-GI-OH!",
         role: "DEFENSIVE",
-        codename: "TITANCORE",
-        description: "Multi-layered defense and structural integrity.",
+        codename: "VAULTCORE",
+        branch: "Cryptography & Payload",
+        mission: "Isolates root credentials, API tokens, and signing keys inside hardware security modules with short-lived just-in-time access leases.",
+        links: [
+          { letter: "R", relation: "Blocks Root Privilege Escalation" },
+          { letter: "D", relation: "Secures Cryptographic Keys" },
+          { letter: "B", relation: "Anchors High-Assurance Trust" }
+        ],
+        description: "[V — Protected Asset Citadel] Safeguards privileged secrets, signing keys, and mission-critical data behind strict access controls and hardware-backed isolation.",
         imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/75347539.jpg",
-        glyph: "🗿",
         stats: { power: 96, speed: 80, control: 95 }
       },
       {
-        index: "12",
-        name: "X-Head Cannon",
+        index: "11",
+        letter: "X",
+        name: "XSS-SHIELD",
         faction: "YU-GI-OH!",
         role: "DEFENSIVE",
-        codename: "VULNEREX",
-        description: "Stress-testing the hardness of security controls.",
+        codename: "XSSGUARD",
+        branch: "Cryptography & Payload",
+        mission: "Enforces strict Content Security Policy (CSP), Trusted Types, and context-aware output encoding to neutralize script and markup injection.",
+        links: [
+          { letter: "I", relation: "Neutralizes Input Injection" },
+          { letter: "W", relation: "Complements Edge WAF Rules" },
+          { letter: "P", relation: "Hardens Frontend Dependencies" }
+        ],
+        description: "[X — Context-Aware Sanitization] Enforces strict output encoding, Content Security Policy (CSP), and DOM boundary defenses against cross-site script injection.",
         imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/62651957.jpg",
-        glyph: "🎯",
         stats: { power: 88, speed: 85, control: 91 }
       },
       {
-        index: "13",
-        name: "Z-Metal Tank",
+        index: "12",
+        letter: "Y",
+        name: "YARA",
         faction: "YU-GI-OH!",
         role: "DEFENSIVE",
-        codename: "IRONSTACK",
-        description: "Infrastructure hardening and fault tolerance.",
+        codename: "YARARULE",
+        branch: "Endpoint & Resilience",
+        mission: "Scans binaries, memory dumps, and file streams using deterministic byte-pattern and behavioral rules to classify malicious artifacts before execution.",
+        links: [
+          { letter: "M", relation: "Classifies Malware Artifacts" },
+          { letter: "T", relation: "Operationalizes Threat-Intel" },
+          { letter: "Z", relation: "Escalates Novel Anomalies to Z" }
+        ],
+        description: "[Y — Signature & Rule Hunting] Applies precision rule matching and behavioral hunting patterns ahead of the Z boundary to classify suspicious binaries and artifacts.",
+        imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/835.png",
+        stats: { power: 79, speed: 94, control: 90 }
+      },
+      {
+        index: "13",
+        letter: "Z",
+        name: "ZERO-DAY",
+        faction: "YU-GI-OH!",
+        role: "DEFENSIVE",
+        codename: "ZEROSHIELD",
+        branch: "Endpoint & Resilience",
+        mission: "Completes the A0Z architecture with kernel-enforced sandboxing, exploit mitigation, rapid rollback, and continuity against previously unknown threats.",
+        links: [
+          { letter: "E", relation: "Contains Novel Exploit Chains" },
+          { letter: "Y", relation: "Receives Unmatched Rule Escalations" },
+          { letter: "A", relation: "Closes Full A0Z Resilience Loop" }
+        ],
+        description: "[Z — End-State Resilience] Anchors the A0Z architecture against novel zero-day threats through sandboxing, runtime containment, rapid rollback, and hardened continuity.",
         imageUrl: "https://images.ygoprodeck.com/images/cards_cropped/64500000.jpg",
-        glyph: "⚙️",
         stats: { power: 90, speed: 79, control: 96 }
       }
     ];
 
     /**
-     * Generates a sleek SVG holographic fallback data-URI if an external artwork image is blocked or offline
+     * ASCII (0–127) Reference Map for Security & Payload Analysis
+     */
+    const ASCII_TABLE = [
+      { code: 0, token: "NUL", name: "Null", category: "Control", securityNote: "String terminator / C-string truncation & null-byte parsing edge cases." },
+      { code: 1, token: "SOH", name: "Start of Header", category: "Control", securityNote: "Framing header boundary in legacy serial/protocol streams." },
+      { code: 2, token: "STX", name: "Start of Text", category: "Control", securityNote: "Payload start delimiter in structured wire frames." },
+      { code: 3, token: "ETX", name: "End of Text", category: "Control", securityNote: "Payload end delimiter; unescaped frames can cause desync." },
+      { code: 4, token: "EOT", name: "End of Transmission", category: "Control", securityNote: "Session/stream termination marker (Ctrl+D in shells)." },
+      { code: 5, token: "ENQ", name: "Enquiry", category: "Control", securityNote: "Remote identity/status query trigger in legacy terminals." },
+      { code: 6, token: "ACK", name: "Acknowledge", category: "Control", securityNote: "Positive state confirmation in handshake/control protocols." },
+      { code: 7, token: "BEL", name: "Bell", category: "Control", securityNote: "Audible/terminal alert byte; log-injection/terminal noise indicator." },
+      { code: 8, token: "BS", name: "Backspace", category: "Control", securityNote: "Cursor step-back; can obscure terminal output if unfiltered in logs." },
+      { code: 9, token: "TAB", name: "Horizontal Tab", category: "Control", securityNote: "Whitespace delimiter; often used in filter/WAF bypass and TSV parsing." },
+      { code: 10, token: "LF", name: "Line Feed", category: "Control", securityNote: "Newline (\\n); key in CRLF/log injection and line-based parsers." },
+      { code: 11, token: "VT", name: "Vertical Tab", category: "Control", securityNote: "Vertical spacing control byte; non-standard whitespace parser test." },
+      { code: 12, token: "FF", name: "Form Feed", category: "Control", securityNote: "Page break control byte; alternative whitespace delimiter in parsers." },
+      { code: 13, token: "CR", name: "Carriage Return", category: "Control", securityNote: "Return to line start (\\r); core to HTTP header/CRLF splitting checks." },
+      { code: 14, token: "SO", name: "Shift Out", category: "Control", securityNote: "Switches character set to alternate/locking shift mode." },
+      { code: 15, token: "SI", name: "Shift In", category: "Control", securityNote: "Restores standard character set after Shift Out." },
+      { code: 16, token: "DLE", name: "Data Link Escape", category: "Control", securityNote: "Starts link-level control message; byte-stuffing escape indicator." },
+      { code: 17, token: "DC1", name: "Device Control 1 (XON)", category: "Control", securityNote: "Flow-control resume signal (XON) in serial/terminal streams." },
+      { code: 18, token: "DC2", name: "Device Control 2", category: "Control", securityNote: "Device control code 2 in legacy framing protocols." },
+      { code: 19, token: "DC3", name: "Device Control 3 (XOFF)", category: "Control", securityNote: "Flow-control pause signal (XOFF); buffer/backpressure relevance." },
+      { code: 20, token: "DC4", name: "Device Control 4", category: "Control", securityNote: "Device control code 4 in protocol state machines." },
+      { code: 21, token: "NAK", name: "Negative Acknowledge", category: "Control", securityNote: "Rejection/error response byte in link & protocol exchanges." },
+      { code: 22, token: "SYN", name: "Synchronous Idle", category: "Control", securityNote: "Clock/frame synchronization idle byte on synchronous links." },
+      { code: 23, token: "ETB", name: "End of Transmission Block", category: "Control", securityNote: "Marks end of a data block when split across frames." },
+      { code: 24, token: "CAN", name: "Cancel", category: "Control", securityNote: "Aborts/cancels in-flight data sequence in stream parsers." },
+      { code: 25, token: "EM", name: "End of Medium", category: "Control", securityNote: "Indicates physical/logical end of recorded medium." },
+      { code: 26, token: "SUB", name: "Substitute", category: "Control", securityNote: "Replaces corrupted/invalid character; Ctrl+Z EOF in DOS/Windows." },
+      { code: 27, token: "ESC", name: "Escape", category: "Control", securityNote: "Starts ANSI/VT escape sequences; sanitize in logs to prevent spoofing." },
+      { code: 28, token: "FS", name: "File Separator", category: "Control", securityNote: "Hierarchical delimiter (0x1C) for separating file records." },
+      { code: 29, token: "GS", name: "Group Separator", category: "Control", securityNote: "Structural delimiter (0x1D) for separating data groups." },
+      { code: 30, token: "RS", name: "Record Separator", category: "Control", securityNote: "Structural delimiter (0x1E) for separating records." },
+      { code: 31, token: "US", name: "Unit Separator", category: "Control", securityNote: "Structural delimiter (0x1F) for separating fields/units." },
+      { code: 32, token: "SPACE", name: "Space", category: "Symbol", securityNote: "Token/argument separator in CLI commands and query strings." },
+      { code: 33, token: "!", name: "Exclamation", category: "Symbol", securityNote: "Logical negation / shell history expansion character." },
+      { code: 34, token: "\"", name: "Double Quote", category: "Symbol", securityNote: "String/attribute delimiter; key in injection & quoting tests." },
+      { code: 35, token: "#", name: "Hash", category: "Symbol", securityNote: "URL fragment identifier or comment prefix in scripts/configs." },
+      { code: 36, token: "$", name: "Dollar", category: "Symbol", securityNote: "Variable expansion prefix in shells, templates, and regex anchors." },
+      { code: 37, token: "%", name: "Percent", category: "Symbol", securityNote: "URL percent-encoding prefix and format-string specifier." },
+      { code: 38, token: "&", name: "Ampersand", category: "Symbol", securityNote: "Background job / command chaining in shells and query parameters." },
+      { code: 39, token: "'", name: "Apostrophe", category: "Symbol", securityNote: "Single-quote literal delimiter; classic input-boundary validation target." },
+      { code: 40, token: "(", name: "Left Parenthesis", category: "Symbol", securityNote: "Opens grouping, function calls, or expression blocks." },
+      { code: 41, token: ")", name: "Right Parenthesis", category: "Symbol", securityNote: "Closes grouping, function calls, or expression blocks." },
+      { code: 42, token: "*", name: "Asterisk", category: "Symbol", securityNote: "Wildcard globbing and multiplication operator." },
+      { code: 43, token: "+", name: "Plus", category: "Symbol", securityNote: "Arithmetic/concatenation operator or space in form encoding." },
+      { code: 44, token: ",", name: "Comma", category: "Symbol", securityNote: "CSV/list delimiter and multi-expression separator." },
+      { code: 45, token: "-", name: "Hyphen", category: "Symbol", securityNote: "CLI option/flag prefix and range/token character." },
+      { code: 46, token: ".", name: "Period", category: "Symbol", securityNote: "Path traversal (., ..), file extensions, and domain/IP separators." },
+      { code: 47, token: "/", name: "Slash", category: "Symbol", securityNote: "Path separator in URLs and POSIX filesystems." },
+      { code: 58, token: ":", name: "Colon", category: "Symbol", securityNote: "Port, scheme, key-value, and /etc/passwd field separator." },
+      { code: 59, token: ";", name: "Semicolon", category: "Symbol", securityNote: "Statement/command separator in shells and SQL/config syntax." },
+      { code: 60, token: "<", name: "Less Than", category: "Symbol", securityNote: "Input redirection or HTML/XML tag opener (XSS/XXE inspection)." },
+      { code: 61, token: "=", name: "Equals", category: "Symbol", securityNote: "Assignment, comparison, and query parameter binding." },
+      { code: 62, token: ">", name: "Greater Than", category: "Symbol", securityNote: "Output redirection or HTML/XML tag closer." },
+      { code: 63, token: "?", name: "Question Mark", category: "Symbol", securityNote: "Query string delimiter in URLs or single-char wildcard." },
+      { code: 64, token: "@", name: "At Sign", category: "Symbol", securityNote: "Authority separator in user@host URIs and decorator/handle prefix." },
+      { code: 91, token: "[", name: "Left Bracket", category: "Symbol", securityNote: "Array index, character class in regex, or IPv6 literal wrapper." },
+      { code: 92, token: "\\", name: "Backslash", category: "Symbol", securityNote: "Escape character in C/regex/strings and Windows path separator." },
+      { code: 93, token: "]", name: "Right Bracket", category: "Symbol", securityNote: "Closes array index, character class, or IPv6 literal wrapper." },
+      { code: 94, token: "^", name: "Caret", category: "Symbol", securityNote: "Regex start anchor, XOR operator, or control-char notation (^C)." },
+      { code: 95, token: "_", name: "Underscore", category: "Symbol", securityNote: "Identifier/snake_case separator in variables, headers, and paths." },
+      { code: 96, token: "`", name: "Grave Accent (Backtick)", category: "Symbol", securityNote: "Command substitution in legacy shells and template literals." },
+      { code: 123, token: "{", name: "Left Brace", category: "Symbol", securityNote: "Opens JSON objects, code blocks, and template expressions." },
+      { code: 124, token: "|", name: "Pipe", category: "Symbol", securityNote: "Pipeline operator connecting stdout of one command to stdin of next." },
+      { code: 125, token: "}", name: "Right Brace", category: "Symbol", securityNote: "Closes JSON objects, code blocks, and template expressions." },
+      { code: 126, token: "~", name: "Tilde", category: "Symbol", securityNote: "Home directory shorthand (~/) or bitwise NOT operator." },
+      { code: 127, token: "DEL", name: "Delete", category: "Control", securityNote: "0x7F delete/rubout byte; non-printable control boundary." }
+    ];
+
+    for (let c = 48; c <= 57; c++) {
+      ASCII_TABLE.push({
+        code: c,
+        token: String.fromCharCode(c),
+        name: `Digit ${String.fromCharCode(c)}`,
+        category: "Digit",
+        securityNote: "Numeric ASCII character (0x30–0x39); validate bounds and integer parsing."
+      });
+    }
+    for (let c = 65; c <= 90; c++) {
+      ASCII_TABLE.push({
+        code: c,
+        token: String.fromCharCode(c),
+        name: `Uppercase ${String.fromCharCode(c)}`,
+        category: "Uppercase",
+        securityNote: "Uppercase Latin letter (0x41–0x5A); case-folding/normalization relevance."
+      });
+    }
+    for (let c = 97; c <= 122; c++) {
+      ASCII_TABLE.push({
+        code: c,
+        token: String.fromCharCode(c),
+        name: `Lowercase ${String.fromCharCode(c)}`,
+        category: "Lowercase",
+        securityNote: "Lowercase Latin letter (0x61–0x7A); case-sensitivity & canonicalization check."
+      });
+    }
+    ASCII_TABLE.sort((a, b) => a.code - b.code);
+
+    function getAsciiEntryForLetter(letter) {
+      const code = String(letter || "A").toUpperCase().charCodeAt(0);
+      return ASCII_TABLE.find((entry) => entry.code === code) || ASCII_TABLE[65];
+    }
+
+    function getUnitByLetter(letter) {
+      return DATABASE.find((u) => u.letter.toUpperCase() === String(letter || "").toUpperCase()) || null;
+    }
+
+    /**
+     * Builds concise ASCII (0–127) context for a user query
+     */
+    function buildAsciiContextSnippet(queryText) {
+      const text = String(queryText || "");
+      const matches = [];
+      const seen = new Set();
+
+      const numMatches = text.match(/\b(12[0-7]|1[01]\d|[1-9]?\d)\b/g) || [];
+      numMatches.forEach((nStr) => {
+        const val = parseInt(nStr, 10);
+        const found = ASCII_TABLE.find((e) => e.code === val);
+        if (found && !seen.has(found.code)) {
+          seen.add(found.code);
+          matches.push(found);
+        }
+      });
+
+      const hexMatches = text.match(/\b0x([0-9a-fA-F]{1,2})\b/g) || [];
+      hexMatches.forEach((hStr) => {
+        const val = parseInt(hStr, 16);
+        if (val >= 0 && val <= 127) {
+          const found = ASCII_TABLE.find((e) => e.code === val);
+          if (found && !seen.has(found.code)) {
+            seen.add(found.code);
+            matches.push(found);
+          }
+        }
+      });
+
+      if (matches.length === 0) {
+        [0, 10, 13, 27, 32, 48, 65, 97, 127].forEach((code) => {
+          const found = ASCII_TABLE.find((e) => e.code === code);
+          if (found) matches.push(found);
+        });
+      }
+
+      return matches
+        .slice(0, 8)
+        .map((e) => {
+          const hex = "0x" + e.code.toString(16).toUpperCase().padStart(2, "0");
+          const bin = e.code.toString(2).padStart(7, "0");
+          return `DEC ${e.code} | HEX ${hex} | BIN ${bin} | '${e.token}' (${e.name}, ${e.category}): ${e.securityNote}`;
+        })
+        .join("\n");
+    }
+
+    /**
+     * Generates a clean SVG fallback data-URI if an external artwork image fails to load
      */
     function createCyberFallbackDataUri(unit) {
       const isOffense = unit.role === "OFFENSIVE";
-      const primary = isOffense ? "#ff2a5f" : "#00f3ff";
-      const secondary = isOffense ? "#ff6b00" : "#3b82f6";
-      const initials = unit.name
-        .split(/[\s:-]+/)
-        .map((word) => word[0])
-        .join("")
-        .slice(0, 3)
-        .toUpperCase();
+      const primary = isOffense ? "#f43f5e" : "#38bdf8";
+      const secondary = isOffense ? "#fb923c" : "#60a5fa";
+      const badgeText = unit.letter;
 
       const svg = `
         <svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
           <defs>
             <radialGradient id="bg" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="${primary}" stop-opacity="0.28"/>
-              <stop offset="100%" stop-color="#060a14" stop-opacity="0.98"/>
+              <stop offset="0%" stop-color="${primary}" stop-opacity="0.24"/>
+              <stop offset="100%" stop-color="#0b0f17" stop-opacity="0.98"/>
             </radialGradient>
           </defs>
           <rect width="320" height="320" rx="24" fill="url(#bg)"/>
           <polygon points="160,28 274,94 274,226 160,292 46,226 46,94" fill="none" stroke="${primary}" stroke-width="2.5" stroke-opacity="0.75"/>
-          <polygon points="160,48 256,104 256,216 160,272 64,216 64,104" fill="none" stroke="${secondary}" stroke-width="1.2" stroke-dasharray="6 6" stroke-opacity="0.7"/>
-          <circle cx="160" cy="145" r="54" fill="#0b1222" stroke="${primary}" stroke-width="2"/>
-          <text x="160" y="158" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="34" fill="#ffffff">${initials}</text>
-          <text x="160" y="232" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="13" fill="${primary}" letter-spacing="2">${unit.codename}</text>
-          <text x="160" y="252" text-anchor="middle" font-family="monospace" font-size="10" fill="#94a3b8" letter-spacing="1.5">${unit.faction} // #${unit.index}</text>
+          <polygon points="160,48 256,104 256,216 160,272 64,216 64,104" fill="none" stroke="${secondary}" stroke-width="1.2" stroke-dasharray="6 6" stroke-opacity="0.65"/>
+          <circle cx="160" cy="145" r="54" fill="#121826" stroke="${primary}" stroke-width="2"/>
+          <text x="160" y="160" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="40" fill="#ffffff">${badgeText}</text>
+          <text x="160" y="232" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="14" fill="${primary}" letter-spacing="2">${unit.name}</text>
+          <text x="160" y="254" text-anchor="middle" font-family="monospace" font-size="10" fill="#94a3b8" letter-spacing="1.5">${unit.codename} // #${unit.index}</text>
         </svg>
       `.trim();
 
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
-    // State
+    // Application State & LocalStorage Persistence
+    const AGENT_STORAGE_KEY = "a0z_agent_identity_letter";
+    const AGENT_GOALS_STORAGE_KEY = "a0z_agent_engineering_goals_v1";
+    const MAX_HISTORY_TURNS = 10;
     let currentFilter = "ALL";
     let searchQuery = "";
     let activeModalUnit = null;
+    let isAiLoading = false;
+    let claimedAgentLetter = loadClaimedAgentLetter();
+    let agentGoalsMap = loadAgentGoalsMap();
+    let isEditingGoal = false;
+    const terminalChatHistory = []; // Stores { role: 'user' | 'model', text: string }
+    let graphLayoutMode = "DUAL"; // "DUAL" | "ORBITAL"
+    let graphBranchFilter = "ALL";
+    let graphHoveredLetter = null;
+    let graphSelectedLetter = null;
+    let isGraphCollapsed = false;
+
+    function loadClaimedAgentLetter() {
+      try {
+        const stored = localStorage.getItem(AGENT_STORAGE_KEY);
+        if (stored && getUnitByLetter(stored)) {
+          return stored.toUpperCase();
+        }
+      } catch (e) {
+        // Ignore storage restrictions if any
+      }
+      return null;
+    }
+
+    function loadAgentGoalsMap() {
+      try {
+        const raw = localStorage.getItem(AGENT_GOALS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        // Ignore storage restrictions if any
+      }
+      return {};
+    }
+
+    function persistAgentGoalsMap() {
+      try {
+        localStorage.setItem(AGENT_GOALS_STORAGE_KEY, JSON.stringify(agentGoalsMap));
+      } catch (e) {
+        // Ignore storage restrictions if any
+      }
+    }
+
+    function getGoalForLetter(letter) {
+      if (!letter) return "";
+      const key = String(letter).toUpperCase();
+      return typeof agentGoalsMap[key] === "string" ? agentGoalsMap[key] : "";
+    }
+
+    function setGoalForLetter(letter, goalText) {
+      if (!letter) return;
+      const key = String(letter).toUpperCase();
+      const cleaned = String(goalText || "").trim();
+      if (cleaned) {
+        agentGoalsMap[key] = cleaned;
+      } else {
+        delete agentGoalsMap[key];
+      }
+      persistAgentGoalsMap();
+    }
+
+    function saveClaimedAgentLetter(letter) {
+      claimedAgentLetter = letter ? letter.toUpperCase() : null;
+      isEditingGoal = false;
+      try {
+        if (claimedAgentLetter) {
+          localStorage.setItem(AGENT_STORAGE_KEY, claimedAgentLetter);
+        } else {
+          localStorage.removeItem(AGENT_STORAGE_KEY);
+        }
+      } catch (e) {
+        // Ignore storage restrictions if any
+      }
+      renderAgentIdentityStrip();
+      renderDatabase();
+      if (typeof renderNetworkGraph === "function") {
+        renderNetworkGraph();
+      }
+      if (activeModalUnit) {
+        updateModalAgentButtonState(activeModalUnit);
+      }
+    }
 
     // DOM Elements
     const offensiveGrid = document.getElementById("offensiveGrid");
@@ -848,17 +1853,43 @@
     const defensiveSection = document.getElementById("defensiveSection");
     const emptyState = document.getElementById("emptyState");
     const visibleCountEl = document.getElementById("visibleCount");
-    const searchInput = document.getElementById("searchInput");
-    const clearSearchBtn = document.getElementById("clearSearchBtn");
     const filterButtons = document.querySelectorAll(".filter-btn");
     const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+
+    // Agent Identity Strip DOM Elements
+    const agentIdentityStrip = document.getElementById("agentIdentityStrip");
+    const agentStripBadge = document.getElementById("agentStripBadge");
+    const agentStripRole = document.getElementById("agentStripRole");
+    const agentStripBranch = document.getElementById("agentStripBranch");
+    const agentStripTitle = document.getElementById("agentStripTitle");
+    const agentStripCodename = document.getElementById("agentStripCodename");
+    const agentStripRatios = document.getElementById("agentStripRatios");
+    const stripRoadmapBtn = document.getElementById("stripRoadmapBtn");
+    const inspectAgentIdentityBtn = document.getElementById("inspectAgentIdentityBtn");
+    const briefAgentAiBtn = document.getElementById("briefAgentAiBtn");
+    const clearAgentIdentityBtn = document.getElementById("clearAgentIdentityBtn");
+
+    // Agent Goal Editor & Display DOM Elements
+    const agentGoalDisplayRow = document.getElementById("agentGoalDisplayRow");
+    const agentGoalSavedText = document.getElementById("agentGoalSavedText");
+    const editAgentGoalBtn = document.getElementById("editAgentGoalBtn");
+    const agentGoalEditorRow = document.getElementById("agentGoalEditorRow");
+    const agentGoalInput = document.getElementById("agentGoalInput");
+    const saveGoalLaunchRoadmapBtn = document.getElementById("saveGoalLaunchRoadmapBtn");
+    const saveGoalOnlyBtn = document.getElementById("saveGoalOnlyBtn");
+    const goalSavedFeedback = document.getElementById("goalSavedFeedback");
 
     // Modal DOM Elements
     const detailModal = document.getElementById("detailModal");
     const modalBox = document.getElementById("modalBox");
     const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalRoadmapBtn = document.getElementById("modalRoadmapBtn");
+    const setAgentCardBtn = document.getElementById("setAgentCardBtn");
+    const setAgentCardIcon = document.getElementById("setAgentCardIcon");
+    const setAgentCardLabel = document.getElementById("setAgentCardLabel");
     const copyDossierBtn = document.getElementById("copyDossierBtn");
     const modalAskAiBtn = document.getElementById("modalAskAiBtn");
+    const analyzeLinksAiBtn = document.getElementById("analyzeLinksAiBtn");
     const copyFeedback = document.getElementById("copyFeedback");
 
     // AI Slide-Over Drawer DOM Elements
@@ -867,78 +1898,806 @@
     const openAiDrawerBtn = document.getElementById("openAiDrawerBtn");
     const closeAiDrawerBtn = document.getElementById("closeAiDrawerBtn");
     const clearTerminalBtn = document.getElementById("clearTerminalBtn");
+    const quickRoleRoadmapBtn = document.getElementById("quickRoleRoadmapBtn");
+    const quickDiagnoseMindsetBtn = document.getElementById("quickDiagnoseMindsetBtn");
+    const quickCoordinationDrillBtn = document.getElementById("quickCoordinationDrillBtn");
     const terminalStream = document.getElementById("terminalStream");
     const terminalForm = document.getElementById("terminalForm");
     const terminalInput = document.getElementById("terminalInput");
     const terminalSubmitBtn = document.getElementById("terminalSubmitBtn");
-    const quickCmdChips = document.querySelectorAll(".quick-cmd-chip");
-
-    let isAiLoading = false;
 
     /**
-     * Builds a clean, airy card element with generous breathing room
+     * Renders or hides the top Active Agent Identity strip and its Engineering Goal state
+     */
+    function renderAgentIdentityStrip() {
+      const unit = claimedAgentLetter ? getUnitByLetter(claimedAgentLetter) : null;
+      if (!unit) {
+        agentIdentityStrip.classList.add("hidden");
+        return;
+      }
+
+      const isOffense = unit.role === "OFFENSIVE";
+      agentIdentityStrip.classList.remove("hidden");
+
+      const highlightGraphBtn = document.getElementById("highlightMyAgentGraphBtn");
+      if (highlightGraphBtn) {
+        highlightGraphBtn.classList.remove("hidden");
+        highlightGraphBtn.classList.add("inline-flex");
+      }
+
+      agentStripBadge.textContent = unit.letter;
+      agentStripTitle.textContent = `[${unit.letter}] ${unit.name}`;
+      agentStripCodename.textContent = `CODENAME: ${unit.codename}`;
+      agentStripBranch.textContent = unit.branch;
+      agentStripRatios.textContent = `IMP ${unit.stats.power}% · AGI ${unit.stats.speed}% · CTL ${unit.stats.control}%`;
+
+      agentStripRole.textContent = unit.role;
+      agentStripRole.className = `rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${
+        isOffense
+          ? "border border-rose-500/35 bg-rose-500/15 text-rose-300"
+          : "border border-sky-500/35 bg-sky-500/15 text-sky-300"
+      }`;
+
+      const savedGoal = getGoalForLetter(unit.letter);
+      if (savedGoal && !isEditingGoal) {
+        agentGoalDisplayRow.classList.remove("hidden");
+        agentGoalDisplayRow.classList.add("flex");
+        agentGoalEditorRow.classList.add("hidden");
+        agentGoalSavedText.textContent = savedGoal;
+      } else {
+        agentGoalDisplayRow.classList.add("hidden");
+        agentGoalDisplayRow.classList.remove("flex");
+        agentGoalEditorRow.classList.remove("hidden");
+        agentGoalInput.value = savedGoal;
+      }
+    }
+
+    function flashGoalSavedFeedback() {
+      if (!goalSavedFeedback) return;
+      goalSavedFeedback.classList.remove("opacity-0");
+      setTimeout(() => {
+        goalSavedFeedback.classList.add("opacity-0");
+      }, 2200);
+    }
+
+    function buildSymbolicPrompt(mode, targetUnitOverride = null) {
+      const unit = targetUnitOverride || (claimedAgentLetter ? getUnitByLetter(claimedAgentLetter) : null) || DATABASE[0];
+      const goalText = getGoalForLetter(unit.letter) || "Not explicitly written yet — infer practical engineering intent from card mission and branch.";
+      const linkedSummary = unit.links
+        .map((l) => {
+          const lu = getUnitByLetter(l.letter);
+          return lu ? `[${lu.letter}] ${lu.name} (${lu.role} — ${l.relation})` : `[${l.letter}] (${l.relation})`;
+        })
+        .join("; ");
+
+      const contextBlock = [
+        `Selected Agent Card: [${unit.letter}] ${unit.name} (#${unit.index})`,
+        `Role & Faction: ${unit.role} (${unit.faction}) | Codename: ${unit.codename}`,
+        `Matrix Branch: ${unit.branch}`,
+        `Telemetry Ratios: IMPACT ${unit.stats.power}%, AGILITY ${unit.stats.speed}%, CONTROL ${unit.stats.control}%`,
+        `Engineering Goal / Reason: ${goalText}`,
+        `System Mission: ${unit.mission}`,
+        `Linked Units: ${linkedSummary}`
+      ].join("\n");
+
+      if (mode === "MINDSET") {
+        return `${contextBlock}\n\nTask: Act as A0Z Symbolic Mentor. Diagnose my engineering mindset and fit for [${unit.letter}] ${unit.name} in "${unit.branch}" given my stated goal, explain where this mindset sits inside the A0Z Offensive/Defensive matrix, and highlight key blind spots or strengths.`;
+      }
+      if (mode === "DRILL") {
+        return `${contextBlock}\n\nTask: Act as A0Z Symbolic Mentor. Design a Cross-Matrix Coordination Drill connecting [${unit.letter}] ${unit.name} with its linked units (${linkedSummary}) and my Engineering Goal, progressing clearly through Step 1 → Step 2 → Step 3 → Step 4.`;
+      }
+      return `${contextBlock}\n\nTask: Act as A0Z Symbolic Mentor. Explain where my engineering mindset sits in the A0Z matrix based on my selected card, goal, branch, and linked units, then guide me step-by-step with a concrete learning & execution roadmap structured strictly as:\nStep 1: ...\nStep 2: ...\nStep 3: ...\nStep 4: ...`;
+    }
+
+    function launchSymbolicMentor(mode, targetUnitOverride = null) {
+      const unit = targetUnitOverride || (claimedAgentLetter ? getUnitByLetter(claimedAgentLetter) : null) || DATABASE[0];
+      openAiDrawer();
+      const prompt = buildSymbolicPrompt(mode, unit);
+      const shortDisplayCmd =
+        mode === "MINDSET"
+          ? `Diagnose My Mindset & Fit for [${unit.letter}] ${unit.name} (${unit.branch})`
+          : mode === "DRILL"
+            ? `Cross-Matrix Coordination Drill for [${unit.letter}] ${unit.name} → ${unit.links.map((l) => `[${l.letter}]`).join(", ")}`
+            : `Step-by-Step Learning Roadmap (Step 1 → Step 4) for [${unit.letter}] ${unit.name} [${unit.branch}]`;
+      terminalInput.value = shortDisplayCmd;
+      executeTerminalQuery(prompt, shortDisplayCmd);
+    }
+
+    if (editAgentGoalBtn) {
+      editAgentGoalBtn.addEventListener("click", () => {
+        isEditingGoal = true;
+        renderAgentIdentityStrip();
+        setTimeout(() => agentGoalInput.focus(), 50);
+      });
+    }
+
+    if (saveGoalOnlyBtn) {
+      saveGoalOnlyBtn.addEventListener("click", () => {
+        if (!claimedAgentLetter) return;
+        setGoalForLetter(claimedAgentLetter, agentGoalInput.value);
+        isEditingGoal = false;
+        renderAgentIdentityStrip();
+        flashGoalSavedFeedback();
+      });
+    }
+
+    if (saveGoalLaunchRoadmapBtn) {
+      saveGoalLaunchRoadmapBtn.addEventListener("click", () => {
+        if (!claimedAgentLetter) return;
+        setGoalForLetter(claimedAgentLetter, agentGoalInput.value);
+        isEditingGoal = false;
+        renderAgentIdentityStrip();
+        flashGoalSavedFeedback();
+        launchSymbolicMentor("ROADMAP", getUnitByLetter(claimedAgentLetter));
+      });
+    }
+
+    if (stripRoadmapBtn) {
+      stripRoadmapBtn.addEventListener("click", () => {
+        if (!claimedAgentLetter) return;
+        launchSymbolicMentor("ROADMAP", getUnitByLetter(claimedAgentLetter));
+      });
+    }
+
+    if (modalRoadmapBtn) {
+      modalRoadmapBtn.addEventListener("click", () => {
+        if (!activeModalUnit) return;
+        const targetUnit = activeModalUnit;
+        closeModal();
+        launchSymbolicMentor("ROADMAP", targetUnit);
+      });
+    }
+
+    if (quickRoleRoadmapBtn) {
+      quickRoleRoadmapBtn.addEventListener("click", () => {
+        if (isAiLoading) return;
+        launchSymbolicMentor("ROADMAP");
+      });
+    }
+
+    if (quickDiagnoseMindsetBtn) {
+      quickDiagnoseMindsetBtn.addEventListener("click", () => {
+        if (isAiLoading) return;
+        launchSymbolicMentor("MINDSET");
+      });
+    }
+
+    if (quickCoordinationDrillBtn) {
+      quickCoordinationDrillBtn.addEventListener("click", () => {
+        if (isAiLoading) return;
+        launchSymbolicMentor("DRILL");
+      });
+    }
+
+    inspectAgentIdentityBtn.addEventListener("click", () => {
+      const unit = claimedAgentLetter ? getUnitByLetter(claimedAgentLetter) : null;
+      if (unit) openModal(unit);
+    });
+
+    briefAgentAiBtn.addEventListener("click", () => {
+      const unit = claimedAgentLetter ? getUnitByLetter(claimedAgentLetter) : null;
+      if (!unit) return;
+      openAiDrawer();
+      const linkSummary = unit.links.map((l) => `[${l.letter}]`).join(", ");
+      const goalText = getGoalForLetter(unit.letter);
+      const goalClause = goalText ? ` My Engineering Goal is: "${goalText}".` : "";
+      const cmd = `Brief me on my active Agent Identity [${unit.letter}] ${unit.name} (${unit.codename}) in branch "${unit.branch}", including my System Mission and how I coordinate with linked units ${linkSummary}.${goalClause}`;
+      terminalInput.value = cmd;
+      executeTerminalQuery(cmd);
+    });
+
+    clearAgentIdentityBtn.addEventListener("click", () => {
+      const highlightGraphBtn = document.getElementById("highlightMyAgentGraphBtn");
+      if (highlightGraphBtn) {
+        highlightGraphBtn.classList.add("hidden");
+        highlightGraphBtn.classList.remove("inline-flex");
+      }
+      saveClaimedAgentLetter(null);
+    });
+
+    /**
+     * =========================================================================
+     * INTERACTIVE A0Z MATRIX NETWORK GRAPH ENGINE
+     * =========================================================================
+     */
+    const networkGraphSection = document.getElementById("networkGraphSection");
+    const networkGraphBody = document.getElementById("networkGraphBody");
+    const toggleNetworkGraphBtn = document.getElementById("toggleNetworkGraphBtn");
+    const headerNetworkGraphBtn = document.getElementById("headerNetworkGraphBtn");
+    const highlightMyAgentGraphBtn = document.getElementById("highlightMyAgentGraphBtn");
+    const graphLayoutButtons = document.querySelectorAll(".graph-layout-btn");
+    const graphBranchButtons = document.querySelectorAll(".graph-branch-btn");
+    const networkGraphContainer = document.getElementById("networkGraphContainer");
+    const a0zNetworkSvg = document.getElementById("a0zNetworkSvg");
+
+    // Floating Tooltip Elements
+    const graphHoverTooltip = document.getElementById("graphHoverTooltip");
+    const tooltipTitle = document.getElementById("tooltipTitle");
+    const tooltipRole = document.getElementById("tooltipRole");
+    const tooltipCodename = document.getElementById("tooltipCodename");
+    const tooltipLinkCount = document.getElementById("tooltipLinkCount");
+    const tooltipBranch = document.getElementById("tooltipBranch");
+    const tooltipMission = document.getElementById("tooltipMission");
+
+    // Bottom Inspector Elements
+    const graphInspectorEmpty = document.getElementById("graphInspectorEmpty");
+    const graphInspectorActive = document.getElementById("graphInspectorActive");
+    const graphSelBadge = document.getElementById("graphSelBadge");
+    const graphSelCodename = document.getElementById("graphSelCodename");
+    const graphSelBranch = document.getElementById("graphSelBranch");
+    const graphSelLinks = document.getElementById("graphSelLinks");
+    const graphInspectDossierBtn = document.getElementById("graphInspectDossierBtn");
+    const graphAnalyzeLinksAiBtn = document.getElementById("graphAnalyzeLinksAiBtn");
+    const graphClearFocusBtn = document.getElementById("graphClearFocusBtn");
+
+    // Build bidirectional deduplicated edge list & adjacency map across all 26 units
+    const GRAPH_EDGES = [];
+    const GRAPH_ADJACENCY = {};
+    DATABASE.forEach((u) => {
+      GRAPH_ADJACENCY[u.letter] = new Set();
+    });
+
+    const seenEdgePairs = new Set();
+    DATABASE.forEach((u) => {
+      u.links.forEach((linkObj) => {
+        const target = linkObj.letter;
+        if (!GRAPH_ADJACENCY[target]) return;
+        GRAPH_ADJACENCY[u.letter].add(target);
+        GRAPH_ADJACENCY[target].add(u.letter);
+
+        const pairKey = [u.letter, target].sort().join("-");
+        if (!seenEdgePairs.has(pairKey)) {
+          seenEdgePairs.add(pairKey);
+          GRAPH_EDGES.push({
+            source: u.letter,
+            target: target,
+            relation: linkObj.relation
+          });
+        }
+      });
+    });
+
+    function computeGraphNodePositions() {
+      const positions = {};
+      const offensiveUnits = DATABASE.filter((u) => u.role === "OFFENSIVE");
+      const defensiveUnits = DATABASE.filter((u) => u.role === "DEFENSIVE");
+
+      if (graphLayoutMode === "DUAL") {
+        // Dual-Track Architectural Arcs: Top Arc (Offensive Pokemon) & Bottom Arc (Defensive Yu-Gi-Oh!)
+        const startX = 76;
+        const endX = 924;
+        const spanX = endX - startX;
+
+        offensiveUnits.forEach((u, idx) => {
+          const t = idx / (offensiveUnits.length - 1);
+          const x = startX + t * spanX;
+          const arcLift = Math.sin(t * Math.PI) * 34;
+          const y = 132 - arcLift;
+          positions[u.letter] = { x, y, labelPos: "TOP" };
+        });
+
+        defensiveUnits.forEach((u, idx) => {
+          const t = idx / (defensiveUnits.length - 1);
+          const x = startX + t * spanX;
+          const arcDrop = Math.sin(t * Math.PI) * 34;
+          const y = 408 + arcDrop;
+          positions[u.letter] = { x, y, labelPos: "BOTTOM" };
+        });
+      } else {
+        // A–Z Orbital Ring (Alphabetical order A -> Z around an ellipse)
+        const sortedAz = [...DATABASE].sort((a, b) => a.letter.localeCompare(b.letter));
+        const cx = 500;
+        const cy = 270;
+        const rx = 385;
+        const ry = 205;
+
+        sortedAz.forEach((u, idx) => {
+          const angle = -Math.PI / 2 + (idx / sortedAz.length) * Math.PI * 2;
+          const x = cx + Math.cos(angle) * rx;
+          const y = cy + Math.sin(angle) * ry;
+          const labelPos = Math.sin(angle) < 0 ? "TOP" : "BOTTOM";
+          positions[u.letter] = { x, y, labelPos };
+        });
+      }
+
+      return positions;
+    }
+
+    function updateGraphInspectorBar() {
+      const unit = graphSelectedLetter ? getUnitByLetter(graphSelectedLetter) : null;
+      if (!unit) {
+        graphInspectorEmpty.classList.remove("hidden");
+        graphInspectorActive.classList.add("hidden");
+        graphInspectorActive.classList.remove("flex");
+        return;
+      }
+
+      const isOffense = unit.role === "OFFENSIVE";
+      graphInspectorEmpty.classList.add("hidden");
+      graphInspectorActive.classList.remove("hidden");
+      graphInspectorActive.classList.add("flex");
+
+      graphSelBadge.textContent = `[${unit.letter}] ${unit.name}`;
+      graphSelBadge.className = `rounded-md px-2.5 py-0.5 font-mono text-xs font-bold ${
+        isOffense ? "bg-rose-500/20 text-rose-300" : "bg-sky-500/20 text-sky-300"
+      }`;
+      graphSelCodename.textContent = `CODENAME: ${unit.codename}`;
+      graphSelBranch.textContent = unit.branch;
+
+      graphSelLinks.innerHTML = "";
+      const neighborLetters = Array.from(GRAPH_ADJACENCY[unit.letter] || []).sort();
+      neighborLetters.forEach((nLetter) => {
+        const neighbor = getUnitByLetter(nLetter);
+        if (!neighbor) return;
+        const nOffense = neighbor.role === "OFFENSIVE";
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = `rounded-md border px-2 py-0.5 font-mono text-[11px] font-semibold transition ${
+          nOffense
+            ? "border-rose-500/35 bg-rose-500/10 text-rose-200 hover:border-rose-400"
+            : "border-sky-500/35 bg-sky-500/10 text-sky-200 hover:border-sky-400"
+        }`;
+        chip.textContent = `[${neighbor.letter}] ${neighbor.name}`;
+        chip.addEventListener("click", () => {
+          graphSelectedLetter = neighbor.letter;
+          renderNetworkGraph();
+        });
+        graphSelLinks.appendChild(chip);
+      });
+    }
+
+    function positionGraphTooltip(clientX, clientY) {
+      const rect = networkGraphContainer.getBoundingClientRect();
+      const tooltipWidth = 288;
+      const tooltipHeight = 148;
+      let left = clientX - rect.left + 16;
+      let top = clientY - rect.top - 16;
+
+      if (left + tooltipWidth > rect.width - 12) {
+        left = clientX - rect.left - tooltipWidth - 16;
+      }
+      if (left < 12) left = 12;
+
+      if (top + tooltipHeight > rect.height - 12) {
+        top = rect.height - tooltipHeight - 12;
+      }
+      if (top < 12) top = 12;
+
+      graphHoverTooltip.style.left = `${left}px`;
+      graphHoverTooltip.style.top = `${top}px`;
+    }
+
+    function showGraphTooltip(unit, clientX, clientY) {
+      const isOffense = unit.role === "OFFENSIVE";
+      const totalLinks = (GRAPH_ADJACENCY[unit.letter] || new Set()).size;
+
+      tooltipTitle.textContent = `[${unit.letter}] ${unit.name}`;
+      tooltipRole.textContent = unit.role;
+      tooltipRole.className = `rounded px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase ${
+        isOffense ? "bg-rose-500/20 text-rose-300" : "bg-sky-500/20 text-sky-300"
+      }`;
+      tooltipCodename.textContent = `CODENAME: ${unit.codename}`;
+      tooltipLinkCount.textContent = `${totalLinks} Links`;
+      tooltipBranch.textContent = `Branch: ${unit.branch}`;
+      tooltipMission.textContent = unit.mission;
+
+      graphHoverTooltip.classList.remove("hidden");
+      positionGraphTooltip(clientX, clientY);
+    }
+
+    function hideGraphTooltip() {
+      graphHoverTooltip.classList.add("hidden");
+    }
+
+    function renderNetworkGraph() {
+      if (!a0zNetworkSvg) return;
+      const positions = computeGraphNodePositions();
+      const focusLetter = graphHoveredLetter || graphSelectedLetter;
+      const focusNeighbors = focusLetter ? GRAPH_ADJACENCY[focusLetter] || new Set() : null;
+
+      const svgNS = "http://www.w3.org/2000/svg";
+      a0zNetworkSvg.innerHTML = "";
+
+      // Subtle architectural guide backdrop inside SVG
+      const guideGroup = document.createElementNS(svgNS, "g");
+      if (graphLayoutMode === "DUAL") {
+        const topLabel = document.createElementNS(svgNS, "text");
+        topLabel.setAttribute("x", "500");
+        topLabel.setAttribute("y", "30");
+        topLabel.setAttribute("text-anchor", "middle");
+        topLabel.setAttribute("fill", "rgba(244, 63, 94, 0.55)");
+        topLabel.setAttribute("font-family", "JetBrains Mono, monospace");
+        topLabel.setAttribute("font-size", "10");
+        topLabel.setAttribute("font-weight", "700");
+        topLabel.setAttribute("letter-spacing", "2");
+        topLabel.textContent = "▲ A0Z OFFENSIVE MATRIX — POKEMON TRACK (13 UNITS)";
+        guideGroup.appendChild(topLabel);
+
+        const midLine = document.createElementNS(svgNS, "line");
+        midLine.setAttribute("x1", "60");
+        midLine.setAttribute("y1", "270");
+        midLine.setAttribute("x2", "940");
+        midLine.setAttribute("y2", "270");
+        midLine.setAttribute("stroke", "rgba(148, 163, 184, 0.14)");
+        midLine.setAttribute("stroke-dasharray", "6 6");
+        guideGroup.appendChild(midLine);
+
+        const botLabel = document.createElementNS(svgNS, "text");
+        botLabel.setAttribute("x", "500");
+        botLabel.setAttribute("y", "520");
+        botLabel.setAttribute("text-anchor", "middle");
+        botLabel.setAttribute("fill", "rgba(56, 189, 248, 0.55)");
+        botLabel.setAttribute("font-family", "JetBrains Mono, monospace");
+        botLabel.setAttribute("font-size", "10");
+        botLabel.setAttribute("font-weight", "700");
+        botLabel.setAttribute("letter-spacing", "2");
+        botLabel.textContent = "▼ A0Z DEFENSIVE MATRIX — YU-GI-OH! TRACK (13 UNITS)";
+        guideGroup.appendChild(botLabel);
+      } else {
+        const ring = document.createElementNS(svgNS, "ellipse");
+        ring.setAttribute("cx", "500");
+        ring.setAttribute("cy", "270");
+        ring.setAttribute("rx", "385");
+        ring.setAttribute("ry", "205");
+        ring.setAttribute("fill", "none");
+        ring.setAttribute("stroke", "rgba(148, 163, 184, 0.14)");
+        ring.setAttribute("stroke-dasharray", "5 6");
+        guideGroup.appendChild(ring);
+
+        const centerText = document.createElementNS(svgNS, "text");
+        centerText.setAttribute("x", "500");
+        centerText.setAttribute("y", "274");
+        centerText.setAttribute("text-anchor", "middle");
+        centerText.setAttribute("fill", "rgba(148, 163, 184, 0.35)");
+        centerText.setAttribute("font-family", "Orbitron, sans-serif");
+        centerText.setAttribute("font-size", "12");
+        centerText.setAttribute("font-weight", "700");
+        centerText.setAttribute("letter-spacing", "3");
+        centerText.textContent = "A0Z ORBITAL TOPOLOGY";
+        guideGroup.appendChild(centerText);
+      }
+      a0zNetworkSvg.appendChild(guideGroup);
+
+      // 1. Render Edges Layer
+      const edgesGroup = document.createElementNS(svgNS, "g");
+      GRAPH_EDGES.forEach((edge) => {
+        const p1 = positions[edge.source];
+        const p2 = positions[edge.target];
+        const u1 = getUnitByLetter(edge.source);
+        const u2 = getUnitByLetter(edge.target);
+        if (!p1 || !p2 || !u1 || !u2) return;
+
+        const matchesBranch =
+          graphBranchFilter === "ALL" ||
+          u1.branch === graphBranchFilter ||
+          u2.branch === graphBranchFilter;
+
+        const isConnectedToFocus =
+          focusLetter && (edge.source === focusLetter || edge.target === focusLetter);
+
+        const path = document.createElementNS(svgNS, "path");
+        const midX = (p1.x + p2.x) / 2;
+        const midY = (p1.y + p2.y) / 2;
+        const ctrlX = midX + (500 - midX) * 0.16;
+        const ctrlY = midY + (270 - midY) * 0.22;
+        path.setAttribute("d", `M ${p1.x} ${p1.y} Q ${ctrlX} ${ctrlY} ${p2.x} ${p2.y}`);
+        path.setAttribute("fill", "none");
+
+        if (isConnectedToFocus) {
+          path.setAttribute("stroke", "#34d399");
+          path.setAttribute("stroke-width", "2.4");
+          path.setAttribute("stroke-opacity", "0.95");
+        } else if (focusLetter) {
+          path.setAttribute("stroke", "rgba(148, 163, 184, 0.12)");
+          path.setAttribute("stroke-width", "1");
+          path.setAttribute("stroke-opacity", "0.35");
+        } else if (!matchesBranch) {
+          path.setAttribute("stroke", "rgba(148, 163, 184, 0.10)");
+          path.setAttribute("stroke-width", "1");
+          path.setAttribute("stroke-opacity", "0.3");
+        } else {
+          const sameRole = u1.role === u2.role;
+          path.setAttribute(
+            "stroke",
+            sameRole
+              ? u1.role === "OFFENSIVE"
+                ? "rgba(244, 63, 94, 0.28)"
+                : "rgba(56, 189, 248, 0.28)"
+              : "rgba(52, 211, 153, 0.26)"
+          );
+          path.setAttribute("stroke-width", "1.35");
+          path.setAttribute("stroke-opacity", "0.85");
+        }
+
+        edgesGroup.appendChild(path);
+      });
+      a0zNetworkSvg.appendChild(edgesGroup);
+
+      // 2. Render Nodes Layer
+      const nodesGroup = document.createElementNS(svgNS, "g");
+      DATABASE.forEach((unit) => {
+        const pos = positions[unit.letter];
+        if (!pos) return;
+
+        const isOffense = unit.role === "OFFENSIVE";
+        const isClaimedAgent = claimedAgentLetter === unit.letter;
+        const isFocused = focusLetter === unit.letter;
+        const isNeighbor = focusNeighbors && focusNeighbors.has(unit.letter);
+        const matchesBranch = graphBranchFilter === "ALL" || unit.branch === graphBranchFilter;
+
+        let opacity = 1;
+        if (focusLetter) {
+          opacity = isFocused || isNeighbor ? 1 : 0.22;
+        } else if (!matchesBranch) {
+          opacity = 0.24;
+        }
+
+        const nodeG = document.createElementNS(svgNS, "g");
+        nodeG.setAttribute("transform", `translate(${pos.x}, ${pos.y})`);
+        nodeG.setAttribute("opacity", String(opacity));
+        nodeG.style.cursor = "pointer";
+
+        // Outer halo for Active Agent Identity or Focused Node
+        if (isClaimedAgent || isFocused || isNeighbor) {
+          const halo = document.createElementNS(svgNS, "circle");
+          halo.setAttribute("r", isFocused ? "26" : "23");
+          halo.setAttribute("fill", "none");
+          halo.setAttribute(
+            "stroke",
+            isClaimedAgent ? "#fbbf24" : isFocused ? "#34d399" : isOffense ? "#f43f5e" : "#38bdf8"
+          );
+          halo.setAttribute("stroke-width", isClaimedAgent || isFocused ? "2.2" : "1.5");
+          halo.setAttribute("stroke-dasharray", isClaimedAgent ? "4 2" : "none");
+          nodeG.appendChild(halo);
+        }
+
+        // Main Node Circle
+        const circle = document.createElementNS(svgNS, "circle");
+        circle.setAttribute("r", isFocused ? "19" : "16.5");
+        circle.setAttribute("fill", "#121826");
+        circle.setAttribute(
+          "stroke",
+          isClaimedAgent ? "#fbbf24" : isOffense ? "#f43f5e" : "#38bdf8"
+        );
+        circle.setAttribute("stroke-width", isFocused || isClaimedAgent ? "2.8" : "2");
+        nodeG.appendChild(circle);
+
+        // Node Letter Text
+        const letterText = document.createElementNS(svgNS, "text");
+        letterText.setAttribute("y", "4.5");
+        letterText.setAttribute("text-anchor", "middle");
+        letterText.setAttribute(
+          "fill",
+          isClaimedAgent ? "#fde68a" : "#ffffff"
+        );
+        letterText.setAttribute("font-family", "Orbitron, sans-serif");
+        letterText.setAttribute("font-size", "12");
+        letterText.setAttribute("font-weight", "800");
+        letterText.textContent = unit.letter;
+        nodeG.appendChild(letterText);
+
+        // Unit Name Label
+        const labelOffsetY = pos.labelPos === "TOP" ? -25 : 31;
+        const nameText = document.createElementNS(svgNS, "text");
+        nameText.setAttribute("y", String(labelOffsetY));
+        nameText.setAttribute("text-anchor", "middle");
+        nameText.setAttribute(
+          "fill",
+          isFocused
+            ? "#34d399"
+            : isClaimedAgent
+              ? "#fbbf24"
+              : isOffense
+                ? "#fda4af"
+                : "#7dd3fc"
+        );
+        nameText.setAttribute("font-family", "JetBrains Mono, monospace");
+        nameText.setAttribute("font-size", "9.5");
+        nameText.setAttribute("font-weight", isFocused || isClaimedAgent ? "700" : "600");
+        nameText.textContent = unit.name;
+        nodeG.appendChild(nameText);
+
+        // Hover & Click Interactivity
+        nodeG.addEventListener("mouseenter", (e) => {
+          graphHoveredLetter = unit.letter;
+          showGraphTooltip(unit, e.clientX, e.clientY);
+          renderNetworkGraph();
+        });
+        nodeG.addEventListener("mousemove", (e) => {
+          positionGraphTooltip(e.clientX, e.clientY);
+        });
+        nodeG.addEventListener("mouseleave", () => {
+          graphHoveredLetter = null;
+          hideGraphTooltip();
+          renderNetworkGraph();
+        });
+        nodeG.addEventListener("click", () => {
+          graphSelectedLetter = graphSelectedLetter === unit.letter ? null : unit.letter;
+          updateGraphInspectorBar();
+          renderNetworkGraph();
+        });
+
+        nodesGroup.appendChild(nodeG);
+      });
+      a0zNetworkSvg.appendChild(nodesGroup);
+
+      updateGraphInspectorBar();
+    }
+
+    // Network Graph UI Controls
+    if (toggleNetworkGraphBtn) {
+      toggleNetworkGraphBtn.addEventListener("click", () => {
+        isGraphCollapsed = !isGraphCollapsed;
+        networkGraphBody.classList.toggle("hidden", isGraphCollapsed);
+        toggleNetworkGraphBtn.textContent = isGraphCollapsed ? "Expand Graph" : "Collapse Graph";
+        toggleNetworkGraphBtn.setAttribute("aria-expanded", String(!isGraphCollapsed));
+      });
+    }
+
+    if (headerNetworkGraphBtn) {
+      headerNetworkGraphBtn.addEventListener("click", () => {
+        if (isGraphCollapsed) {
+          isGraphCollapsed = false;
+          networkGraphBody.classList.remove("hidden");
+          toggleNetworkGraphBtn.textContent = "Collapse Graph";
+          toggleNetworkGraphBtn.setAttribute("aria-expanded", "true");
+        }
+        networkGraphSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    if (highlightMyAgentGraphBtn) {
+      highlightMyAgentGraphBtn.addEventListener("click", () => {
+        if (!claimedAgentLetter) return;
+        graphBranchFilter = "ALL";
+        graphBranchButtons.forEach((b) => {
+          b.classList.remove("border-emerald-500/45", "bg-emerald-500/15", "text-emerald-300", "font-semibold");
+          b.classList.add("border-slate-800", "bg-[#121826]", "text-slate-300");
+        });
+        graphBranchButtons[0].classList.remove("border-slate-800", "bg-[#121826]", "text-slate-300");
+        graphBranchButtons[0].classList.add("border-emerald-500/45", "bg-emerald-500/15", "text-emerald-300", "font-semibold");
+
+        graphSelectedLetter = claimedAgentLetter;
+        renderNetworkGraph();
+      });
+    }
+
+    graphLayoutButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        graphLayoutMode = btn.dataset.graphLayout;
+        graphLayoutButtons.forEach((b) => {
+          b.classList.remove("bg-slate-800", "text-white", "font-semibold");
+          b.classList.add("text-slate-400", "font-medium");
+        });
+        btn.classList.remove("text-slate-400", "font-medium");
+        btn.classList.add("bg-slate-800", "text-white", "font-semibold");
+        renderNetworkGraph();
+      });
+    });
+
+    graphBranchButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        graphBranchFilter = btn.dataset.graphBranch;
+        graphBranchButtons.forEach((b) => {
+          b.classList.remove("border-emerald-500/45", "bg-emerald-500/15", "text-emerald-300", "font-semibold");
+          b.classList.add("border-slate-800", "bg-[#121826]", "text-slate-300");
+        });
+        btn.classList.remove("border-slate-800", "bg-[#121826]", "text-slate-300");
+        btn.classList.add("border-emerald-500/45", "bg-emerald-500/15", "text-emerald-300", "font-semibold");
+        renderNetworkGraph();
+      });
+    });
+
+    if (graphInspectDossierBtn) {
+      graphInspectDossierBtn.addEventListener("click", () => {
+        const unit = graphSelectedLetter ? getUnitByLetter(graphSelectedLetter) : null;
+        if (unit) openModal(unit);
+      });
+    }
+
+    if (graphAnalyzeLinksAiBtn) {
+      graphAnalyzeLinksAiBtn.addEventListener("click", () => {
+        const unit = graphSelectedLetter ? getUnitByLetter(graphSelectedLetter) : null;
+        if (!unit) return;
+        const neighborNames = Array.from(GRAPH_ADJACENCY[unit.letter] || [])
+          .map((l) => {
+            const u = getUnitByLetter(l);
+            return u ? `[${u.letter}] ${u.name}` : `[${l}]`;
+          })
+          .join(", ");
+        openAiDrawer();
+        const cmd = `Analyze the Network Graph topology around [${unit.letter}] ${unit.name} (Branch: ${unit.branch}) and its connected neighbors: ${neighborNames}.`;
+        terminalInput.value = cmd;
+        executeTerminalQuery(cmd);
+      });
+    }
+
+    if (graphClearFocusBtn) {
+      graphClearFocusBtn.addEventListener("click", () => {
+        graphSelectedLetter = null;
+        renderNetworkGraph();
+      });
+    }
+
+    /**
+     * Builds a clean card element displaying the matching-letter A0Z cybersecurity term
      */
     function createCardElement(unit) {
       const isOffense = unit.role === "OFFENSIVE";
+      const isClaimed = claimedAgentLetter === unit.letter;
       const card = document.createElement("article");
       card.tabIndex = 0;
       card.setAttribute("role", "button");
-      card.setAttribute("aria-label", `${unit.name}, Codename ${unit.codename}, Role ${unit.role}`);
+      card.setAttribute("aria-label", `Letter ${unit.letter}, ${unit.name}, Codename ${unit.codename}, Branch ${unit.branch}, Role ${unit.role}`);
 
       card.className = `card-base group flex flex-col justify-between rounded-2xl p-6 cursor-pointer focus:outline-none focus:ring-2 ${
         isOffense
           ? "card-offensive focus:ring-rose-400/60"
           : "card-defensive focus:ring-sky-400/60"
-      }`;
+      } ${isClaimed ? "card-agent-claimed" : ""}`;
 
       const fallbackSrc = createCyberFallbackDataUri(unit);
 
       card.innerHTML = `
         <div>
-          <!-- Minimal Header: Index + Codename -->
+          <!-- Header: Index + Agent ID Badge + Codename -->
           <div class="flex items-center justify-between gap-2">
-            <span class="font-mono text-xs font-semibold text-slate-500">
-              #${unit.index}
-            </span>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs font-semibold text-slate-500">
+                #${unit.index}
+              </span>
+              ${
+                isClaimed
+                  ? `<span class="rounded-md border border-emerald-400/50 bg-emerald-500/20 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-300">◈ AGENT ID</span>`
+                  : ""
+              }
+            </div>
             <span class="rounded-md border border-slate-800 bg-[#0b0f17] px-2.5 py-0.5 font-mono text-xs font-semibold tracking-wider text-amber-300/95">
               ${unit.codename}
             </span>
           </div>
 
-          <!-- Calm Character Artwork Frame -->
+          <!-- Character Artwork Frame -->
           <div class="artwork-frame mt-4 flex h-44 w-full items-center justify-center overflow-hidden rounded-xl border border-slate-800/80 p-4">
             <img
               src="${unit.imageUrl}"
-              alt="${unit.name}"
+              alt="[${unit.letter}] ${unit.name}"
               loading="lazy"
               onerror="this.onerror=null; this.src='${fallbackSrc}';"
               class="h-36 w-36 object-contain transition-transform duration-300 group-hover:scale-105"
             />
           </div>
 
-          <!-- Character Name & Role Pill -->
+          <!-- Matching-Letter Cybersecurity Term & Role Pill -->
           <div class="mt-5 flex items-start justify-between gap-2">
             <h3 class="font-display text-lg font-bold tracking-wide text-slate-100 group-hover:text-white">
-              ${unit.name}
+              [${unit.letter}] ${unit.name}
             </h3>
             <span class="shrink-0 rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${
               isOffense
-                ? "bg-rose-500/15 text-rose-300 border border-rose-500/30"
-                : "bg-sky-500/15 text-sky-300 border border-sky-500/30"
+                ? "border border-rose-500/30 bg-rose-500/15 text-rose-300"
+                : "border border-sky-500/30 bg-sky-500/15 text-sky-300"
             }">
               ${unit.role}
             </span>
           </div>
 
-          <!-- Clean English Description -->
+          <!-- Matrix Branch Pill -->
+          <div class="mt-2">
+            <span class="inline-block rounded-md border border-slate-800 bg-[#0b0f17]/90 px-2 py-0.5 font-mono text-[10px] text-slate-400">
+              Branch: <span class="text-slate-200">${unit.branch}</span>
+            </span>
+          </div>
+
+          <!-- Engineering Description -->
           <p class="mt-3 text-sm leading-relaxed text-slate-300/90">
             ${unit.description}
           </p>
         </div>
 
-        <!-- Subtle Non-Intrusive Footer Hint -->
+        <!-- Card Footer -->
         <div class="mt-5 flex items-center justify-between border-t border-slate-800/70 pt-3.5 font-mono text-[11px] text-slate-500">
-          <span>${unit.faction}</span>
+          <span>${unit.faction} · ${unit.links.length} Links</span>
           <span class="transition-colors ${
             isOffense ? "group-hover:text-rose-300" : "group-hover:text-sky-300"
           }">
@@ -947,7 +2706,6 @@
         </div>
       `;
 
-      // Open modal on click or Enter/Space key
       card.addEventListener("click", () => openModal(unit));
       card.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -969,12 +2727,14 @@
       const q = searchQuery.trim().toLowerCase();
 
       const filtered = DATABASE.filter((unit) => {
-        const matchesFilter =
-          currentFilter === "ALL" || unit.role === currentFilter;
+        const matchesFilter = currentFilter === "ALL" || unit.role === currentFilter;
         const matchesQuery =
           !q ||
           unit.name.toLowerCase().includes(q) ||
+          unit.letter.toLowerCase() === q ||
           unit.codename.toLowerCase().includes(q) ||
+          unit.branch.toLowerCase().includes(q) ||
+          unit.mission.toLowerCase().includes(q) ||
           unit.role.toLowerCase().includes(q) ||
           unit.faction.toLowerCase().includes(q) ||
           unit.description.toLowerCase().includes(q) ||
@@ -986,20 +2746,47 @@
       const offensiveUnits = filtered.filter((u) => u.role === "OFFENSIVE");
       const defensiveUnits = filtered.filter((u) => u.role === "DEFENSIVE");
 
-      offensiveUnits.forEach((unit) => {
-        offensiveGrid.appendChild(createCardElement(unit));
-      });
+      offensiveUnits.forEach((unit) => offensiveGrid.appendChild(createCardElement(unit)));
+      defensiveUnits.forEach((unit) => defensiveGrid.appendChild(createCardElement(unit)));
 
-      defensiveUnits.forEach((unit) => {
-        defensiveGrid.appendChild(createCardElement(unit));
-      });
-
-      // Toggle section visibility cleanly
       offensiveSection.classList.toggle("hidden", offensiveUnits.length === 0);
       defensiveSection.classList.toggle("hidden", defensiveUnits.length === 0);
       emptyState.classList.toggle("hidden", filtered.length > 0);
 
       visibleCountEl.textContent = filtered.length;
+    }
+
+    /**
+     * Parses bracketed stage prefix and clean engineering summary from unit description
+     */
+    function parseUnitBriefing(unit) {
+      const match = unit.description.match(/^\[([^\]]+)\]\s*(.+)$/);
+      const stageLabel = match ? match[1].trim() : `${unit.letter} — A0Z Unit`;
+      const coreSummary = match ? match[2].trim() : unit.description;
+      const focusLine =
+        unit.role === "OFFENSIVE"
+          ? `Adversarial Verification Focus: Tests ${unit.name.toLowerCase()} resilience, detection timing, and boundary behavior.`
+          : `Assurance Control Focus: Hardens ${unit.name.toLowerCase()} posture, policy enforcement, and recovery readiness.`;
+
+      return { stageLabel, coreSummary, focusLine };
+    }
+
+    /**
+     * Updates the "Set as My Agent Card" button appearance in the modal
+     */
+    function updateModalAgentButtonState(unit) {
+      const isClaimed = claimedAgentLetter === unit.letter;
+      if (isClaimed) {
+        setAgentCardBtn.className =
+          "flex items-center gap-1.5 rounded-lg border border-emerald-400 bg-emerald-500/25 px-3 py-1.5 font-mono text-xs font-bold text-emerald-200 shadow-sm shadow-emerald-500/20 transition";
+        setAgentCardIcon.textContent = "✓";
+        setAgentCardLabel.textContent = "Active Agent Card";
+      } else {
+        setAgentCardBtn.className =
+          "flex items-center gap-1.5 rounded-lg border border-emerald-500/45 bg-emerald-500/15 px-3 py-1.5 font-mono text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25";
+        setAgentCardIcon.textContent = "◈";
+        setAgentCardLabel.textContent = "Set as My Agent Card";
+      }
     }
 
     /**
@@ -1009,8 +2796,15 @@
       activeModalUnit = unit;
       const isOffense = unit.role === "OFFENSIVE";
       const fallbackSrc = createCyberFallbackDataUri(unit);
+      const asciiInfo = getAsciiEntryForLetter(unit.letter);
+      const hexVal = "0x" + asciiInfo.code.toString(16).toUpperCase().padStart(2, "0");
+      const binVal = asciiInfo.code.toString(2).padStart(7, "0");
+      const briefing = parseUnitBriefing(unit);
+      const compositePct = Math.round((unit.stats.power + unit.stats.speed + unit.stats.control) / 3);
 
-      modalBox.className = `relative w-full max-w-xl overflow-hidden rounded-2xl border ${
+      updateModalAgentButtonState(unit);
+
+      modalBox.className = `relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border ${
         isOffense ? "border-rose-500/45" : "border-sky-500/45"
       } bg-[#121826] shadow-2xl transition-all`;
 
@@ -1021,6 +2815,40 @@
         isOffense ? "text-rose-300" : "text-sky-300"
       }`;
 
+      document.getElementById("modalStageTag").textContent = `A0Z STAGE // ${briefing.stageLabel.toUpperCase()}`;
+      document.getElementById("modalTrackScope").textContent =
+        isOffense ? "A0Z OFFENSIVE MATRIX" : "A0Z DEFENSIVE MATRIX";
+      document.getElementById("modalOperationalFocus").textContent = briefing.focusLine;
+      document.getElementById("modalRatioSummary").textContent =
+        `RATIO: ${unit.stats.power} / ${unit.stats.speed} / ${unit.stats.control}`;
+      document.getElementById("modalMeanRatio").textContent = `COMPOSITE INDEX: ${compositePct}%`;
+
+      // Populate System Mission, Matrix Branch & Cross-Unit Links
+      document.getElementById("modalBranchBadge").textContent = `BRANCH: ${unit.branch}`;
+      document.getElementById("modalMissionText").textContent = unit.mission;
+
+      const linksContainer = document.getElementById("modalLinksContainer");
+      linksContainer.innerHTML = "";
+      unit.links.forEach((linkObj) => {
+        const linkedUnit = getUnitByLetter(linkObj.letter);
+        if (!linkedUnit) return;
+        const linkIsOffense = linkedUnit.role === "OFFENSIVE";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `flex items-center gap-2 rounded-xl border px-3 py-2 text-left font-mono text-xs transition ${
+          linkIsOffense
+            ? "border-rose-500/35 bg-rose-500/10 text-rose-200 hover:border-rose-400 hover:bg-rose-500/20"
+            : "border-sky-500/35 bg-sky-500/10 text-sky-200 hover:border-sky-400 hover:bg-sky-500/20"
+        }`;
+        btn.innerHTML = `
+          <span class="font-bold">[${linkedUnit.letter}] ${linkedUnit.name}</span>
+          <span class="text-[10px] text-slate-400">— ${linkObj.relation}</span>
+          <span class="text-[11px] opacity-80">↗</span>
+        `;
+        btn.addEventListener("click", () => openModal(linkedUnit));
+        linksContainer.appendChild(btn);
+      });
+
       const artFrame = document.getElementById("modalArtFrame");
       artFrame.className = `artwork-frame flex h-40 w-40 shrink-0 items-center justify-center overflow-hidden rounded-2xl border ${
         isOffense ? "border-rose-500/30" : "border-sky-500/30"
@@ -1028,42 +2856,54 @@
 
       const modalImg = document.getElementById("modalImage");
       modalImg.src = unit.imageUrl;
-      modalImg.alt = unit.name;
+      modalImg.alt = `[${unit.letter}] ${unit.name}`;
       modalImg.onerror = function () {
         this.onerror = null;
         this.src = fallbackSrc;
       };
 
-      document.getElementById("modalTitle").textContent = unit.name;
+      document.getElementById("modalTitle").textContent = `[${unit.letter}] ${unit.name}`;
       document.getElementById("modalCodename").textContent = `CODENAME: ${unit.codename}`;
 
       const roleEl = document.getElementById("modalRole");
       roleEl.textContent = `ROLE: ${unit.role}`;
       roleEl.className = `rounded-md px-2.5 py-1 font-mono text-xs font-semibold uppercase ${
         isOffense
-          ? "bg-rose-500/15 text-rose-300 border border-rose-500/35"
-          : "bg-sky-500/15 text-sky-300 border border-sky-500/35"
+          ? "border border-rose-500/35 bg-rose-500/15 text-rose-300"
+          : "border border-sky-500/35 bg-sky-500/15 text-sky-300"
       }`;
 
-      document.getElementById("modalDescription").textContent = unit.description;
+      document.getElementById("modalDescription").textContent = briefing.coreSummary;
+      document.getElementById("modalAsciiMeta").textContent = `CHAR '${asciiInfo.token}' | DEC ${asciiInfo.code} | HEX ${hexVal} | BIN ${binVal}`;
+      document.getElementById("modalAsciiNote").textContent = `${asciiInfo.category}: ${asciiInfo.securityNote}`;
 
-      // Telemetry Bars
       const barColor = isOffense ? "bg-rose-400" : "bg-sky-400";
       document.getElementById("statPowerVal").textContent = `${unit.stats.power}%`;
       document.getElementById("statSpeedVal").textContent = `${unit.stats.speed}%`;
       document.getElementById("statControlVal").textContent = `${unit.stats.control}%`;
 
+      document.getElementById("statPowerTier").textContent = `Ratio: ${(unit.stats.power / 100).toFixed(2)} / 1.00`;
+      document.getElementById("statSpeedTier").textContent = `Ratio: ${(unit.stats.speed / 100).toFixed(2)} / 1.00`;
+      document.getElementById("statControlTier").textContent = `Ratio: ${(unit.stats.control / 100).toFixed(2)} / 1.00`;
+
       const pBar = document.getElementById("statPowerBar");
       const sBar = document.getElementById("statSpeedBar");
       const cBar = document.getElementById("statControlBar");
 
-      pBar.className = `h-full rounded-full ${barColor}`;
-      sBar.className = `h-full rounded-full ${barColor}`;
-      cBar.className = `h-full rounded-full ${barColor}`;
+      pBar.className = `ratio-fill ${barColor}`;
+      sBar.className = `ratio-fill ${barColor}`;
+      cBar.className = `ratio-fill ${barColor}`;
 
       pBar.style.width = `${unit.stats.power}%`;
       sBar.style.width = `${unit.stats.speed}%`;
       cBar.style.width = `${unit.stats.control}%`;
+
+      pBar.parentElement.setAttribute("aria-valuenow", String(unit.stats.power));
+      sBar.parentElement.setAttribute("aria-valuenow", String(unit.stats.speed));
+      cBar.parentElement.setAttribute("aria-valuenow", String(unit.stats.control));
+
+      const scrollBody = detailModal.querySelector(".modal-scroll-body");
+      if (scrollBody) scrollBody.scrollTop = 0;
 
       copyFeedback.classList.add("opacity-0");
       detailModal.classList.remove("hidden");
@@ -1076,7 +2916,17 @@
       activeModalUnit = null;
     }
 
-    // Event Listeners: Filter Tabs
+    // Set as My Agent Card Toggle Listener
+    setAgentCardBtn.addEventListener("click", () => {
+      if (!activeModalUnit) return;
+      if (claimedAgentLetter === activeModalUnit.letter) {
+        saveClaimedAgentLetter(null);
+      } else {
+        saveClaimedAgentLetter(activeModalUnit.letter);
+      }
+    });
+
+    // Filter Tab Listeners
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         currentFilter = btn.dataset.filter;
@@ -1090,25 +2940,9 @@
       });
     });
 
-    // Event Listeners: Search
-    searchInput.addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      clearSearchBtn.classList.toggle("hidden", searchQuery.length === 0);
-      renderDatabase();
-    });
-
-    clearSearchBtn.addEventListener("click", () => {
-      searchQuery = "";
-      searchInput.value = "";
-      clearSearchBtn.classList.add("hidden");
-      renderDatabase();
-    });
-
     resetFiltersBtn.addEventListener("click", () => {
       currentFilter = "ALL";
       searchQuery = "";
-      searchInput.value = "";
-      clearSearchBtn.classList.add("hidden");
       filterButtons.forEach((b) => {
         b.classList.remove("border-slate-600", "bg-slate-800/90", "text-white");
         b.classList.add("border-slate-800", "bg-[#121826]");
@@ -1118,11 +2952,12 @@
       renderDatabase();
     });
 
-    // Event Listeners: Modal & Drawer Escape Key
+    // Modal & Drawer Close Listeners
     closeModalBtn.addEventListener("click", closeModal);
     detailModal.addEventListener("click", (e) => {
       if (e.target === detailModal) closeModal();
     });
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (!detailModal.classList.contains("hidden")) closeModal();
@@ -1130,10 +2965,14 @@
       }
     });
 
-    // Copy Entry Spec using document.execCommand('copy')
+    // Copy Spec Button
     copyDossierBtn.addEventListener("click", () => {
       if (!activeModalUnit) return;
-      const textToCopy = `[#${activeModalUnit.index}] ${activeModalUnit.name} | Faction: ${activeModalUnit.faction} | Codename: ${activeModalUnit.codename} | Role: ${activeModalUnit.role} | Description: ${activeModalUnit.description}`;
+      const asciiInfo = getAsciiEntryForLetter(activeModalUnit.letter);
+      const hexVal = "0x" + asciiInfo.code.toString(16).toUpperCase().padStart(2, "0");
+      const linksText = activeModalUnit.links.map((l) => `[${l.letter}] (${l.relation})`).join(", ");
+      const goalText = getGoalForLetter(activeModalUnit.letter);
+      const textToCopy = `[#${activeModalUnit.index}] [${activeModalUnit.letter}] ${activeModalUnit.name} | Faction: ${activeModalUnit.faction} | Codename: ${activeModalUnit.codename} | Role: ${activeModalUnit.role} | Branch: ${activeModalUnit.branch} | Goal: ${goalText || "N/A"} | Mission: ${activeModalUnit.mission} | Links: ${linksText} | ASCII: DEC ${asciiInfo.code} (${hexVal})`;
       const tempTextArea = document.createElement("textarea");
       tempTextArea.value = textToCopy;
       document.body.appendChild(tempTextArea);
@@ -1148,30 +2987,51 @@
       document.body.removeChild(tempTextArea);
     });
 
-    // Modal "Deep-Dive with AI" button
+    // Modal "Deep-Dive with AI" Trigger
     modalAskAiBtn.addEventListener("click", () => {
       if (!activeModalUnit) return;
       const targetUnit = activeModalUnit;
+      const briefing = parseUnitBriefing(targetUnit);
       closeModal();
-      triggerUnitDeepDive(targetUnit);
+      openAiDrawer();
+      const goalText = getGoalForLetter(targetUnit.letter);
+      const goalClause = goalText ? ` | Engineering Goal: "${goalText}"` : "";
+      const cmd = `explain [${targetUnit.letter}] ${targetUnit.name} (${targetUnit.codename}) in branch "${targetUnit.branch}" — ratios IMPACT ${targetUnit.stats.power}%, AGILITY ${targetUnit.stats.speed}%, CONTROL ${targetUnit.stats.control}% (${briefing.stageLabel})${goalClause}`;
+      terminalInput.value = cmd;
+      executeTerminalQuery(cmd);
     });
 
-    /**
-     * AI Slide-Over Drawer Controls
-     */
+    // Modal "Analyze Links with AI" Trigger
+    analyzeLinksAiBtn.addEventListener("click", () => {
+      if (!activeModalUnit) return;
+      const targetUnit = activeModalUnit;
+      const linksList = targetUnit.links
+        .map((l) => {
+          const u = getUnitByLetter(l.letter);
+          return u ? `[${u.letter}] ${u.name} (${l.relation})` : `[${l.letter}]`;
+        })
+        .join(", ");
+      closeModal();
+      openAiDrawer();
+      const cmd = `Analyze the cross-matrix links for [${targetUnit.letter}] ${targetUnit.name} (Branch: ${targetUnit.branch}) and how it interacts with ${linksList}.`;
+      terminalInput.value = cmd;
+      executeTerminalQuery(cmd);
+    });
+
+    // AI Drawer Controls
     function openAiDrawer() {
       aiDrawerBackdrop.classList.remove("hidden");
       requestAnimationFrame(() => {
         aiDrawerPanel.classList.remove("translate-x-full");
       });
-      setTimeout(() => terminalInput.focus(), 260);
+      setTimeout(() => terminalInput.focus(), 250);
     }
 
     function closeAiDrawer() {
       aiDrawerPanel.classList.add("translate-x-full");
       setTimeout(() => {
         aiDrawerBackdrop.classList.add("hidden");
-      }, 280);
+      }, 260);
     }
 
     openAiDrawerBtn.addEventListener("click", openAiDrawer);
@@ -1181,22 +3041,15 @@
     });
 
     clearTerminalBtn.addEventListener("click", () => {
+      terminalChatHistory.length = 0;
       terminalStream.innerHTML = `
         <div class="rounded-xl border border-slate-800 bg-[#121826]/80 p-4 text-slate-300">
           <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-            Terminal Cleared // Ready
+            Terminal Cleared // Symbolic Mentor Ready
           </div>
-          <p class="mt-1 text-xs text-slate-400">Awaiting security command or unit query...</p>
+          <p class="mt-1 text-xs text-slate-400">Ready to analyze A0Z cards, guide Step 1 → Step 4 roadmaps, trace cross-matrix links, decode ASCII (0–127), or brief your Agent Identity.</p>
         </div>
       `;
-    });
-
-    quickCmdChips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const cmd = chip.dataset.cmd;
-        terminalInput.value = cmd;
-        executeTerminalQuery(cmd);
-      });
     });
 
     terminalForm.addEventListener("submit", (e) => {
@@ -1206,136 +3059,164 @@
       executeTerminalQuery(query);
     });
 
-    function triggerUnitDeepDive(unit) {
-      openAiDrawer();
-      const cmd = `explain ${unit.codename} (${unit.name})`;
-      terminalInput.value = cmd;
-      executeTerminalQuery(cmd);
-    }
-
     function escapeHtml(str) {
-      return str
+      return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
+        .replace(/"/g, "&quot;");
     }
 
-    /**
-     * Lightweight Markdown-to-HTML formatter for clean terminal rendering
-     */
-    function formatAiResponse(rawText) {
-      let safe = escapeHtml(rawText);
-
-      // Fenced code blocks ```...```
-      safe = safe.replace(/```([\w-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
-        return `<pre><code>${code.trim()}</code></pre>`;
+    function formatAiResponseHtml(rawText) {
+      const codeBlocks = [];
+      let textWithPlaceholders = String(rawText || "").replace(/```([\s\S]*?)```/g, (_, codeContent) => {
+        const idx = codeBlocks.length;
+        codeBlocks.push(`<pre><code>${escapeHtml(codeContent.trim())}</code></pre>`);
+        return `@@CODEBLOCK_${idx}@@`;
       });
 
-      // Inline code `...`
-      safe = safe.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+      let html = escapeHtml(textWithPlaceholders);
+      html = html.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+      html = html.replace(/\*\*([^*]+)\*\*/g, "<strong class='text-white font-semibold'>$1</strong>");
+      html = html.replace(/\n/g, "<br />");
 
-      // Bold **...**
-      safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong class="text-white font-bold">$1</strong>');
+      codeBlocks.forEach((blockHtml, idx) => {
+        html = html.replace(`@@CODEBLOCK_${idx}@@`, blockHtml);
+      });
 
-      // Section headers ### or ##
-      safe = safe.replace(/^###\s+(.+)$/gm, '<div class="mt-3 mb-1 font-display text-xs font-bold uppercase tracking-wider text-cyan-300">$1</div>');
-      safe = safe.replace(/^##\s+(.+)$/gm, '<div class="mt-3 mb-1 font-display text-sm font-bold uppercase tracking-wider text-emerald-300">$1</div>');
-
-      // Bullet points
-      safe = safe.replace(/^[-*]\s+(.+)$/gm, '<div class="ml-3 flex gap-2"><span class="text-emerald-400">▸</span><span>$1</span></div>');
-
-      // Line breaks
-      safe = safe.replace(/\n/g, "<br />");
-      return safe;
+      return html;
     }
 
-    function appendUserCommand(cmd) {
-      const entry = document.createElement("div");
-      entry.className = "mt-4 border-l-2 border-emerald-400 pl-3";
-      entry.innerHTML = `
-        <div class="flex items-center gap-2 text-xs text-emerald-400">
-          <span class="font-bold">root@cyberdb:~#</span>
-          <span class="text-white font-semibold">${escapeHtml(cmd)}</span>
-        </div>
+    function appendUserCommand(cmdText) {
+      const row = document.createElement("div");
+      row.className = "mb-4 rounded-xl border border-slate-800/90 bg-[#121826] px-4 py-3";
+      row.innerHTML = `
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-sky-400">OPERATOR &gt;_</div>
+        <div class="mt-1 break-words text-sm text-slate-100">${escapeHtml(cmdText)}</div>
       `;
-      terminalStream.appendChild(entry);
+      terminalStream.appendChild(row);
       terminalStream.scrollTop = terminalStream.scrollHeight;
     }
 
     function appendLoadingIndicator() {
       const loader = document.createElement("div");
-      loader.id = "aiLoadingEntry";
-      loader.className = "mt-2.5 flex items-center gap-2.5 rounded-lg border border-violet-500/30 bg-violet-500/10 px-3 py-2 text-xs text-violet-300";
-      loader.innerHTML = `
-        <span class="inline-block h-2.5 w-2.5 animate-ping rounded-full bg-violet-400"></span>
-        <span>DECRYPTING TELEMETRY & ANALYZING SECURITY VECTORS...</span>
-      `;
+      loader.className = "mb-4 rounded-xl border border-emerald-500/25 bg-[#0f1724] px-4 py-3 text-xs text-emerald-300";
+      loader.innerHTML = `<span class="font-semibold">GEMINI-A0Z // SYNTHESIZING RESPONSE...</span>`;
       terminalStream.appendChild(loader);
       terminalStream.scrollTop = terminalStream.scrollHeight;
       return loader;
     }
 
     function appendAiOutput(text, isError = false) {
-      const block = document.createElement("div");
-      block.className = `ai-msg-content mt-2.5 rounded-xl border ${
+      const box = document.createElement("div");
+      box.className = `mb-5 rounded-xl border px-4 py-3.5 ${
         isError
-          ? "border-[#ff2a5f]/50 bg-[#ff2a5f]/10 text-[#ff8aa6]"
-          : "border-slate-800 bg-slate-900/80 text-slate-200"
-      } p-3.5 text-xs leading-relaxed sm:text-sm`;
-
-      block.innerHTML = `
-        <div class="mb-2 flex items-center justify-between border-b border-slate-800/80 pb-1.5 font-mono text-[10px] uppercase tracking-widest ${
-          isError ? "text-[#ff5c85]" : "text-cyan-400"
+          ? "border-rose-500/40 bg-rose-950/20 text-rose-200"
+          : "border-slate-800 bg-[#0e1522] text-slate-200"
+      }`;
+      box.innerHTML = `
+        <div class="mb-1.5 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider ${
+          isError ? "text-rose-400" : "text-emerald-400"
         }">
-          <span>[AI TACTICAL ANALYST // RESPONSE]</span>
-          <span>AUTHORIZED SIMULATION ONLY</span>
+          <span>${isError ? "TERMINAL NOTICE" : "A0Z SYMBOLIC MENTOR"}</span>
+          <span class="text-[10px] text-slate-500">TURN #${Math.ceil((terminalChatHistory.length + 1) / 2)}</span>
         </div>
-        <div>${formatAiResponse(text)}</div>
+        <div class="ai-msg-content text-[13.5px] leading-[1.65]">${formatAiResponseHtml(text)}</div>
       `;
-      terminalStream.appendChild(block);
+      terminalStream.appendChild(box);
       terminalStream.scrollTop = terminalStream.scrollHeight;
     }
 
     /**
-     * Calls Gemini API (gemini-3-flash-preview) with full 26-card database context and exponential backoff
+     * Local Symbolic Mentor fallback synthesizer so follow-up questions always produce
+     * contextual, grounded responses even if external API connectivity or key injection is unavailable.
+     */
+    function buildLocalMentorFallback(userQuery, historySlice) {
+      const activeUnit = (claimedAgentLetter ? getUnitByLetter(claimedAgentLetter) : null) || DATABASE[0];
+      const goalText = getGoalForLetter(activeUnit.letter);
+      const letterMatch = String(userQuery).match(/\[([A-Za-z])\]/);
+      const mentionedUnit = letterMatch ? getUnitByLetter(letterMatch[1]) : null;
+      const focusUnit = mentionedUnit || activeUnit;
+      const linksStr = focusUnit.links.map((l) => `[${l.letter}] (${l.relation})`).join(", ");
+      const prevTurn = historySlice.length > 0 ? historySlice[historySlice.length - 1] : null;
+      const prevNote = prevTurn
+        ? `Continuing from our previous turn (${prevTurn.role === "user" ? "your prompt" : "prior mentor guidance"}): `
+        : "";
+
+      return `${prevNote}**A0Z Symbolic Mentor — [${focusUnit.letter}] ${focusUnit.name}** (${focusUnit.role} · Branch: *${focusUnit.branch}* · Codename: \`${focusUnit.codename}\`).\n\n` +
+        `**Matrix Placement & Mission:** ${focusUnit.mission}\n` +
+        `**Cross-Matrix Links:** ${linksStr}\n` +
+        (goalText ? `**Active Engineering Goal:** "${goalText}"\n\n` : "\n") +
+        `**Step 1:** Establish baseline telemetry and verify scope boundaries for [${focusUnit.letter}] ${focusUnit.name} inside *${focusUnit.branch}*.\n` +
+        `**Step 2:** Test edge cases and signal transitions against linked units (${focusUnit.links.map((l) => `[${l.letter}]`).join(", ")}).\n` +
+        `**Step 3:** Correlate logs, detection rules, or payload invariants with \`IMPACT ${focusUnit.stats.power}%\` / \`CONTROL ${focusUnit.stats.control}%\` metrics.\n` +
+        `**Step 4:** Document repeatable verification steps and refine your next follow-up question in this thread.`;
+    }
+
+    /**
+     * Builds multi-turn contents array (up to MAX_HISTORY_TURNS prior entries) plus the latest user query
+     */
+    function buildGeminiContents(latestUserQuery) {
+      const recentHistory = terminalChatHistory.slice(-MAX_HISTORY_TURNS).map((entry) => ({
+        role: entry.role === "model" ? "model" : "user",
+        parts: [{ text: entry.text }]
+      }));
+
+      return [
+        ...recentHistory,
+        {
+          role: "user",
+          parts: [{ text: latestUserQuery }]
+        }
+      ];
+    }
+
+    /**
+     * Calls Gemini API (gemini-3-flash-preview) with full A0Z database, Missions, Branches, Links, Agent Identity, Goal & ASCII (0–127) context
      */
     async function callGeminiSecurityAnalyst(userQuery) {
-      const databaseManifest = DATABASE.map(
-        (u) =>
-          `[#${u.index}] ${u.name} | Faction: ${u.faction} | Role: ${u.role} | Codename: ${u.codename} | Brief: ${u.description}`
-      ).join("\n");
+      const databaseManifest = DATABASE.map((u) => {
+        const linksSummary = u.links.map((l) => `[${l.letter}] (${l.relation})`).join(", ");
+        return `[#${u.index}] [${u.letter}] ${u.name} | Faction: ${u.faction} | Role: ${u.role} | Codename: ${u.codename} | Branch: ${u.branch} | Mission: ${u.mission} | Links: ${linksSummary} | Ratios: IMPACT ${u.stats.power}%, AGILITY ${u.stats.speed}%, CONTROL ${u.stats.control}%`;
+      }).join("\n");
 
-      const systemPrompt = `You are the AI Tactical Security Analyst embedded inside the "Cyberpunk Hacker Database — A–Z" terminal.
-You have two core specialties:
-1. Cybersecurity CLI & Command Intelligence: You understand Linux/Windows security tools, flags, networking commands, packet captures, logs, IDS/IPS rules, and simulated terminal commands (e.g., nmap, tcpdump, wireshark filters, iptables, curl, openssl, metasploit concepts, grep/awk log forensics, and custom database commands like "analyze --unit <CODENAME>", "compare <A> vs <B>", "simulate --attack <X> --defense <Y>", "audit --all-defenses"). Break down flags clearly, show safe educational examples, and highlight defensive remediation.
-2. Deep-Dive Explainer for the 26 Database Cards:
-Here is the exact authorized 26-unit database:
+      const activeAgent = claimedAgentLetter ? getUnitByLetter(claimedAgentLetter) : null;
+      const savedGoal = activeAgent ? getGoalForLetter(activeAgent.letter) : "";
+      const linkedDetail = activeAgent
+        ? activeAgent.links.map((l) => `[${l.letter}] (${l.relation})`).join(", ")
+        : "";
+      const agentContext = activeAgent
+        ? `User's Active Claimed Agent Identity Card: [${activeAgent.letter}] ${activeAgent.name} (Codename: ${activeAgent.codename}, Role: ${activeAgent.role}, Branch: ${activeAgent.branch}, Linked Units: ${linkedDetail}, Mission: ${activeAgent.mission}). User's Written Engineering Goal / Reason: "${savedGoal || "None provided yet"}". Always read the selected card, written goal, branch, and linked units to explain the engineer's mindset placement in the A0Z matrix and walk them through Step 1 -> Step 2 -> Step 3 -> Step 4 when roadmaps, mindsets, or drills are requested.`
+        : "User has not yet claimed an active Agent Identity Card.";
+
+      const asciiContext = buildAsciiContextSnippet(userQuery);
+
+      const systemPrompt = `You are the A0Z Symbolic Mentor & AI Security Analyst inside the "Cyberpunk Hacker Database — A0Z" terminal (GEMINI-A0Z).
+Respond in clear, concise, technically accurate English with a defensive and educational security focus.
+When guiding roadmaps, mindsets, or drills, explicitly explain where the user's engineering mindset sits in the A0Z matrix (Offensive vs. Defensive, branch role, and linked units) and walk them step-by-step through Step 1 -> Step 2 -> Step 3 -> Step 4 tailored to their selected card and engineering goal.
+
+1. Active User Identity & Goal Context:
+${agentContext}
+
+2. Complete A0Z Database Cards (A–Z) with System Missions, Branches & Cross-Unit Links:
 ${databaseManifest}
 
-When explaining any card or codename:
-- Map the card's metaphorical role to real-world ethical cybersecurity concepts (e.g., Red Team authorized stress testing, threat hunting, anomaly detection, Zero Trust architecture, log forensics, DDoS resilience, packet inspection, cleanroom incident recovery).
-- Structure your breakdown clearly with:
-  1. **Unit Profile & Security Concept**
-  2. **Technical Mechanics & Flags / Telemetry**
-  3. **MITRE ATT&CK / NIST Framework Parallel**
-  4. **Indicators & Countermeasures / Hardening**
-- Language Rule: If the user writes in Arabic, respond in clear, well-structured Arabic while keeping technical CLI commands, flags, codenames, and card names in English. If the user writes in English or uses CLI syntax, respond in crisp, authoritative technical English.
-- Keep all guidance strictly defensive, educational, and authorized-simulation focused.`;
+3. ASCII (0–127) & Security Reference:
+${asciiContext}
+Explain ASCII codes (0–127: control codes 0–31 and 127 DEL, printable symbols, digits 48–57, uppercase 65–90, lowercase 97–122, decimal/hex/binary values, and input/log parsing considerations), security concepts, cross-matrix unit relationships, and A0Z cards clearly without emitting UI or system action tags.`;
 
       const apiKey = "";
       const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
       const payload = {
-        contents: [{ parts: [{ text: userQuery }] }],
+        contents: buildGeminiContents(userQuery),
         systemInstruction: {
           parts: [{ text: systemPrompt }]
         }
       };
 
-      const maxRetries = 4;
-      let delay = 1000;
+      const maxRetries = 3;
+      let delay = 800;
 
       for (let attempt = 0; attempt <= maxRetries; attempt++) {
         try {
@@ -1362,7 +3243,7 @@ When explaining any card or codename:
           return candidateText;
         } catch (err) {
           if (attempt === maxRetries) {
-            throw err;
+            return buildLocalMentorFallback(userQuery, terminalChatHistory.slice(-MAX_HISTORY_TURNS));
           }
           await new Promise((res) => setTimeout(res, delay));
           delay *= 2;
@@ -1370,24 +3251,27 @@ When explaining any card or codename:
       }
     }
 
-    async function executeTerminalQuery(query) {
+    async function executeTerminalQuery(query, displayLabel = null) {
       isAiLoading = true;
       terminalSubmitBtn.disabled = true;
       terminalInput.value = "";
 
-      appendUserCommand(query);
+      appendUserCommand(displayLabel || query);
       const loaderEl = appendLoadingIndicator();
 
       try {
         const aiReply = await callGeminiSecurityAnalyst(query);
         loaderEl.remove();
         appendAiOutput(aiReply, false);
+
+        terminalChatHistory.push({ role: "user", text: query });
+        terminalChatHistory.push({ role: "model", text: aiReply });
       } catch (err) {
         loaderEl.remove();
-        appendAiOutput(
-          "CONNECTION INTERRUPTED: Unable to reach the AI Tactical Core. Please check your network connection and try executing the command again.",
-          true
-        );
+        const fallbackText = buildLocalMentorFallback(query, terminalChatHistory.slice(-MAX_HISTORY_TURNS));
+        appendAiOutput(fallbackText, false);
+        terminalChatHistory.push({ role: "user", text: query });
+        terminalChatHistory.push({ role: "model", text: fallbackText });
       } finally {
         isAiLoading = false;
         terminalSubmitBtn.disabled = false;
@@ -1396,7 +3280,190 @@ When explaining any card or codename:
     }
 
     // Initial Render
+    renderAgentIdentityStrip();
+    renderNetworkGraph();
     renderDatabase();
+
+    /**
+     * Share Route & Code Resolver for ID 123696321 -> https://share.gemini.google/vKLLU6WX05Gs
+     * Supports hash routes (#123696321, #/123696321, #code=123696321) and query params (?code=123696321, ?route=123696321).
+     */
+    (function initShareRouteMapping123696321() {
+      const SHARE_ROUTE_MAP = {
+        "123696321": "https://share.gemini.google/vKLLU6WX05Gs"
+      };
+      const TARGET_CODE = "123696321";
+      const TARGET_URL = SHARE_ROUTE_MAP[TARGET_CODE];
+
+      const shareLinkEl = document.getElementById("shareRouteLink123696321");
+      if (shareLinkEl) {
+        shareLinkEl.href = TARGET_URL;
+        shareLinkEl.dataset.resolvedUrl = TARGET_URL;
+      }
+
+      function normalizeCodeFromLocation() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const queryCode = (params.get("code") || params.get("route") || "").trim();
+          if (queryCode && SHARE_ROUTE_MAP[queryCode]) {
+            return queryCode;
+          }
+
+          const rawHash = (window.location.hash || "").replace(/^#\/?/, "").trim();
+          if (!rawHash) return null;
+
+          if (SHARE_ROUTE_MAP[rawHash]) {
+            return rawHash;
+          }
+
+          const hashMatch = rawHash.match(/(?:code|route)=([0-9]+)/i);
+          if (hashMatch && SHARE_ROUTE_MAP[hashMatch[1]]) {
+            return hashMatch[1];
+          }
+        } catch (err) {
+          console.error("Failed to parse route code:", err);
+        }
+        return null;
+      }
+
+      function syncCanonicalRouteHash() {
+        const matchedCode = normalizeCodeFromLocation();
+        if (matchedCode === TARGET_CODE) {
+          const desiredHash = `#/${TARGET_CODE}`;
+          if (window.location.hash !== desiredHash) {
+            try {
+              window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}${desiredHash}`);
+            } catch (err) {
+              window.location.hash = desiredHash;
+            }
+          }
+          if (shareLinkEl) {
+            shareLinkEl.href = SHARE_ROUTE_MAP[TARGET_CODE];
+            shareLinkEl.classList.add("ring-1", "ring-sky-400/50");
+          }
+        }
+      }
+
+      syncCanonicalRouteHash();
+      window.addEventListener("hashchange", syncCanonicalRouteHash);
+    })();
+
+    /**
+     * Periodic Slim Top Bar (>_ ) Controller
+     * Shows for 6 seconds, hides for 33 seconds, and repeats automatically.
+     */
+    (function initPeriodicSymbolismBanner() {
+      const banner = document.getElementById("symbolismTopBanner");
+      const dismissBtn = document.getElementById("dismissSymbolismBannerBtn");
+      if (!banner) return;
+
+      const VISIBLE_DURATION_MS = 6000;
+      const HIDDEN_DURATION_MS = 33000;
+
+      let phaseTimeoutId = null;
+      let isDismissed = false;
+
+      function scheduleHiddenPhase() {
+        if (phaseTimeoutId) {
+          clearTimeout(phaseTimeoutId);
+          phaseTimeoutId = null;
+        }
+        phaseTimeoutId = setTimeout(() => {
+          if (!isDismissed) {
+            showBanner();
+          }
+        }, HIDDEN_DURATION_MS);
+      }
+
+      function showBanner() {
+        if (isDismissed) return;
+        banner.setAttribute("aria-hidden", "false");
+        banner.classList.add("is-visible");
+
+        if (phaseTimeoutId) {
+          clearTimeout(phaseTimeoutId);
+          phaseTimeoutId = null;
+        }
+
+        phaseTimeoutId = setTimeout(() => {
+          hideBannerAndScheduleNext();
+        }, VISIBLE_DURATION_MS);
+      }
+
+      function hideBannerAndScheduleNext() {
+        banner.classList.remove("is-visible");
+        banner.setAttribute("aria-hidden", "true");
+        if (phaseTimeoutId) {
+          clearTimeout(phaseTimeoutId);
+          phaseTimeoutId = null;
+        }
+        if (!isDismissed) {
+          scheduleHiddenPhase();
+        }
+      }
+
+      if (dismissBtn) {
+        dismissBtn.addEventListener("click", () => {
+          isDismissed = true;
+          banner.classList.remove("is-visible");
+          banner.setAttribute("aria-hidden", "true");
+          if (phaseTimeoutId) {
+            clearTimeout(phaseTimeoutId);
+            phaseTimeoutId = null;
+          }
+        });
+      }
+
+      showBanner();
+    })();
+
+    /**
+     * Static Repeating A & Z Grid Canvas Backdrop
+     * Renders only non-animated, repeating small green 'A' and 'Z' letters.
+     */
+    (function initStaticAzGridCanvas() {
+      const canvas = document.getElementById("matrixRainCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      function renderStaticAzGrid() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+
+        canvas.width = Math.max(1, Math.floor(width * dpr));
+        canvas.height = Math.max(1, Math.floor(height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, width, height);
+
+        const fontSize = 11;
+        const stepX = 24;
+        const stepY = 24;
+
+        ctx.font = `700 ${fontSize}px 'JetBrains Mono', monospace`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        const colorA = "rgba(52, 211, 153, 0.24)";
+        const colorZ = "rgba(16, 185, 129, 0.17)";
+
+        let rowIndex = 0;
+        for (let y = stepY * 0.5; y <= height + stepY; y += stepY) {
+          let colIndex = 0;
+          for (let x = stepX * 0.5; x <= width + stepX; x += stepX) {
+            const isA = (rowIndex + colIndex) % 2 === 0;
+            ctx.fillStyle = isA ? colorA : colorZ;
+            ctx.fillText(isA ? "A" : "Z", x, y);
+            colIndex++;
+          }
+          rowIndex++;
+        }
+      }
+
+      renderStaticAzGrid();
+      window.addEventListener("resize", renderStaticAzGrid);
+    })();
   </script>
 </body>
 </html>
