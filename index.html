@@ -3284,23 +3284,6 @@ Explain ASCII codes (0–127: control codes 0–31 and 127 DEL, printable symbol
     renderNetworkGraph();
     renderDatabase();
 
-    /**
-     * Share Route & Code Resolver for ID 123696321 -> https://share.gemini.google/vKLLU6WX05Gs
-     * Supports hash routes (#123696321, #/123696321, #code=123696321) and query params (?code=123696321, ?route=123696321).
-     */
-    (function initShareRouteMapping123696321() {
-      const SHARE_ROUTE_MAP = {
-        "123696321": "https://share.gemini.google/vKLLU6WX05Gs"
-      };
-      const TARGET_CODE = "123696321";
-      const TARGET_URL = SHARE_ROUTE_MAP[TARGET_CODE];
-
-      const shareLinkEl = document.getElementById("shareRouteLink123696321");
-      if (shareLinkEl) {
-        shareLinkEl.href = TARGET_URL;
-        shareLinkEl.dataset.resolvedUrl = TARGET_URL;
-      }
-
       function normalizeCodeFromLocation() {
         try {
           const params = new URLSearchParams(window.location.search);
