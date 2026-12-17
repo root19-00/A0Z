@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A0Z</title>
+  <title>Cyberpunk Database — A0Z</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1169,18 +1169,18 @@
       {
         index: "05",
         letter: "I",
-        name: "INJECTION",
+        name: "IDENTITY 🆔",
         faction: "POKEMON",
         role: "OFFENSIVE",
-        codename: "INPUTSTRIKE",
+        codename: "IDENTITYID",
         branch: "Cryptography & Payload",
-        mission: "Delivers crafted delimiter, command, and query payloads into application parsers to verify strict parameterization and context-aware sanitization.",
+        mission: "Tests identity claim boundaries, token/attribute handling, and authentication/authorization flows to verify strict identity verification and context-aware validation.",
         links: [
           { letter: "X", relation: "Context-Aware Sanitization Counter" },
           { letter: "W", relation: "WAF Normalization & Evasion" },
           { letter: "Q", relation: "API Query Surface Probe" }
         ],
-        description: "[I — Input Boundary Validation] Tests structured input parsers, command interpreters, and query interfaces against malformed payloads and delimiter ambiguity.",
+        description: "[I — Identity Boundary Validation] Tests identity claims, authentication/authorization boundaries, and credential/attribute handling against malformed or ambiguous inputs.",
         imageUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/392.png",
         stats: { power: 93, speed: 98, control: 85 }
       },
@@ -1249,7 +1249,7 @@
         mission: "Executes targeted API, GraphQL, and data-store queries to verify object-level authorization, schema exposure limits, and rate governance.",
         links: [
           { letter: "L", relation: "Audit Telemetry & Query Logging" },
-          { letter: "I", relation: "Input Parser Stress Pair" },
+          { letter: "I", relation: "Identity Boundary Stress Pair" },
           { letter: "W", relation: "Edge WAF Rate & Rule Check" }
         ],
         description: "[Q — Endpoint & Access Verification] Executes targeted, methodical requests across APIs and data services to validate authorization controls and rate governance.",
@@ -1321,7 +1321,7 @@
         mission: "Benchmarks web application firewall rulesets using Unicode/ASCII encoding mutations and HTTP normalization edge cases to eliminate false negatives.",
         links: [
           { letter: "X", relation: "DOM & Output XSS-Shield" },
-          { letter: "I", relation: "Payload Normalization Pair" },
+          { letter: "I", relation: "Identity Normalization Pair" },
           { letter: "Z", relation: "Pre-Zero-Day Edge Hardening" }
         ],
         description: "[W — Application Edge Tuning] Advances late-cycle offensive testing against web application firewall rules, normalization logic, and encoded evasion patterns.",
@@ -1520,7 +1520,7 @@
         branch: "Cryptography & Payload",
         mission: "Enforces strict Content Security Policy (CSP), Trusted Types, and context-aware output encoding to neutralize script and markup injection.",
         links: [
-          { letter: "I", relation: "Neutralizes Input Injection" },
+          { letter: "I", relation: "Hardens Identity & Input Trust" },
           { letter: "W", relation: "Complements Edge WAF Rules" },
           { letter: "P", relation: "Hardens Frontend Dependencies" }
         ],
@@ -3283,6 +3283,23 @@ Explain ASCII codes (0–127: control codes 0–31 and 127 DEL, printable symbol
     renderAgentIdentityStrip();
     renderNetworkGraph();
     renderDatabase();
+
+    /**
+     * Share Route & Code Resolver for ID 123696321 -> https://share.gemini.google/vKLLU6WX05Gs
+     * Supports hash routes (#123696321, #/123696321, #code=123696321) and query params (?code=123696321, ?route=123696321).
+     */
+    (function initShareRouteMapping123696321() {
+      const SHARE_ROUTE_MAP = {
+        "123696321": "https://share.gemini.google/vKLLU6WX05Gs"
+      };
+      const TARGET_CODE = "123696321";
+      const TARGET_URL = SHARE_ROUTE_MAP[TARGET_CODE];
+
+      const shareLinkEl = document.getElementById("shareRouteLink123696321");
+      if (shareLinkEl) {
+        shareLinkEl.href = TARGET_URL;
+        shareLinkEl.dataset.resolvedUrl = TARGET_URL;
+      }
 
       function normalizeCodeFromLocation() {
         try {
