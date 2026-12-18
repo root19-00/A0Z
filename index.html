@@ -135,44 +135,102 @@
       pointer-events: auto;
     }
 
-    /* 3D A0Z Codex Book Styles */
-    .codex-stage {
-      perspective: 2200px;
+    /* Realistic Open 3D Book (Two-Page Spread + Leaf Flip) */
+    .open-book-stage {
+      perspective: 2600px;
     }
-    .codex-book-3d {
+    .open-book-shell {
       position: relative;
       transform-style: preserve-3d;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(180deg, #1b2434 0%, #0d131f 100%);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow:
+        0 30px 70px -15px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
-    .codex-spine {
-      background: linear-gradient(90deg, #060911 0%, #162235 35%, #22354f 52%, #0d1522 85%, #060911 100%);
-      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.8), 4px 0 18px rgba(0, 0, 0, 0.6);
+    .book-spread {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 490px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0a0f18;
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.75);
     }
-    .codex-page-sheet {
+    @media (max-width: 820px) {
+      .book-spread {
+        grid-template-columns: 1fr;
+        min-height: 440px;
+      }
+      .book-center-gutter { display: none; }
+    }
+    .book-page-left {
       background:
-        radial-gradient(circle at 85% 15%, rgba(52, 211, 153, 0.07) 0%, transparent 45%),
-        linear-gradient(135deg, #101726 0%, #0b101b 100%);
+        radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.06) 0%, transparent 45%),
+        linear-gradient(90deg, #0d1320 0%, #121a2b 92%, #080c14 100%);
+      border-right: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: inset -28px 0 38px -24px rgba(0, 0, 0, 0.85);
+    }
+    .book-page-right {
+      background:
+        radial-gradient(circle at 88% 14%, rgba(52, 211, 153, 0.06) 0%, transparent 45%),
+        linear-gradient(270deg, #0d1320 0%, #121a2b 92%, #080c14 100%);
+      box-shadow: inset 28px 0 38px -24px rgba(0, 0, 0, 0.85);
+    }
+    .book-center-gutter {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 34px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 12;
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 0.55) 35%,
+        rgba(226, 232, 240, 0.12) 50%,
+        rgba(0, 0, 0, 0.62) 68%,
+        rgba(0, 0, 0, 0) 100%
+      );
+    }
+    .book-leaf-flip {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      z-index: 20;
+      pointer-events: none;
       transform-style: preserve-3d;
       backface-visibility: hidden;
-      box-shadow:
-        inset 18px 0 28px -18px rgba(0, 0, 0, 0.72),
-        0 24px 60px -20px rgba(0, 0, 0, 0.85);
+      border-radius: 8px;
     }
-    .codex-page-sheet.flip-next {
-      animation: codexFlipNext 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+    .book-leaf-flip.flipping-forward {
+      right: 0;
       transform-origin: left center;
+      background: linear-gradient(90deg, #0a0f18 0%, #182338 55%, #0e1624 100%);
+      box-shadow: -18px 0 40px rgba(0, 0, 0, 0.75);
+      animation: leafTurnForward 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .codex-page-sheet.flip-prev {
-      animation: codexFlipPrev 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
-      transform-origin: left center;
+    .book-leaf-flip.flipping-backward {
+      left: 0;
+      transform-origin: right center;
+      background: linear-gradient(270deg, #0a0f18 0%, #182338 55%, #0e1624 100%);
+      box-shadow: 18px 0 40px rgba(0, 0, 0, 0.75);
+      animation: leafTurnBackward 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    @keyframes codexFlipNext {
-      0% { transform: rotateY(-38deg) translateZ(16px); opacity: 0.45; }
-      100% { transform: rotateY(0deg) translateZ(0); opacity: 1; }
+    @keyframes leafTurnForward {
+      0% { transform: rotateY(0deg) scaleX(1); opacity: 0.96; }
+      50% { transform: rotateY(-92deg) scaleX(1.03); opacity: 0.85; }
+      100% { transform: rotateY(-180deg) scaleX(1); opacity: 0; }
     }
-    @keyframes codexFlipPrev {
-      0% { transform: rotateY(38deg) translateZ(16px); opacity: 0.45; }
-      100% { transform: rotateY(0deg) translateZ(0); opacity: 1; }
+    @keyframes leafTurnBackward {
+      0% { transform: rotateY(0deg) scaleX(1); opacity: 0.96; }
+      50% { transform: rotateY(92deg) scaleX(1.03); opacity: 0.85; }
+      100% { transform: rotateY(180deg) scaleX(1); opacity: 0; }
     }
   </style>
 </head>
@@ -180,16 +238,17 @@
 
   <canvas id="matrixRainCanvas" aria-hidden="true"></canvas>
 
-  <!-- A0Z 3D Codex Book Overlay (Shown on first entry before Database) -->
-  <section id="codexBookOverlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[#060911]/95 p-3 sm:p-6 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="A0Z 3D Codex Book">
-    <div class="codex-stage flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-emerald-500/35 bg-[#0a0f1a] shadow-2xl">
+  <!-- Realistic Open 3D Book Overlay (Shown on first entry before Database) -->
+  <section id="codexBookOverlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[#050810]/95 p-3 sm:p-5 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="A0Z Open 3D Book">
+    <div class="open-book-stage flex max-h-[95vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-emerald-500/35 bg-[#090e18] shadow-2xl">
+      <!-- Top Bar -->
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/90 bg-[#0d1422] px-5 py-3.5 sm:px-6">
         <div>
           <div class="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-widest text-emerald-400">
-            <span>A0Z OFFICIAL CODEX // 3D EDITION</span>
+            <span>📓 A0Z OPEN BOOK // REALISTIC SPREAD</span>
             <span class="rounded border border-sky-400/35 bg-sky-500/10 px-1.5 py-0.5 text-sky-300">A–Z</span>
           </div>
-          <h2 class="font-display text-base font-bold tracking-wider text-white sm:text-lg">A0Z: Complete Security Architecture Book</h2>
+          <h2 class="font-display text-base font-bold tracking-wider text-white sm:text-lg">A0Z: Complete Security Codex</h2>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -203,35 +262,39 @@
         </div>
       </div>
 
-      <div class="grid flex-1 grid-cols-1 overflow-hidden md:grid-cols-[220px_1fr]">
-        <aside class="flex flex-col border-b border-slate-800/90 bg-[#070b13] p-4 md:border-b-0 md:border-r">
-          <div class="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-slate-400">
-            <span>Index (0 + A–Z)</span>
-            <span id="codexReadCount" class="text-emerald-400">0/26</span>
+      <!-- Book Body + Quick Chapter Strip -->
+      <div class="flex flex-1 flex-col gap-3 overflow-y-auto p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="codexToc" class="flex flex-wrap gap-1.5"></div>
+          <div class="font-mono text-[11px] text-slate-400">
+            Studied: <span id="codexReadCount" class="font-semibold text-emerald-400">0/26</span>
           </div>
-          <div id="codexToc" class="grid grid-cols-7 gap-1.5 overflow-y-auto md:grid-cols-4"></div>
-          <div class="mt-auto hidden pt-4 font-mono text-[10px] leading-relaxed text-slate-500 md:block">
-            Tip: Use <span class="text-slate-300">←</span> / <span class="text-slate-300">→</span> keys to flip 3D pages, or press <span class="text-slate-300">Esc</span> to enter.
-          </div>
-        </aside>
+        </div>
 
-        <div class="relative flex flex-col overflow-y-auto p-4 sm:p-6">
-          <div class="codex-book-3d grid flex-1 grid-cols-1 rounded-2xl border border-slate-700/70 md:grid-cols-[18px_1fr]">
-            <div class="codex-spine hidden md:block"></div>
-            <article id="codexPageContent" class="codex-page-sheet flex flex-col justify-between space-y-5 rounded-2xl p-6 sm:p-8 md:rounded-l-none"></article>
+        <div class="open-book-shell">
+          <div class="book-spread">
+            <div class="book-center-gutter"></div>
+            <div id="bookLeafFlip" class="book-leaf-flip"></div>
+
+            <!-- Left Page (Index / Architecture / Context) -->
+            <article id="bookLeftPage" class="book-page-left flex flex-col justify-between p-6 sm:p-8"></article>
+
+            <!-- Right Page (Active Chapter A–Z / Spec / Actions) -->
+            <article id="bookRightPage" class="book-page-right flex flex-col justify-between p-6 sm:p-8"></article>
           </div>
         </div>
       </div>
 
+      <!-- Bottom Controls -->
       <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/90 bg-[#0d1422] px-5 py-3.5 font-mono text-xs sm:px-6">
-        <button id="codexPrevBtn" type="button" class="rounded-lg border border-slate-700 bg-[#121826] px-4 py-2 text-slate-200 transition hover:border-emerald-400/50 disabled:opacity-40">← Prev Page</button>
+        <button id="codexPrevBtn" type="button" class="rounded-lg border border-slate-700 bg-[#121826] px-4 py-2 text-slate-200 transition hover:border-emerald-400/50 disabled:opacity-40">← Flip Left</button>
         <div class="flex items-center gap-3">
-          <span id="codexPageIndicator" class="text-slate-300">Cover · 0 / 26</span>
-          <div class="h-1.5 w-28 overflow-hidden rounded-full bg-slate-800">
+          <span id="codexPageIndicator" class="text-slate-300">Spread 0 · Preface</span>
+          <div class="h-1.5 w-32 overflow-hidden rounded-full bg-slate-800">
             <div id="codexProgressBar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
-        <button id="codexNextBtn" type="button" class="rounded-lg border border-emerald-500/45 bg-emerald-500/15 px-4 py-2 font-semibold text-emerald-300 transition hover:bg-emerald-500/25">Next Page →</button>
+        <button id="codexNextBtn" type="button" class="rounded-lg border border-emerald-500/45 bg-emerald-500/15 px-4 py-2 font-semibold text-emerald-300 transition hover:bg-emerald-500/25">Flip Right →</button>
       </div>
     </div>
   </section>
@@ -268,8 +331,8 @@
 
         <div class="flex flex-wrap items-center gap-2.5 sm:shrink-0">
           <button id="openCodexBookBtn" type="button" class="flex items-center gap-1.5 rounded-xl border border-amber-400/40 bg-amber-500/10 px-3.5 py-2 font-mono text-xs font-semibold text-amber-300 transition hover:bg-amber-500/20">
-            <span>📖</span>
-            <span>A0Z 3D Book</span>
+            <span>📓</span>
+            <span>Open A0Z Book</span>
           </button>
 
           <button id="openAiDrawerBtn" type="button" class="flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 font-mono text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20">
@@ -562,7 +625,7 @@
         <div class="rounded-xl border border-slate-800 bg-[#121826]/80 p-4 text-slate-300">
           <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">A0Z Rule-Bound Tutor Ready // Progress &amp; BYOK Online</div>
           <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
-            Read the A0Z 3D Book first or pick any unit card as your Agent Identity, paste your Gemini API key, choose a learning mode, and start.
+            Flip through the Open A0Z Book first or pick any unit card as your Agent Identity, paste your Gemini API key, choose a learning mode, and start.
           </p>
         </div>
       </div>
@@ -792,39 +855,25 @@
     let isGraphCollapsed = false;
 
     function loadClaimedAgentLetter() {
-      try {
-        const stored = localStorage.getItem(AGENT_STORAGE_KEY);
-        if (stored && getUnitByLetter(stored)) return stored.toUpperCase();
-      } catch (e) {}
+      try { const stored = localStorage.getItem(AGENT_STORAGE_KEY); if (stored && getUnitByLetter(stored)) return stored.toUpperCase(); } catch (e) {}
       return null;
     }
-
     function loadAgentGoalsMap() {
-      try {
-        const raw = localStorage.getItem(AGENT_GOALS_STORAGE_KEY);
-        if (raw) return JSON.parse(raw) || {};
-      } catch (e) {}
+      try { const raw = localStorage.getItem(AGENT_GOALS_STORAGE_KEY); if (raw) return JSON.parse(raw) || {}; } catch (e) {}
       return {};
     }
-
     function loadLearningProgressMap() {
-      try {
-        const raw = localStorage.getItem(LEARNING_PROGRESS_KEY);
-        if (raw) return JSON.parse(raw) || {};
-      } catch (e) {}
+      try { const raw = localStorage.getItem(LEARNING_PROGRESS_KEY); if (raw) return JSON.parse(raw) || {}; } catch (e) {}
       return {};
     }
-
     function saveLearningProgress() {
       try { localStorage.setItem(LEARNING_PROGRESS_KEY, JSON.stringify(learningProgressMap)); } catch (e) {}
       updateProgressBadges();
     }
-
     function getUnitProgress(letter) {
       const k = String(letter || "").toUpperCase();
       return learningProgressMap[k] || { studied: false, quizPassed: false };
     }
-
     function markUnitProgress(letter, patch) {
       const k = String(letter || "").toUpperCase();
       if (!k) return;
@@ -833,7 +882,6 @@
       renderAgentIdentityStrip();
       renderDatabase();
     }
-
     function updateProgressBadges() {
       const studiedCount = DATABASE.filter((u) => getUnitProgress(u.letter).studied).length;
       const quizCount = DATABASE.filter((u) => getUnitProgress(u.letter).quizPassed).length;
@@ -842,16 +890,13 @@
       const codexRead = document.getElementById("codexReadCount");
       if (codexRead) codexRead.textContent = `${studiedCount}/26`;
     }
-
     function persistAgentGoalsMap() {
       try { localStorage.setItem(AGENT_GOALS_STORAGE_KEY, JSON.stringify(agentGoalsMap)); } catch (e) {}
     }
-
     function getGoalForLetter(letter) {
       const key = String(letter || "").toUpperCase();
       return typeof agentGoalsMap[key] === "string" ? agentGoalsMap[key] : "";
     }
-
     function setGoalForLetter(letter, goalText) {
       const key = String(letter || "").toUpperCase();
       const cleaned = String(goalText || "").trim();
@@ -859,7 +904,6 @@
       else delete agentGoalsMap[key];
       persistAgentGoalsMap();
     }
-
     function saveClaimedAgentLetter(letter) {
       claimedAgentLetter = letter ? letter.toUpperCase() : null;
       isEditingGoal = false;
@@ -941,11 +985,8 @@
     const headerAiDot = document.getElementById("headerAiDot");
 
     function getActiveGeminiKey() {
-      try {
-        return (sessionStorage.getItem(API_KEY_STORAGE) || localStorage.getItem(API_KEY_STORAGE) || "").trim();
-      } catch (e) { return ""; }
+      try { return (sessionStorage.getItem(API_KEY_STORAGE) || localStorage.getItem(API_KEY_STORAGE) || "").trim(); } catch (e) { return ""; }
     }
-
     function setConnectionBadge(mode, detail = "") {
       if (mode === "live") {
         aiConnectionBadge.textContent = "LIVE AI";
@@ -958,59 +999,39 @@
       }
       if (detail && aiKeyStatusText) aiKeyStatusText.textContent = detail;
     }
-
     function initKeyManagerUI() {
       try {
         const localKey = localStorage.getItem(API_KEY_STORAGE) || "";
         const sessionKey = sessionStorage.getItem(API_KEY_STORAGE) || "";
-        if (localKey) {
-          geminiApiKeyInput.value = localKey;
-          rememberKeyCheckbox.checked = true;
-          setConnectionBadge("live", "Key loaded from localStorage (persistent).");
-        } else if (sessionKey) {
-          geminiApiKeyInput.value = sessionKey;
-          rememberKeyCheckbox.checked = false;
-          setConnectionBadge("live", "Key loaded from sessionStorage (tab-only).");
-        } else {
-          setConnectionBadge("fallback", "No API key set — operating in offline A0Z fallback mode.");
-        }
+        if (localKey) { geminiApiKeyInput.value = localKey; rememberKeyCheckbox.checked = true; setConnectionBadge("live", "Key loaded from localStorage (persistent)."); }
+        else if (sessionKey) { geminiApiKeyInput.value = sessionKey; rememberKeyCheckbox.checked = false; setConnectionBadge("live", "Key loaded from sessionStorage (tab-only)."); }
+        else setConnectionBadge("fallback", "No API key set — operating in offline A0Z fallback mode.");
       } catch (e) {}
     }
-
     saveApiKeyBtn.addEventListener("click", () => {
       const key = geminiApiKeyInput.value.trim();
       try {
-        sessionStorage.removeItem(API_KEY_STORAGE);
-        localStorage.removeItem(API_KEY_STORAGE);
+        sessionStorage.removeItem(API_KEY_STORAGE); localStorage.removeItem(API_KEY_STORAGE);
         if (!key) { setConnectionBadge("fallback", "Key cleared — using local fallback."); return; }
-        if (rememberKeyCheckbox.checked) {
-          localStorage.setItem(API_KEY_STORAGE, key);
-          setConnectionBadge("live", "Key saved in localStorage for this browser.");
-        } else {
-          sessionStorage.setItem(API_KEY_STORAGE, key);
-          setConnectionBadge("live", "Key saved in sessionStorage (cleared on tab close).");
-        }
-      } catch (e) { appendAiOutput("Storage blocked by browser privacy settings.", true); }
+        if (rememberKeyCheckbox.checked) { localStorage.setItem(API_KEY_STORAGE, key); setConnectionBadge("live", "Key saved in localStorage."); }
+        else { sessionStorage.setItem(API_KEY_STORAGE, key); setConnectionBadge("live", "Key saved in sessionStorage."); }
+      } catch (e) {}
     });
-
     clearApiKeyBtn.addEventListener("click", () => {
-      geminiApiKeyInput.value = "";
-      rememberKeyCheckbox.checked = false;
+      geminiApiKeyInput.value = ""; rememberKeyCheckbox.checked = false;
       try { sessionStorage.removeItem(API_KEY_STORAGE); localStorage.removeItem(API_KEY_STORAGE); } catch (e) {}
       setConnectionBadge("fallback", "Key cleared — using local fallback.");
     });
-
     testApiKeyBtn.addEventListener("click", async () => {
       const key = geminiApiKeyInput.value.trim() || getActiveGeminiKey();
       if (!key) { setConnectionBadge("fallback", "Paste a Gemini API key first."); return; }
       setConnectionBadge("fallback", "Testing connection to Gemini API...");
       try {
         const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+          method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key },
           body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Reply with OK" }] }] })
         });
-        if (!res.ok) { setConnectionBadge("fallback", `Test failed (HTTP ${res.status}) — check key or quota.`); return; }
+        if (!res.ok) { setConnectionBadge("fallback", `Test failed (HTTP ${res.status}).`); return; }
         setConnectionBadge("live", "API key verified — live Gemini tutor ready.");
       } catch (e) { setConnectionBadge("fallback", "Network error while testing key."); }
     });
@@ -1018,9 +1039,7 @@
     document.querySelectorAll(".learn-mode-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         currentLearnMode = btn.dataset.learnMode;
-        document.querySelectorAll(".learn-mode-btn").forEach((b) => {
-          b.className = "learn-mode-btn rounded-lg border border-slate-800 bg-[#121826] px-3 py-1 font-mono text-[11px] text-slate-300 transition hover:border-sky-500/40";
-        });
+        document.querySelectorAll(".learn-mode-btn").forEach((b) => { b.className = "learn-mode-btn rounded-lg border border-slate-800 bg-[#121826] px-3 py-1 font-mono text-[11px] text-slate-300 transition hover:border-sky-500/40"; });
         btn.className = "learn-mode-btn rounded-lg border border-emerald-500/45 bg-emerald-500/15 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-300 transition";
         const unit = (claimedAgentLetter ? getUnitByLetter(claimedAgentLetter) : null) || DATABASE[0];
         if (!isAiLoading) executeTerminalQuery(`Start ${currentLearnMode.toUpperCase()} mode on [${unit.letter}] ${unit.name}.`, `${currentLearnMode.toUpperCase()} → [${unit.letter}] ${unit.name}`);
@@ -1032,7 +1051,6 @@
       markUnitProgress(unit.letter, { studied: true });
       appendAiOutput(`Marked [${unit.letter}] ${unit.name} as STUDIED.`, false);
     });
-
     document.getElementById("markQuizPassedBtn").addEventListener("click", () => {
       const unit = (claimedAgentLetter ? getUnitByLetter(claimedAgentLetter) : null) || DATABASE[0];
       markUnitProgress(unit.letter, { studied: true, quizPassed: true });
@@ -1080,15 +1098,9 @@
       const linkedSummary = unit.links.map((l) => `[${l.letter}] (${l.relation})`).join("; ");
       const contextBlock = [
         `Unit: [${unit.letter}] ${unit.name} (${unit.role}, ${unit.faction}) | Codename: ${unit.codename}`,
-        `Branch: ${unit.branch}`,
-        `Surface: ${unit.profile.surface}`,
-        `Standard: ${unit.profile.standard}`,
-        `Verification: ${unit.profile.verification}`,
-        `Goal: ${goalText}`,
-        `Mission: ${unit.mission}`,
-        `Links: ${linkedSummary}`
+        `Branch: ${unit.branch}`, `Surface: ${unit.profile.surface}`, `Standard: ${unit.profile.standard}`,
+        `Verification: ${unit.profile.verification}`, `Goal: ${goalText}`, `Mission: ${unit.mission}`, `Links: ${linkedSummary}`
       ].join("\n");
-
       if (mode === "MINDSET") return `${contextBlock}\n\nDiagnose engineering mindset, fit, and blind spots for this rule.`;
       if (mode === "DRILL") return `${contextBlock}\n\nDesign a 4-step Cross-Matrix Coordination Drill connecting this rule with its linked units.`;
       return `${contextBlock}\n\nGuide me step-by-step (Step 1 → Step 4) to master this rule.`;
@@ -1152,8 +1164,7 @@
       u.links.forEach((linkObj) => {
         const target = linkObj.letter;
         if (!GRAPH_ADJACENCY[target]) return;
-        GRAPH_ADJACENCY[u.letter].add(target);
-        GRAPH_ADJACENCY[target].add(u.letter);
+        GRAPH_ADJACENCY[u.letter].add(target); GRAPH_ADJACENCY[target].add(u.letter);
         const key = [u.letter, target].sort().join("-");
         if (!seenEdgePairs.has(key)) { seenEdgePairs.add(key); GRAPH_EDGES.push({ source: u.letter, target, relation: linkObj.relation }); }
       });
@@ -1199,14 +1210,12 @@
 
     function positionGraphTooltip(clientX, clientY) {
       const rect = networkGraphContainer.getBoundingClientRect();
-      let left = clientX - rect.left + 16;
-      let top = clientY - rect.top - 16;
+      let left = clientX - rect.left + 16, top = clientY - rect.top - 16;
       if (left + 288 > rect.width - 12) left = clientX - rect.left - 304;
       if (left < 12) left = 12;
       if (top + 148 > rect.height - 12) top = rect.height - 160;
       if (top < 12) top = 12;
-      graphHoverTooltip.style.left = `${left}px`;
-      graphHoverTooltip.style.top = `${top}px`;
+      graphHoverTooltip.style.left = `${left}px`; graphHoverTooltip.style.top = `${top}px`;
     }
 
     function showGraphTooltip(unit, clientX, clientY) {
@@ -1219,8 +1228,7 @@
       document.getElementById("tooltipLinkCount").textContent = `${(GRAPH_ADJACENCY[unit.letter] || new Set()).size} Links`;
       document.getElementById("tooltipBranch").textContent = `Branch: ${unit.branch}`;
       document.getElementById("tooltipMission").textContent = unit.mission;
-      graphHoverTooltip.classList.remove("hidden");
-      positionGraphTooltip(clientX, clientY);
+      graphHoverTooltip.classList.remove("hidden"); positionGraphTooltip(clientX, clientY);
     }
 
     function renderNetworkGraph() {
@@ -1234,8 +1242,7 @@
       const edgesGroup = document.createElementNS(svgNS, "g");
       GRAPH_EDGES.forEach((edge) => {
         const p1 = positions[edge.source], p2 = positions[edge.target];
-        const u1 = getUnitByLetter(edge.source), u2 = getUnitByLetter(edge.target);
-        if (!p1 || !p2 || !u1 || !u2) return;
+        if (!p1 || !p2) return;
         const isConnected = focusLetter && (edge.source === focusLetter || edge.target === focusLetter);
         const path = document.createElementNS(svgNS, "path");
         const midX = (p1.x + p2.x) / 2, midY = (p1.y + p2.y) / 2;
@@ -1251,43 +1258,27 @@
       DATABASE.forEach((unit) => {
         const pos = positions[unit.letter];
         if (!pos) return;
-        const isOffense = unit.role === "OFFENSIVE";
-        const isClaimed = claimedAgentLetter === unit.letter;
-        const isFocused = focusLetter === unit.letter;
-        const isNeighbor = focusNeighbors && focusNeighbors.has(unit.letter);
+        const isOffense = unit.role === "OFFENSIVE", isClaimed = claimedAgentLetter === unit.letter;
+        const isFocused = focusLetter === unit.letter, isNeighbor = focusNeighbors && focusNeighbors.has(unit.letter);
         const matchesBranch = graphBranchFilter === "ALL" || unit.branch === graphBranchFilter;
-
         const nodeG = document.createElementNS(svgNS, "g");
         nodeG.setAttribute("transform", `translate(${pos.x}, ${pos.y})`);
         nodeG.setAttribute("opacity", String(focusLetter ? (isFocused || isNeighbor ? 1 : 0.22) : (matchesBranch ? 1 : 0.24)));
         nodeG.style.cursor = "pointer";
-
         const circle = document.createElementNS(svgNS, "circle");
         circle.setAttribute("r", isFocused ? "19" : "16.5");
         circle.setAttribute("fill", "#121826");
         circle.setAttribute("stroke", isClaimed ? "#fbbf24" : isOffense ? "#f43f5e" : "#38bdf8");
         circle.setAttribute("stroke-width", isFocused || isClaimed ? "2.8" : "2");
         nodeG.appendChild(circle);
-
         const letterText = document.createElementNS(svgNS, "text");
-        letterText.setAttribute("y", "4.5");
-        letterText.setAttribute("text-anchor", "middle");
-        letterText.setAttribute("fill", "#ffffff");
-        letterText.setAttribute("font-family", "Orbitron, sans-serif");
-        letterText.setAttribute("font-size", "12");
-        letterText.setAttribute("font-weight", "800");
-        letterText.textContent = unit.letter;
-        nodeG.appendChild(letterText);
-
+        letterText.setAttribute("y", "4.5"); letterText.setAttribute("text-anchor", "middle"); letterText.setAttribute("fill", "#ffffff");
+        letterText.setAttribute("font-family", "Orbitron, sans-serif"); letterText.setAttribute("font-size", "12"); letterText.setAttribute("font-weight", "800");
+        letterText.textContent = unit.letter; nodeG.appendChild(letterText);
         const nameText = document.createElementNS(svgNS, "text");
-        nameText.setAttribute("y", String(pos.labelPos === "TOP" ? -25 : 31));
-        nameText.setAttribute("text-anchor", "middle");
-        nameText.setAttribute("fill", isOffense ? "#fda4af" : "#7dd3fc");
-        nameText.setAttribute("font-family", "JetBrains Mono, monospace");
-        nameText.setAttribute("font-size", "9.5");
-        nameText.textContent = unit.name;
-        nodeG.appendChild(nameText);
-
+        nameText.setAttribute("y", String(pos.labelPos === "TOP" ? -25 : 31)); nameText.setAttribute("text-anchor", "middle");
+        nameText.setAttribute("fill", isOffense ? "#fda4af" : "#7dd3fc"); nameText.setAttribute("font-family", "JetBrains Mono, monospace"); nameText.setAttribute("font-size", "9.5");
+        nameText.textContent = unit.name; nodeG.appendChild(nameText);
         nodeG.addEventListener("mouseenter", (e) => { graphHoveredLetter = unit.letter; showGraphTooltip(unit, e.clientX, e.clientY); renderNetworkGraph(); });
         nodeG.addEventListener("mousemove", (e) => positionGraphTooltip(e.clientX, e.clientY));
         nodeG.addEventListener("mouseleave", () => { graphHoveredLetter = null; graphHoverTooltip.classList.add("hidden"); renderNetworkGraph(); });
@@ -1298,36 +1289,21 @@
       updateGraphInspectorBar();
     }
 
-    toggleNetworkGraphBtn.addEventListener("click", () => {
-      isGraphCollapsed = !isGraphCollapsed;
-      networkGraphBody.classList.toggle("hidden", isGraphCollapsed);
-      toggleNetworkGraphBtn.textContent = isGraphCollapsed ? "Expand Graph" : "Collapse Graph";
-    });
-    headerNetworkGraphBtn.addEventListener("click", () => {
-      isGraphCollapsed = false; networkGraphBody.classList.remove("hidden");
-      networkGraphSection.scrollIntoView({ behavior: "smooth" });
-    });
+    toggleNetworkGraphBtn.addEventListener("click", () => { isGraphCollapsed = !isGraphCollapsed; networkGraphBody.classList.toggle("hidden", isGraphCollapsed); toggleNetworkGraphBtn.textContent = isGraphCollapsed ? "Expand Graph" : "Collapse Graph"; });
+    headerNetworkGraphBtn.addEventListener("click", () => { isGraphCollapsed = false; networkGraphBody.classList.remove("hidden"); networkGraphSection.scrollIntoView({ behavior: "smooth" }); });
     highlightMyAgentGraphBtn.addEventListener("click", () => { if (claimedAgentLetter) { graphSelectedLetter = claimedAgentLetter; renderNetworkGraph(); } });
     graphLayoutButtons.forEach((btn) => btn.addEventListener("click", () => { graphLayoutMode = btn.dataset.graphLayout; renderNetworkGraph(); }));
     graphBranchButtons.forEach((btn) => btn.addEventListener("click", () => { graphBranchFilter = btn.dataset.graphBranch; renderNetworkGraph(); }));
     document.getElementById("graphInspectDossierBtn").addEventListener("click", () => { const u = graphSelectedLetter ? getUnitByLetter(graphSelectedLetter) : null; if (u) openModal(u); });
-    document.getElementById("graphAnalyzeLinksAiBtn").addEventListener("click", () => {
-      const u = graphSelectedLetter ? getUnitByLetter(graphSelectedLetter) : null;
-      if (!u) return;
-      openAiDrawer();
-      executeTerminalQuery(`Analyze cross-matrix links for [${u.letter}] ${u.name}.`);
-    });
+    document.getElementById("graphAnalyzeLinksAiBtn").addEventListener("click", () => { const u = graphSelectedLetter ? getUnitByLetter(graphSelectedLetter) : null; if (!u) return; openAiDrawer(); executeTerminalQuery(`Analyze cross-matrix links for [${u.letter}] ${u.name}.`); });
     document.getElementById("graphClearFocusBtn").addEventListener("click", () => { graphSelectedLetter = null; renderNetworkGraph(); });
 
     function createCardElement(unit) {
-      const isOffense = unit.role === "OFFENSIVE";
-      const isClaimed = claimedAgentLetter === unit.letter;
-      const prog = getUnitProgress(unit.letter);
+      const isOffense = unit.role === "OFFENSIVE", isClaimed = claimedAgentLetter === unit.letter, prog = getUnitProgress(unit.letter);
       const card = document.createElement("article");
       card.tabIndex = 0;
       card.className = `card-base group flex flex-col justify-between rounded-2xl p-6 cursor-pointer ${isOffense ? "card-offensive" : "card-defensive"} ${isClaimed ? "card-agent-claimed" : ""}`;
       const fallbackSrc = createCyberFallbackDataUri(unit);
-
       card.innerHTML = `
         <div>
           <div class="flex items-center justify-between gap-2">
@@ -1361,16 +1337,10 @@
     }
 
     function renderDatabase() {
-      offensiveGrid.innerHTML = "";
-      defensiveGrid.innerHTML = "";
+      offensiveGrid.innerHTML = ""; defensiveGrid.innerHTML = "";
       const q = searchQuery.trim().toLowerCase();
-      const filtered = DATABASE.filter((unit) => {
-        const matchesFilter = currentFilter === "ALL" || unit.role === currentFilter;
-        const matchesQuery = !q || [unit.name, unit.letter, unit.codename, unit.branch, unit.mission, unit.role, unit.profile.standard, unit.profile.verification].some((v) => v.toLowerCase().includes(q));
-        return matchesFilter && matchesQuery;
-      });
-      const off = filtered.filter((u) => u.role === "OFFENSIVE");
-      const def = filtered.filter((u) => u.role === "DEFENSIVE");
+      const filtered = DATABASE.filter((unit) => (currentFilter === "ALL" || unit.role === currentFilter) && (!q || [unit.name, unit.letter, unit.codename, unit.branch, unit.mission, unit.role, unit.profile.standard, unit.profile.verification].some((v) => v.toLowerCase().includes(q))));
+      const off = filtered.filter((u) => u.role === "OFFENSIVE"), def = filtered.filter((u) => u.role === "DEFENSIVE");
       off.forEach((u) => offensiveGrid.appendChild(createCardElement(u)));
       def.forEach((u) => defensiveGrid.appendChild(createCardElement(u)));
       offensiveSection.classList.toggle("hidden", off.length === 0);
@@ -1387,8 +1357,7 @@
 
     function openModal(unit) {
       activeModalUnit = unit;
-      const isOffense = unit.role === "OFFENSIVE";
-      const asciiInfo = getAsciiEntryForLetter(unit.letter);
+      const isOffense = unit.role === "OFFENSIVE", asciiInfo = getAsciiEntryForLetter(unit.letter);
       updateModalAgentButtonState(unit);
       modalBox.className = `relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border ${isOffense ? "border-rose-500/45" : "border-sky-500/45"} bg-[#121826] shadow-2xl`;
       document.getElementById("modalIndex").textContent = `#${unit.index}`;
@@ -1405,11 +1374,9 @@
       document.getElementById("modalMissionText").textContent = unit.mission;
       document.getElementById("modalAsciiMeta").textContent = `CHAR '${asciiInfo.token}' | DEC ${asciiInfo.code} | HEX 0x${asciiInfo.code.toString(16).toUpperCase().padStart(2, "0")}`;
       document.getElementById("modalAsciiNote").textContent = `${asciiInfo.category}: ${asciiInfo.securityNote}`;
-
       const modalImg = document.getElementById("modalImage");
       modalImg.src = unit.imageUrl;
       modalImg.onerror = function () { this.onerror = null; this.src = createCyberFallbackDataUri(unit); };
-
       const linksContainer = document.getElementById("modalLinksContainer");
       linksContainer.innerHTML = "";
       unit.links.forEach((linkObj) => {
@@ -1422,7 +1389,6 @@
         btn.addEventListener("click", () => openModal(linkedUnit));
         linksContainer.appendChild(btn);
       });
-
       detailModal.classList.remove("hidden"); detailModal.classList.add("flex");
     }
 
@@ -1436,19 +1402,15 @@
       if (e.key === "Escape") {
         const codex = document.getElementById("codexBookOverlay");
         if (codex && !codex.classList.contains("hidden")) { codex.classList.add("hidden"); return; }
-        closeModal();
-        closeAiDrawer();
+        closeModal(); closeAiDrawer();
       }
     });
 
     copyDossierBtn.addEventListener("click", async () => {
       if (!activeModalUnit) return;
-      const text = `[${activeModalUnit.letter}] ${activeModalUnit.name} | ${activeModalUnit.profile.standard} | ${activeModalUnit.mission}`;
-      try { await navigator.clipboard.writeText(text); } catch (e) {}
-      copyFeedback.classList.remove("opacity-0");
-      setTimeout(() => copyFeedback.classList.add("opacity-0"), 2000);
+      try { await navigator.clipboard.writeText(`[${activeModalUnit.letter}] ${activeModalUnit.name} | ${activeModalUnit.profile.standard} | ${activeModalUnit.mission}`); } catch (e) {}
+      copyFeedback.classList.remove("opacity-0"); setTimeout(() => copyFeedback.classList.add("opacity-0"), 2000);
     });
-
     modalAskAiBtn.addEventListener("click", () => { if (!activeModalUnit) return; const u = activeModalUnit; closeModal(); openAiDrawer(); executeTerminalQuery(`Explain [${u.letter}] ${u.name}.`); });
     analyzeLinksAiBtn.addEventListener("click", () => { if (!activeModalUnit) return; const u = activeModalUnit; closeModal(); openAiDrawer(); executeTerminalQuery(`Analyze links for [${u.letter}] ${u.name}.`); });
 
@@ -1472,139 +1434,68 @@
 
     function escapeHtml(str) { return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
     function formatAiResponseHtml(rawText) {
-      return escapeHtml(rawText || "")
-        .replace(/`([^`\n]+)`/g, "<code>$1</code>")
-        .replace(/\*\*([^*]+)\*\*/g, "<strong class='text-white font-semibold'>$1</strong>")
-        .replace(/\n/g, "<br />");
+      return escapeHtml(rawText || "").replace(/`([^`\n]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong class='text-white font-semibold'>$1</strong>").replace(/\n/g, "<br />");
     }
-
     function appendUserCommand(cmdText) {
       const row = document.createElement("div");
       row.className = "mb-4 rounded-xl border border-slate-800/90 bg-[#121826] px-4 py-3";
       row.innerHTML = `<div class="text-[11px] font-semibold text-sky-400">OPERATOR &gt;_</div><div class="mt-1 text-sm text-slate-100">${escapeHtml(cmdText)}</div>`;
-      terminalStream.appendChild(row);
-      terminalStream.scrollTop = terminalStream.scrollHeight;
+      terminalStream.appendChild(row); terminalStream.scrollTop = terminalStream.scrollHeight;
     }
-
     function appendAiOutput(text, isError = false) {
       const box = document.createElement("div");
       box.className = `mb-5 rounded-xl border px-4 py-3.5 ${isError ? "border-rose-500/40 bg-rose-950/20 text-rose-200" : "border-slate-800 bg-[#0e1522] text-slate-200"}`;
       box.innerHTML = `<div class="ai-msg-content text-[13.5px] leading-[1.65]">${formatAiResponseHtml(text)}</div>`;
-      terminalStream.appendChild(box);
-      terminalStream.scrollTop = terminalStream.scrollHeight;
+      terminalStream.appendChild(box); terminalStream.scrollTop = terminalStream.scrollHeight;
     }
-
     function buildLocalMentorFallback(userQuery, unit) {
       const prog = getUnitProgress(unit.letter);
-      return `**A0Z Rule Tutor (Fallback) — [${unit.letter}] ${unit.name}** (${unit.branch})\n` +
-        `Standard: \`${unit.profile.standard}\` · Surface: ${unit.profile.surface}\n` +
-        `Verification: ${unit.profile.verification}\n` +
-        `Status: ${prog.quizPassed ? "Quiz Passed" : prog.studied ? "Studied" : "In Progress"}\n\n` +
-        `Prompt: "${userQuery}"\n` +
-        `1) Review the rule mission: ${unit.mission}\n` +
-        `2) Check linked units: ${unit.links.map((l) => `[${l.letter}]`).join(", ")}\n` +
-        `3) Switch to **Quick Quiz** or add a Gemini API key for live adaptive grading.`;
+      return `**A0Z Rule Tutor (Fallback) — [${unit.letter}] ${unit.name}** (${unit.branch})\nStandard: \`${unit.profile.standard}\` · Status: ${prog.quizPassed ? "Quiz Passed" : prog.studied ? "Studied" : "In Progress"}\n\nPrompt: "${userQuery}"\n1) Review: ${unit.mission}\n2) Links: ${unit.links.map((l) => `[${l.letter}]`).join(", ")}`;
     }
-
     async function callGeminiTutor(userQuery) {
       const unit = (claimedAgentLetter ? getUnitByLetter(claimedAgentLetter) : null) || DATABASE[0];
       markUnitProgress(unit.letter, { studied: true });
       const apiKey = getActiveGeminiKey();
-      if (!apiKey) {
-        setConnectionBadge("fallback", "No API key — using local fallback.");
-        return buildLocalMentorFallback(userQuery, unit);
-      }
-
+      if (!apiKey) { setConnectionBadge("fallback", "No API key — using local fallback."); return buildLocalMentorFallback(userQuery, unit); }
       const systemInstruction = [
         "You are the A0Z Rule-Bound Security Tutor. Stay strictly anchored to the active unit rule.",
         `Unit: [${unit.letter}] ${unit.name} (${unit.role}, ${unit.faction}) | Codename: ${unit.codename}`,
-        `Branch: ${unit.branch}`,
-        `Surface: ${unit.profile.surface}`,
-        `Standard: ${unit.profile.standard}`,
-        `Verification: ${unit.profile.verification}`,
-        `Mission: ${unit.mission}`,
-        `Learning Mode: ${LEARNING_MODES[currentLearnMode] || LEARNING_MODES.explain}`,
+        `Branch: ${unit.branch} | Surface: ${unit.profile.surface} | Standard: ${unit.profile.standard} | Verification: ${unit.profile.verification}`,
+        `Mission: ${unit.mission}`, `Learning Mode: ${LEARNING_MODES[currentLearnMode] || LEARNING_MODES.explain}`,
         `ASCII Context:\n${buildAsciiContextSnippet(userQuery)}`
       ].join("\n");
-
-      const contents = [
-        ...terminalChatHistory.slice(-MAX_HISTORY_TURNS).map((m) => ({ role: m.role === "model" ? "model" : "user", parts: [{ text: m.text }] })),
-        { role: "user", parts: [{ text: userQuery }] }
-      ];
-
+      const contents = [...terminalChatHistory.slice(-MAX_HISTORY_TURNS).map((m) => ({ role: m.role === "model" ? "model" : "user", parts: [{ text: m.text }] })), { role: "user", parts: [{ text: userQuery }] }];
       try {
         const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+          method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
           body: JSON.stringify({ systemInstruction: { parts: [{ text: systemInstruction }] }, contents })
         });
-        if (!res.ok) {
-          setConnectionBadge("fallback", `AI request failed (${res.status}) — fell back to local tutor.`);
-          return `[Fallback — HTTP ${res.status}]\n` + buildLocalMentorFallback(userQuery, unit);
-        }
+        if (!res.ok) { setConnectionBadge("fallback", `AI request failed (${res.status}).`); return `[Fallback — HTTP ${res.status}]\n` + buildLocalMentorFallback(userQuery, unit); }
         const data = await res.json();
         const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-        if (!text) {
-          setConnectionBadge("fallback", "Empty AI response — fell back to local tutor.");
-          return buildLocalMentorFallback(userQuery, unit);
-        }
+        if (!text) return buildLocalMentorFallback(userQuery, unit);
         setConnectionBadge("live", "Live Gemini tutor active.");
         return text;
-      } catch (e) {
-        setConnectionBadge("fallback", "Network error — fell back to local tutor.");
-        return "[Fallback — Network error]\n" + buildLocalMentorFallback(userQuery, unit);
-      }
+      } catch (e) { setConnectionBadge("fallback", "Network error."); return "[Fallback — Network error]\n" + buildLocalMentorFallback(userQuery, unit); }
     }
-
     async function executeTerminalQuery(query, displayLabel = null) {
-      isAiLoading = true;
-      terminalSubmitBtn.disabled = true;
-      terminalInput.value = "";
+      isAiLoading = true; terminalSubmitBtn.disabled = true; terminalInput.value = "";
       appendUserCommand(displayLabel || query);
       const reply = await callGeminiTutor(query);
       appendAiOutput(reply, false);
       terminalChatHistory.push({ role: "user", text: query }, { role: "model", text: reply });
-      isAiLoading = false;
-      terminalSubmitBtn.disabled = false;
-      terminalInput.focus();
+      isAiLoading = false; terminalSubmitBtn.disabled = false; terminalInput.focus();
     }
 
-    // A0Z 3D Codex Book Engine
-    const CODEX_PAGES = [
-      {
-        letter: "0",
-        role: "CODEX",
-        title: "A0Z: Complete Security Architecture",
-        subtitle: "Preface · Dual-Matrix Taxonomy · Rule-Bound AI Tutor",
-        body: "A0Z organizes 26 cybersecurity units across letters A–Z into two interlocking tracks: 13 Offensive units (Pokemon track) and 13 Defensive units (Yu-Gi-Oh! track). Every unit defines a concrete target surface, a documented standard, a verification check, and bidirectional cross-matrix links.",
-        meta: [
-          "Offensive Matrix: 13 Units (A, C, E, G, I, K, M, O, Q, R, S, U, W)",
-          "Defensive Matrix: 13 Units (B, D, F, H, J, L, N, P, T, V, X, Y, Z)",
-          "Learning Engine: Explain Rule · Scenario · Quick Quiz",
-          "Telemetry & Reference: Network Graph + ASCII (0–127)"
-        ],
-        unitLetter: "A"
-      },
-      ...[...DATABASE].sort((a, b) => a.letter.localeCompare(b.letter)).map((u) => ({
-        letter: u.letter,
-        role: u.role,
-        title: `[${u.letter}] ${u.name}`,
-        subtitle: `${u.faction} · ${u.role} · Codename: ${u.codename} · Branch: ${u.branch}`,
-        body: `${u.mission} ${u.description}`,
-        meta: [
-          `Target Surface: ${u.profile.surface}`,
-          `Standard Reference: ${u.profile.standard}`,
-          `Verification Method: ${u.profile.verification}`,
-          `Cross-Matrix Links: ${u.links.map((l) => `[${l.letter}] (${l.relation})`).join(", ")}`
-        ],
-        unitLetter: u.letter
-      }))
-    ];
+    // Realistic Open 3D Book Engine (Two-Page Spread + Paper Flip)
+    const CODEX_CHAPTERS = [...DATABASE].sort((a, b) => a.letter.localeCompare(b.letter));
 
     function initCodexBook() {
       const overlay = document.getElementById("codexBookOverlay");
       const toc = document.getElementById("codexToc");
-      const content = document.getElementById("codexPageContent");
+      const leftPage = document.getElementById("bookLeftPage");
+      const rightPage = document.getElementById("bookRightPage");
+      const leafFlip = document.getElementById("bookLeafFlip");
       const indicator = document.getElementById("codexPageIndicator");
       const progressBar = document.getElementById("codexProgressBar");
       const prevBtn = document.getElementById("codexPrevBtn");
@@ -1612,86 +1503,128 @@
       const enterBtn = document.getElementById("enterDatabaseBtn");
       const openBtn = document.getElementById("openCodexBookBtn");
       const skipCheckbox = document.getElementById("codexDontShowAgain");
-      if (!overlay || !toc || !content) return;
+      if (!overlay || !toc || !leftPage || !rightPage) return;
 
-      let pageIdx = 0;
+      let spreadIdx = 0; // 0 = Preface spread, 1..26 = Chapters A..Z
+      const totalSpreads = CODEX_CHAPTERS.length;
 
-      function renderPage(flipDir = null) {
-        const page = CODEX_PAGES[pageIdx];
-        const pct = Math.round((pageIdx / (CODEX_PAGES.length - 1)) * 100);
-        indicator.textContent = pageIdx === 0 ? "Cover · 0 / 26" : `Chapter ${page.letter} · ${pageIdx} / 26`;
+      function triggerLeafFlip(dir) {
+        if (!leafFlip) return;
+        leafFlip.classList.remove("flipping-forward", "flipping-backward");
+        void leafFlip.offsetWidth;
+        leafFlip.classList.add(dir === "prev" ? "flipping-backward" : "flipping-forward");
+      }
+
+      function renderSpread(flipDir = null) {
+        if (flipDir) triggerLeafFlip(flipDir);
+        const pct = Math.round((spreadIdx / totalSpreads) * 100);
         if (progressBar) progressBar.style.width = `${pct}%`;
-        prevBtn.disabled = pageIdx === 0;
-        nextBtn.textContent = pageIdx === CODEX_PAGES.length - 1 ? "Enter Database →" : "Next Page →";
+        prevBtn.disabled = spreadIdx === 0;
+        nextBtn.textContent = spreadIdx >= totalSpreads ? "Enter Database →" : "Flip Right →";
 
-        content.classList.remove("flip-next", "flip-prev");
-        void content.offsetWidth;
-        if (flipDir === "next") content.classList.add("flip-next");
-        if (flipDir === "prev") content.classList.add("flip-prev");
-
-        const roleBadgeClass = page.role === "OFFENSIVE"
-          ? "border-rose-500/40 bg-rose-500/15 text-rose-300"
-          : page.role === "DEFENSIVE"
-            ? "border-sky-500/40 bg-sky-500/15 text-sky-300"
-            : "border-emerald-500/40 bg-emerald-500/15 text-emerald-300";
-
-        const actionButtons = pageIdx === 0
-          ? `<button type="button" data-codex-start="1" class="rounded-xl border border-emerald-400/60 bg-emerald-500/20 px-4 py-2 font-mono text-xs font-bold text-emerald-200 transition hover:bg-emerald-500/30">Begin Chapter A →</button>`
-          : `
-            <button type="button" data-codex-claim="${page.unitLetter}" class="rounded-xl border border-amber-400/50 bg-amber-500/15 px-4 py-2 font-mono text-xs font-semibold text-amber-200 transition hover:bg-amber-500/25">Set as Agent &amp; Open</button>
-            <button type="button" data-codex-tutor="${page.unitLetter}" class="rounded-xl border border-emerald-500/50 bg-emerald-500/20 px-4 py-2 font-mono text-xs font-bold text-emerald-200 transition hover:bg-emerald-500/30">Learn Rule in AI Tutor</button>
+        if (spreadIdx === 0) {
+          indicator.textContent = "Preface Spread · 0 / 26";
+          const firstUnit = CODEX_CHAPTERS[0];
+          leftPage.innerHTML = `
+            <div class="space-y-4">
+              <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-emerald-400">A0Z CODEX · LEFT FOLIO</div>
+              <h3 class="font-display text-2xl font-bold text-white">Dual-Matrix Architecture</h3>
+              <p class="text-sm leading-relaxed text-slate-300">A0Z unifies 13 Offensive units (Pokemon track) and 13 Defensive units (Yu-Gi-Oh! track) across A–Z. Every unit pairs a concrete target surface, a documented standard, and a verification check.</p>
+              <div class="space-y-2 pt-2 font-mono text-xs">
+                <div class="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-rose-200">Offensive: A, C, E, G, I, K, M, O, Q, R, S, U, W</div>
+                <div class="rounded-xl border border-sky-500/30 bg-sky-500/10 p-3 text-sky-200">Defensive: B, D, F, H, J, L, N, P, T, V, X, Y, Z</div>
+              </div>
+            </div>
+            <div class="border-t border-slate-800/80 pt-3 font-mono text-[11px] text-slate-500">Page i · Architecture Overview</div>
           `;
-
-        content.innerHTML = `
-          <div class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="rounded-md border px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest ${roleBadgeClass}">${escapeHtml(page.role)}</span>
-              <span class="font-mono text-xs text-slate-400">${escapeHtml(page.subtitle)}</span>
+          rightPage.innerHTML = `
+            <div class="space-y-4">
+              <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-amber-300">A0Z CODEX · RIGHT FOLIO</div>
+              <h3 class="font-display text-2xl font-bold text-white">Opening Chapter: [${firstUnit.letter}] ${firstUnit.name}</h3>
+              <p class="text-sm leading-relaxed text-slate-300">${escapeHtml(firstUnit.mission)}</p>
+              <div class="rounded-xl border border-slate-800 bg-[#090e18]/90 p-4 font-mono text-xs text-sky-200 space-y-1.5">
+                <div><span class="text-slate-500">SURFACE:</span> ${escapeHtml(firstUnit.profile.surface)}</div>
+                <div><span class="text-slate-500">STANDARD:</span> ${escapeHtml(firstUnit.profile.standard)}</div>
+                <div><span class="text-slate-500">VERIFY:</span> ${escapeHtml(firstUnit.profile.verification)}</div>
+              </div>
             </div>
-            <h3 class="font-display text-2xl font-bold tracking-wide text-white sm:text-3xl">${escapeHtml(page.title)}</h3>
-            <p class="text-base leading-relaxed text-slate-200 sm:text-lg">${escapeHtml(page.body)}</p>
-            <div class="grid grid-cols-1 gap-2.5 pt-2 sm:grid-cols-2">
-              ${page.meta.map((m) => `<div class="rounded-xl border border-slate-800/90 bg-[#0b101b]/90 p-3.5 font-mono text-xs leading-relaxed text-sky-200">${escapeHtml(m)}</div>`).join("")}
+            <div class="flex items-center justify-between border-t border-slate-800/80 pt-3">
+              <span class="font-mono text-[11px] text-slate-500">Page ii · Ready to Flip</span>
+              <button type="button" data-book-jump="1" class="rounded-xl border border-emerald-400/60 bg-emerald-500/20 px-4 py-2 font-mono text-xs font-bold text-emerald-200 hover:bg-emerald-500/30">Open Chapter A →</button>
             </div>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-4">
-            <span class="font-mono text-[11px] text-slate-400">A0Z Codex · Page ${pageIdx} of 26</span>
-            <div class="flex flex-wrap items-center gap-2">${actionButtons}</div>
-          </div>
-        `;
+          `;
+          rightPage.querySelector("[data-book-jump]")?.addEventListener("click", () => { spreadIdx = 1; renderSpread("next"); });
+        } else {
+          const u = CODEX_CHAPTERS[spreadIdx - 1];
+          const prevU = spreadIdx > 1 ? CODEX_CHAPTERS[spreadIdx - 2] : null;
+          const isOff = u.role === "OFFENSIVE";
+          indicator.textContent = `Chapter ${u.letter} · ${spreadIdx} / 26`;
 
-        content.querySelector("[data-codex-start]")?.addEventListener("click", () => { pageIdx = 1; renderPage("next"); });
-        content.querySelector("[data-codex-claim]")?.addEventListener("click", (e) => {
-          const letter = e.currentTarget.dataset.codexClaim;
-          saveClaimedAgentLetter(letter);
-          markUnitProgress(letter, { studied: true });
-          closeBook();
-        });
-        content.querySelector("[data-codex-tutor]")?.addEventListener("click", (e) => {
-          const letter = e.currentTarget.dataset.codexTutor;
-          const unit = getUnitByLetter(letter);
-          if (!unit) return;
-          saveClaimedAgentLetter(letter);
-          closeBook();
-          launchSymbolicMentor("ROADMAP", unit);
-        });
+          leftPage.innerHTML = `
+            <div class="space-y-4">
+              <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest">
+                <span class="${isOff ? "text-rose-300" : "text-sky-300"}">${u.faction} · ${u.role}</span>
+                <span class="text-amber-300">${u.codename}</span>
+              </div>
+              <div class="artwork-frame flex h-44 w-full items-center justify-center overflow-hidden rounded-2xl border border-slate-800/90 p-4">
+                <img src="${u.imageUrl}" alt="[${u.letter}] ${u.name}" onerror="this.onerror=null; this.src='${createCyberFallbackDataUri(u)}';" class="h-36 w-36 object-contain" />
+              </div>
+              <div class="rounded-xl border border-slate-800/90 bg-[#090e18]/90 p-3.5 font-mono text-xs space-y-1.5">
+                <div class="text-slate-400">Branch: <span class="text-sky-300">${escapeHtml(u.branch)}</span></div>
+                <div class="text-slate-400">Links: <span class="text-emerald-300">${u.links.map((l) => `[${l.letter}]`).join(", ")}</span></div>
+              </div>
+              ${prevU ? `<button type="button" data-book-prev-ch="${spreadIdx - 1}" class="w-fit rounded-lg border border-slate-700 bg-[#0b0f17] px-3 py-1.5 font-mono text-[11px] text-slate-300 hover:border-emerald-400/50">← Previous: [${prevU.letter}] ${prevU.name}</button>` : ""}
+            </div>
+            <div class="border-t border-slate-800/80 pt-3 font-mono text-[11px] text-slate-500">Folio ${spreadIdx * 2 - 1} · Unit #${u.index}</div>
+          `;
+          leftPage.querySelector("[data-book-prev-ch]")?.addEventListener("click", () => { spreadIdx--; renderSpread("prev"); });
+
+          rightPage.innerHTML = `
+            <div class="space-y-4">
+              <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-emerald-400">CHAPTER ${u.letter} // SPECIFICATION</div>
+              <h3 class="font-display text-2xl font-bold text-white sm:text-3xl">[${u.letter}] ${u.name}</h3>
+              <p class="text-sm leading-relaxed text-slate-200 sm:text-base">${escapeHtml(u.mission)}</p>
+              <div class="space-y-2 rounded-xl border border-slate-800/90 bg-[#090e18]/90 p-4 font-mono text-xs">
+                <div><span class="text-slate-500">SURFACE:</span> <span class="text-slate-100">${escapeHtml(u.profile.surface)}</span></div>
+                <div><span class="text-slate-500">STANDARD:</span> <span class="text-emerald-300">${escapeHtml(u.profile.standard)}</span></div>
+                <div><span class="text-slate-500">VERIFY:</span> <span class="text-sky-300">${escapeHtml(u.profile.verification)}</span></div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-3">
+              <span class="font-mono text-[11px] text-slate-500">Folio ${spreadIdx * 2}</span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-book-claim="${u.letter}" class="rounded-xl border border-amber-400/50 bg-amber-500/15 px-3.5 py-2 font-mono text-xs font-semibold text-amber-200 hover:bg-amber-500/25">Set Agent &amp; Enter</button>
+                <button type="button" data-book-tutor="${u.letter}" class="rounded-xl border border-emerald-500/50 bg-emerald-500/20 px-3.5 py-2 font-mono text-xs font-bold text-emerald-200 hover:bg-emerald-500/30">Learn in AI Tutor</button>
+              </div>
+            </div>
+          `;
+          rightPage.querySelector("[data-book-claim]")?.addEventListener("click", (e) => {
+            const letter = e.currentTarget.dataset.bookClaim;
+            saveClaimedAgentLetter(letter); markUnitProgress(letter, { studied: true }); closeBook();
+          });
+          rightPage.querySelector("[data-book-tutor]")?.addEventListener("click", (e) => {
+            const letter = e.currentTarget.dataset.bookTutor;
+            const unit = getUnitByLetter(letter);
+            if (!unit) return;
+            saveClaimedAgentLetter(letter); closeBook(); launchSymbolicMentor("ROADMAP", unit);
+          });
+        }
 
         toc.querySelectorAll("button").forEach((btn, idx) => {
-          btn.className = idx === pageIdx
-            ? "rounded-lg border border-emerald-400 bg-emerald-500/20 py-1.5 font-mono text-xs font-bold text-emerald-200"
-            : "rounded-lg border border-slate-800 bg-[#121826] py-1.5 font-mono text-xs text-slate-300 hover:border-slate-600";
+          btn.className = idx === spreadIdx
+            ? "rounded-lg border border-emerald-400 bg-emerald-500/25 px-2.5 py-1 font-mono text-xs font-bold text-emerald-200"
+            : "rounded-lg border border-slate-800 bg-[#121826] px-2.5 py-1 font-mono text-xs text-slate-300 hover:border-slate-600";
         });
       }
 
       toc.innerHTML = "";
-      CODEX_PAGES.forEach((p, idx) => {
+      ["0", ...CODEX_CHAPTERS.map((u) => u.letter)].forEach((label, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.textContent = idx === 0 ? "0" : p.letter;
+        btn.textContent = label;
         btn.addEventListener("click", () => {
-          const dir = idx > pageIdx ? "next" : idx < pageIdx ? "prev" : null;
-          pageIdx = idx;
-          renderPage(dir);
+          const dir = idx > spreadIdx ? "next" : idx < spreadIdx ? "prev" : null;
+          spreadIdx = idx; renderSpread(dir);
         });
         toc.appendChild(btn);
       });
@@ -1703,29 +1636,24 @@
         } catch (e) {}
         overlay.classList.add("hidden");
       }
+      function openBook() { spreadIdx = 0; renderSpread(); overlay.classList.remove("hidden"); }
 
-      function openBook() {
-        pageIdx = 0;
-        renderPage();
-        overlay.classList.remove("hidden");
-      }
-
-      prevBtn.addEventListener("click", () => { if (pageIdx > 0) { pageIdx--; renderPage("prev"); } });
-      nextBtn.addEventListener("click", () => { if (pageIdx < CODEX_PAGES.length - 1) { pageIdx++; renderPage("next"); } else closeBook(); });
+      prevBtn.addEventListener("click", () => { if (spreadIdx > 0) { spreadIdx--; renderSpread("prev"); } });
+      nextBtn.addEventListener("click", () => { if (spreadIdx < totalSpreads) { spreadIdx++; renderSpread("next"); } else closeBook(); });
       enterBtn.addEventListener("click", closeBook);
       openBtn?.addEventListener("click", openBook);
 
       document.addEventListener("keydown", (e) => {
         if (overlay.classList.contains("hidden")) return;
-        if (e.key === "ArrowRight" && pageIdx < CODEX_PAGES.length - 1) { pageIdx++; renderPage("next"); }
-        if (e.key === "ArrowLeft" && pageIdx > 0) { pageIdx--; renderPage("prev"); }
+        if (e.key === "ArrowRight" && spreadIdx < totalSpreads) { spreadIdx++; renderSpread("next"); }
+        if (e.key === "ArrowLeft" && spreadIdx > 0) { spreadIdx--; renderSpread("prev"); }
       });
 
       let skip = false;
       try { skip = localStorage.getItem(CODEX_SKIP_KEY) === "1"; } catch (e) {}
       if (skipCheckbox) skipCheckbox.checked = skip;
       if (skip) overlay.classList.add("hidden");
-      else renderPage();
+      else renderSpread();
     }
 
     // Init
@@ -1740,16 +1668,13 @@
       const banner = document.getElementById("symbolismTopBanner");
       const dismissBtn = document.getElementById("dismissSymbolismBannerBtn");
       if (!banner) return;
-      let isDismissed = false;
-      let timer = null;
+      let isDismissed = false, timer = null;
       function show() {
         if (isDismissed) return;
-        banner.setAttribute("aria-hidden", "false");
-        banner.classList.add("is-visible");
+        banner.setAttribute("aria-hidden", "false"); banner.classList.add("is-visible");
         clearTimeout(timer);
         timer = setTimeout(() => {
-          banner.classList.remove("is-visible");
-          banner.setAttribute("aria-hidden", "true");
+          banner.classList.remove("is-visible"); banner.setAttribute("aria-hidden", "true");
           if (!isDismissed) timer = setTimeout(show, 33000);
         }, 6000);
       }
@@ -1765,26 +1690,21 @@
       function draw() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const w = window.innerWidth, h = window.innerHeight;
-        canvas.width = Math.max(1, Math.floor(w * dpr));
-        canvas.height = Math.max(1, Math.floor(h * dpr));
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, w, h);
-        ctx.font = "700 11px 'JetBrains Mono', monospace";
-        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        canvas.width = Math.max(1, Math.floor(w * dpr)); canvas.height = Math.max(1, Math.floor(h * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+        ctx.font = "700 11px 'JetBrains Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
         let r = 0;
         for (let y = 12; y <= h + 24; y += 24) {
           let c = 0;
           for (let x = 12; x <= w + 24; x += 24) {
             const isA = (r + c) % 2 === 0;
             ctx.fillStyle = isA ? "rgba(52, 211, 153, 0.24)" : "rgba(16, 185, 129, 0.17)";
-            ctx.fillText(isA ? "A" : "Z", x, y);
-            c++;
+            ctx.fillText(isA ? "A" : "Z", x, y); c++;
           }
           r++;
         }
       }
-      draw();
-      window.addEventListener("resize", draw);
+      draw(); window.addEventListener("resize", draw);
     })();
   </script>
 </body>
