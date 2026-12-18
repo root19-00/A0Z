@@ -134,11 +134,107 @@
       transform: translateY(0);
       pointer-events: auto;
     }
+
+    /* 3D A0Z Codex Book Styles */
+    .codex-stage {
+      perspective: 2200px;
+    }
+    .codex-book-3d {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .codex-spine {
+      background: linear-gradient(90deg, #060911 0%, #162235 35%, #22354f 52%, #0d1522 85%, #060911 100%);
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.8), 4px 0 18px rgba(0, 0, 0, 0.6);
+    }
+    .codex-page-sheet {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(52, 211, 153, 0.07) 0%, transparent 45%),
+        linear-gradient(135deg, #101726 0%, #0b101b 100%);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      box-shadow:
+        inset 18px 0 28px -18px rgba(0, 0, 0, 0.72),
+        0 24px 60px -20px rgba(0, 0, 0, 0.85);
+    }
+    .codex-page-sheet.flip-next {
+      animation: codexFlipNext 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transform-origin: left center;
+    }
+    .codex-page-sheet.flip-prev {
+      animation: codexFlipPrev 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transform-origin: left center;
+    }
+    @keyframes codexFlipNext {
+      0% { transform: rotateY(-38deg) translateZ(16px); opacity: 0.45; }
+      100% { transform: rotateY(0deg) translateZ(0); opacity: 1; }
+    }
+    @keyframes codexFlipPrev {
+      0% { transform: rotateY(38deg) translateZ(16px); opacity: 0.45; }
+      100% { transform: rotateY(0deg) translateZ(0); opacity: 1; }
+    }
   </style>
 </head>
 <body class="min-h-screen overflow-x-hidden font-sans text-slate-200 antialiased selection:bg-sky-400 selection:text-slate-950">
 
   <canvas id="matrixRainCanvas" aria-hidden="true"></canvas>
+
+  <!-- A0Z 3D Codex Book Overlay (Shown on first entry before Database) -->
+  <section id="codexBookOverlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[#060911]/95 p-3 sm:p-6 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="A0Z 3D Codex Book">
+    <div class="codex-stage flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-emerald-500/35 bg-[#0a0f1a] shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/90 bg-[#0d1422] px-5 py-3.5 sm:px-6">
+        <div>
+          <div class="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-widest text-emerald-400">
+            <span>A0Z OFFICIAL CODEX // 3D EDITION</span>
+            <span class="rounded border border-sky-400/35 bg-sky-500/10 px-1.5 py-0.5 text-sky-300">A–Z</span>
+          </div>
+          <h2 class="font-display text-base font-bold tracking-wider text-white sm:text-lg">A0Z: Complete Security Architecture Book</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-800 bg-[#121826] px-3 py-1.5 font-mono text-[11px] text-slate-300">
+            <input id="codexDontShowAgain" type="checkbox" class="accent-emerald-400" />
+            <span>Skip on next visit</span>
+          </label>
+          <button id="enterDatabaseBtn" type="button" class="rounded-xl border border-emerald-400/60 bg-emerald-500/20 px-4 py-2 font-mono text-xs font-bold text-emerald-200 transition hover:bg-emerald-500/30">
+            Enter Database →
+          </button>
+        </div>
+      </div>
+
+      <div class="grid flex-1 grid-cols-1 overflow-hidden md:grid-cols-[220px_1fr]">
+        <aside class="flex flex-col border-b border-slate-800/90 bg-[#070b13] p-4 md:border-b-0 md:border-r">
+          <div class="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-slate-400">
+            <span>Index (0 + A–Z)</span>
+            <span id="codexReadCount" class="text-emerald-400">0/26</span>
+          </div>
+          <div id="codexToc" class="grid grid-cols-7 gap-1.5 overflow-y-auto md:grid-cols-4"></div>
+          <div class="mt-auto hidden pt-4 font-mono text-[10px] leading-relaxed text-slate-500 md:block">
+            Tip: Use <span class="text-slate-300">←</span> / <span class="text-slate-300">→</span> keys to flip 3D pages, or press <span class="text-slate-300">Esc</span> to enter.
+          </div>
+        </aside>
+
+        <div class="relative flex flex-col overflow-y-auto p-4 sm:p-6">
+          <div class="codex-book-3d grid flex-1 grid-cols-1 rounded-2xl border border-slate-700/70 md:grid-cols-[18px_1fr]">
+            <div class="codex-spine hidden md:block"></div>
+            <article id="codexPageContent" class="codex-page-sheet flex flex-col justify-between space-y-5 rounded-2xl p-6 sm:p-8 md:rounded-l-none"></article>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/90 bg-[#0d1422] px-5 py-3.5 font-mono text-xs sm:px-6">
+        <button id="codexPrevBtn" type="button" class="rounded-lg border border-slate-700 bg-[#121826] px-4 py-2 text-slate-200 transition hover:border-emerald-400/50 disabled:opacity-40">← Prev Page</button>
+        <div class="flex items-center gap-3">
+          <span id="codexPageIndicator" class="text-slate-300">Cover · 0 / 26</span>
+          <div class="h-1.5 w-28 overflow-hidden rounded-full bg-slate-800">
+            <div id="codexProgressBar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <button id="codexNextBtn" type="button" class="rounded-lg border border-emerald-500/45 bg-emerald-500/15 px-4 py-2 font-semibold text-emerald-300 transition hover:bg-emerald-500/25">Next Page →</button>
+      </div>
+    </div>
+  </section>
 
   <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#0b0f17]/90 backdrop-blur-md">
     <div id="symbolismTopBanner" role="status" aria-live="polite" aria-hidden="true" class="border-b border-emerald-500/25 bg-[#070b12]/95">
@@ -170,7 +266,12 @@
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3 sm:shrink-0">
+        <div class="flex flex-wrap items-center gap-2.5 sm:shrink-0">
+          <button id="openCodexBookBtn" type="button" class="flex items-center gap-1.5 rounded-xl border border-amber-400/40 bg-amber-500/10 px-3.5 py-2 font-mono text-xs font-semibold text-amber-300 transition hover:bg-amber-500/20">
+            <span>📖</span>
+            <span>A0Z 3D Book</span>
+          </button>
+
           <button id="openAiDrawerBtn" type="button" class="flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 font-mono text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20">
             <span id="headerAiDot" class="h-2 w-2 rounded-full bg-amber-400"></span>
             <span>AI Security Terminal</span>
@@ -205,7 +306,6 @@
   </header>
 
   <main class="mx-auto max-w-6xl space-y-12 px-5 py-8 sm:px-8 sm:py-10">
-
     <!-- Persistent Top Identity Strip -->
     <section id="agentIdentityStrip" aria-label="Active Agent Identity" class="hidden rounded-2xl border border-emerald-500/45 bg-gradient-to-r from-[#121826] via-[#0f1c24] to-[#121826] p-4 shadow-lg shadow-emerald-950/30 sm:px-6">
       <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -216,7 +316,7 @@
               <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-emerald-400">ACTIVE AGENT IDENTITY</span>
               <span id="agentStripRole" class="rounded-md border border-rose-500/35 bg-rose-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-rose-300">OFFENSIVE</span>
               <span id="agentStripBranch" class="rounded-md border border-slate-700 bg-[#0b0f17] px-2 py-0.5 font-mono text-[10px] text-sky-300">Perimeter &amp; Access</span>
-              <span id="agentStripProgress" class="rounded-md border border-emerald-500/30 bg-[#0b0f17] px-2 py-0.5 font-mono text-[10px] text-emerald-300">Unstudied</span>
+              <span id="agentStripProgress" class="rounded-md border border-emerald-500/30 bg-[#0b0f17] px-2 py-0.5 font-mono text-[10px] text-emerald-300">UNSTUDIED</span>
             </div>
             <div class="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <h2 id="agentStripTitle" class="font-display text-base font-bold tracking-wide text-white sm:text-lg">[A] ATTACK</h2>
@@ -307,7 +407,7 @@
           <div id="graphHoverTooltip" class="pointer-events-none absolute z-20 hidden w-72 rounded-xl border border-slate-700/90 bg-[#0b0f17]/95 p-3.5 shadow-2xl backdrop-blur-md">
             <div class="flex items-center justify-between gap-2">
               <span id="tooltipTitle" class="font-display text-xs font-bold tracking-wide text-white">[A] ATTACK</span>
-              <span id="tooltipRole" class="rounded px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase bg-rose-500/20 text-rose-300">OFFENSIVE</span>
+              <span id="tooltipRole" class="rounded bg-rose-500/20 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-rose-300">OFFENSIVE</span>
             </div>
             <div class="mt-1 flex items-center justify-between font-mono text-[10px] text-amber-300">
               <span id="tooltipCodename">CODENAME: ACCESS</span>
@@ -424,7 +524,6 @@
         </div>
       </div>
 
-      <!-- BYOK Gemini Key Manager (sessionStorage default + optional localStorage) -->
       <div class="space-y-2 border-b border-slate-800 bg-[#090e18] px-6 py-3">
         <div class="flex flex-wrap items-center gap-2">
           <input id="geminiApiKeyInput" type="password" placeholder="Paste Gemini API key (session-only by default)" class="min-w-[210px] flex-1 rounded-lg border border-slate-800 bg-[#121826] px-3 py-1.5 font-mono text-[11px] text-emerald-300 placeholder-slate-500 focus:border-emerald-400/60 focus:outline-none" />
@@ -439,7 +538,6 @@
         <div id="aiKeyStatusText" class="font-mono text-[10px] text-slate-400">No API key set — operating in offline A0Z fallback mode.</div>
       </div>
 
-      <!-- Learning Modes & Unit Progress Controls -->
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/90 bg-[#0d1320] px-6 py-2.5">
         <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Learning Modes">
           <button type="button" data-learn-mode="explain" class="learn-mode-btn rounded-lg border border-emerald-500/45 bg-emerald-500/15 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-300 transition">Explain Rule</button>
@@ -464,7 +562,7 @@
         <div class="rounded-xl border border-slate-800 bg-[#121826]/80 p-4 text-slate-300">
           <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">A0Z Rule-Bound Tutor Ready // Progress &amp; BYOK Online</div>
           <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
-            Select any card as your Agent Identity, paste your Gemini API key (session-only by default), pick a learning mode (<strong>Explain Rule</strong>, <strong>Scenario</strong>, or <strong>Quick Quiz</strong>), and start learning directly from the active A0Z rule.
+            Read the A0Z 3D Book first or pick any unit card as your Agent Identity, paste your Gemini API key, choose a learning mode, and start.
           </p>
         </div>
       </div>
@@ -527,70 +625,52 @@
                 <span id="modalTrackScope" class="text-slate-500">A0Z OFFENSIVE MATRIX</span>
               </div>
               <p id="modalDescription" class="text-[15px] leading-relaxed text-slate-200"></p>
-              <div id="modalOperationalFocus" class="mt-3 border-t border-slate-800/80 pt-2.5 font-mono text-[11px] leading-relaxed text-slate-400"></div>
             </div>
           </div>
         </div>
 
         <div class="rounded-2xl border border-slate-800/90 bg-[#0b0f17]/75 p-4">
-          <div class="mb-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2.5">
-            <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-300">Documented Operational Profile</span>
-            <span id="modalProfileBadge" class="font-mono text-[11px] text-emerald-300">PRACTICAL &amp; STANDARD-MAPPED</span>
-          </div>
-
           <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
             <div class="rounded-xl border border-slate-800/80 bg-[#121826]/90 p-3.5">
               <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Target Surface</div>
-              <div id="profileSurfaceVal" class="mt-2 font-mono text-xs font-semibold leading-relaxed text-slate-100">External Perimeter / Ingress</div>
+              <div id="profileSurfaceVal" class="mt-2 font-mono text-xs font-semibold text-slate-100"></div>
             </div>
-
             <div class="rounded-xl border border-slate-800/80 bg-[#121826]/90 p-3.5">
               <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Standard Reference</div>
-              <div id="profileStandardVal" class="mt-2 font-mono text-xs font-semibold leading-relaxed text-emerald-300">MITRE ATT&amp;CK TA0043</div>
+              <div id="profileStandardVal" class="mt-2 font-mono text-xs font-semibold text-emerald-300"></div>
             </div>
-
             <div class="rounded-xl border border-slate-800/80 bg-[#121826]/90 p-3.5">
               <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Verification Method</div>
-              <div id="profileVerificationVal" class="mt-2 font-mono text-xs font-semibold leading-relaxed text-sky-300">Edge exposure &amp; alert-latency check</div>
+              <div id="profileVerificationVal" class="mt-2 font-mono text-xs font-semibold text-sky-300"></div>
             </div>
           </div>
         </div>
 
         <div class="rounded-2xl border border-slate-800/90 bg-[#0b0f17]/85 p-4">
           <div class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
-            <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-amber-300">System Mission, Matrix Branch &amp; Cross-Unit Links</span>
-            <span id="modalBranchBadge" class="rounded-md border border-sky-500/35 bg-sky-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-sky-300">BRANCH: Perimeter &amp; Access</span>
+            <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-amber-300">System Mission &amp; Cross-Unit Links</span>
+            <span id="modalBranchBadge" class="rounded-md border border-sky-500/35 bg-sky-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-sky-300"></span>
           </div>
-
-          <div class="space-y-3 text-left">
-            <div>
-              <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">System Mission</div>
-              <p id="modalMissionText" class="mt-1 text-sm leading-relaxed text-slate-200"></p>
+          <p id="modalMissionText" class="text-sm leading-relaxed text-slate-200"></p>
+          <div class="mt-3 border-t border-slate-800/70 pt-3">
+            <div class="mb-2 flex items-center justify-between">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400">Linked Units</span>
+              <button id="analyzeLinksAiBtn" type="button" class="font-mono text-[11px] font-semibold text-emerald-400 hover:text-emerald-300">Analyze Links with AI →</button>
             </div>
-
-            <div class="border-t border-slate-800/70 pt-3">
-              <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Linked Units (Click to Jump &amp; Inspect)</span>
-                <button id="analyzeLinksAiBtn" type="button" class="font-mono text-[11px] font-semibold text-emerald-400 transition hover:text-emerald-300">Analyze Links with AI →</button>
-              </div>
-              <div id="modalLinksContainer" class="flex flex-wrap gap-2"></div>
-            </div>
+            <div id="modalLinksContainer" class="flex flex-wrap gap-2"></div>
           </div>
         </div>
 
         <div class="rounded-xl border border-slate-800/90 bg-[#0b0f17]/85 p-4 font-mono text-xs text-slate-300">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-[10px] font-semibold uppercase tracking-widest text-emerald-400">ASCII (0–127) Character Reference</span>
-            <span id="modalAsciiMeta" class="text-[11px] text-sky-300">CHAR 'A' | DEC 65 | HEX 0x41 | BIN 1000001</span>
-          </div>
-          <p id="modalAsciiNote" class="mt-1.5 text-[11px] leading-relaxed text-slate-400"></p>
+          <div id="modalAsciiMeta" class="text-[11px] text-sky-300"></div>
+          <p id="modalAsciiNote" class="mt-1.5 text-[11px] text-slate-400"></p>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
           <span id="copyFeedback" class="font-mono text-xs text-emerald-400 opacity-0 transition-opacity">✓ Copied to clipboard</span>
           <div class="flex flex-wrap items-center gap-2.5">
-            <button id="copyDossierBtn" type="button" class="rounded-xl border border-slate-700 bg-[#0b0f17] px-4 py-2 font-mono text-xs font-medium text-slate-200 transition hover:border-slate-500 hover:text-white">Copy Spec</button>
-            <button id="modalAskAiBtn" type="button" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-2 font-mono text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25">Deep-Dive with AI</button>
+            <button id="copyDossierBtn" type="button" class="rounded-xl border border-slate-700 bg-[#0b0f17] px-4 py-2 font-mono text-xs text-slate-200 hover:border-slate-500">Copy Spec</button>
+            <button id="modalAskAiBtn" type="button" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-2 font-mono text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25">Deep-Dive with AI</button>
           </div>
         </div>
       </div>
@@ -685,6 +765,7 @@
     const AGENT_STORAGE_KEY = "a0z_agent_identity_letter";
     const AGENT_GOALS_STORAGE_KEY = "a0z_agent_engineering_goals_v1";
     const LEARNING_PROGRESS_KEY = "a0z_learning_progress_v1";
+    const CODEX_SKIP_KEY = "a0z_skip_codex_book_v1";
     const API_KEY_STORAGE = "a0z_gemini_api_key";
     const MAX_HISTORY_TURNS = 8;
 
@@ -758,6 +839,8 @@
       const quizCount = DATABASE.filter((u) => getUnitProgress(u.letter).quizPassed).length;
       const badge = document.getElementById("curriculumProgressBadge");
       if (badge) badge.textContent = `PROGRESS: ${studiedCount}/26 STUDIED · ${quizCount}/26 QUIZ`;
+      const codexRead = document.getElementById("codexReadCount");
+      if (codexRead) codexRead.textContent = `${studiedCount}/26`;
     }
 
     function persistAgentGoalsMap() {
@@ -899,10 +982,7 @@
       try {
         sessionStorage.removeItem(API_KEY_STORAGE);
         localStorage.removeItem(API_KEY_STORAGE);
-        if (!key) {
-          setConnectionBadge("fallback", "Key cleared — using local fallback.");
-          return;
-        }
+        if (!key) { setConnectionBadge("fallback", "Key cleared — using local fallback."); return; }
         if (rememberKeyCheckbox.checked) {
           localStorage.setItem(API_KEY_STORAGE, key);
           setConnectionBadge("live", "Key saved in localStorage for this browser.");
@@ -910,27 +990,19 @@
           sessionStorage.setItem(API_KEY_STORAGE, key);
           setConnectionBadge("live", "Key saved in sessionStorage (cleared on tab close).");
         }
-      } catch (e) {
-        appendAiOutput("Storage blocked by browser privacy settings.", true);
-      }
+      } catch (e) { appendAiOutput("Storage blocked by browser privacy settings.", true); }
     });
 
     clearApiKeyBtn.addEventListener("click", () => {
       geminiApiKeyInput.value = "";
       rememberKeyCheckbox.checked = false;
-      try {
-        sessionStorage.removeItem(API_KEY_STORAGE);
-        localStorage.removeItem(API_KEY_STORAGE);
-      } catch (e) {}
+      try { sessionStorage.removeItem(API_KEY_STORAGE); localStorage.removeItem(API_KEY_STORAGE); } catch (e) {}
       setConnectionBadge("fallback", "Key cleared — using local fallback.");
     });
 
     testApiKeyBtn.addEventListener("click", async () => {
       const key = geminiApiKeyInput.value.trim() || getActiveGeminiKey();
-      if (!key) {
-        setConnectionBadge("fallback", "Paste a Gemini API key first.");
-        return;
-      }
+      if (!key) { setConnectionBadge("fallback", "Paste a Gemini API key first."); return; }
       setConnectionBadge("fallback", "Testing connection to Gemini API...");
       try {
         const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
@@ -938,17 +1010,11 @@
           headers: { "Content-Type": "application/json", "x-goog-api-key": key },
           body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Reply with OK" }] }] })
         });
-        if (!res.ok) {
-          setConnectionBadge("fallback", `Test failed (HTTP ${res.status}) — check key, quota, or restrictions.`);
-          return;
-        }
+        if (!res.ok) { setConnectionBadge("fallback", `Test failed (HTTP ${res.status}) — check key or quota.`); return; }
         setConnectionBadge("live", "API key verified — live Gemini tutor ready.");
-      } catch (e) {
-        setConnectionBadge("fallback", "Network error while testing key.");
-      }
+      } catch (e) { setConnectionBadge("fallback", "Network error while testing key."); }
     });
 
-    // Learning Modes
     document.querySelectorAll(".learn-mode-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         currentLearnMode = btn.dataset.learnMode;
@@ -957,10 +1023,7 @@
         });
         btn.className = "learn-mode-btn rounded-lg border border-emerald-500/45 bg-emerald-500/15 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-300 transition";
         const unit = (claimedAgentLetter ? getUnitByLetter(claimedAgentLetter) : null) || DATABASE[0];
-        if (!isAiLoading) {
-          const prompt = `Start ${currentLearnMode.toUpperCase()} mode on [${unit.letter}] ${unit.name}.`;
-          executeTerminalQuery(prompt, `${currentLearnMode.toUpperCase()} → [${unit.letter}] ${unit.name}`);
-        }
+        if (!isAiLoading) executeTerminalQuery(`Start ${currentLearnMode.toUpperCase()} mode on [${unit.letter}] ${unit.name}.`, `${currentLearnMode.toUpperCase()} → [${unit.letter}] ${unit.name}`);
       });
     });
 
@@ -1055,8 +1118,7 @@
       if (!u) return;
       markUnitProgress(u.letter, { studied: true });
       openAiDrawer();
-      const cmd = `Brief me on [${u.letter}] ${u.name} (${u.branch}, ${u.profile.standard}) and its links.`;
-      executeTerminalQuery(cmd);
+      executeTerminalQuery(`Brief me on [${u.letter}] ${u.name} (${u.branch}, ${u.profile.standard}) and its links.`);
     });
     clearAgentIdentityBtn.addEventListener("click", () => {
       const highlightGraphBtn = document.getElementById("highlightMyAgentGraphBtn");
@@ -1370,7 +1432,14 @@
     resetFiltersBtn.addEventListener("click", () => { currentFilter = "ALL"; searchQuery = ""; searchInputEl.value = ""; renderDatabase(); });
     closeModalBtn.addEventListener("click", closeModal);
     detailModal.addEventListener("click", (e) => { if (e.target === detailModal) closeModal(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeModal(); closeAiDrawer(); } });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const codex = document.getElementById("codexBookOverlay");
+        if (codex && !codex.classList.contains("hidden")) { codex.classList.add("hidden"); return; }
+        closeModal();
+        closeAiDrawer();
+      }
+    });
 
     copyDossierBtn.addEventListener("click", async () => {
       if (!activeModalUnit) return;
@@ -1500,12 +1569,172 @@
       terminalInput.focus();
     }
 
+    // A0Z 3D Codex Book Engine
+    const CODEX_PAGES = [
+      {
+        letter: "0",
+        role: "CODEX",
+        title: "A0Z: Complete Security Architecture",
+        subtitle: "Preface · Dual-Matrix Taxonomy · Rule-Bound AI Tutor",
+        body: "A0Z organizes 26 cybersecurity units across letters A–Z into two interlocking tracks: 13 Offensive units (Pokemon track) and 13 Defensive units (Yu-Gi-Oh! track). Every unit defines a concrete target surface, a documented standard, a verification check, and bidirectional cross-matrix links.",
+        meta: [
+          "Offensive Matrix: 13 Units (A, C, E, G, I, K, M, O, Q, R, S, U, W)",
+          "Defensive Matrix: 13 Units (B, D, F, H, J, L, N, P, T, V, X, Y, Z)",
+          "Learning Engine: Explain Rule · Scenario · Quick Quiz",
+          "Telemetry & Reference: Network Graph + ASCII (0–127)"
+        ],
+        unitLetter: "A"
+      },
+      ...[...DATABASE].sort((a, b) => a.letter.localeCompare(b.letter)).map((u) => ({
+        letter: u.letter,
+        role: u.role,
+        title: `[${u.letter}] ${u.name}`,
+        subtitle: `${u.faction} · ${u.role} · Codename: ${u.codename} · Branch: ${u.branch}`,
+        body: `${u.mission} ${u.description}`,
+        meta: [
+          `Target Surface: ${u.profile.surface}`,
+          `Standard Reference: ${u.profile.standard}`,
+          `Verification Method: ${u.profile.verification}`,
+          `Cross-Matrix Links: ${u.links.map((l) => `[${l.letter}] (${l.relation})`).join(", ")}`
+        ],
+        unitLetter: u.letter
+      }))
+    ];
+
+    function initCodexBook() {
+      const overlay = document.getElementById("codexBookOverlay");
+      const toc = document.getElementById("codexToc");
+      const content = document.getElementById("codexPageContent");
+      const indicator = document.getElementById("codexPageIndicator");
+      const progressBar = document.getElementById("codexProgressBar");
+      const prevBtn = document.getElementById("codexPrevBtn");
+      const nextBtn = document.getElementById("codexNextBtn");
+      const enterBtn = document.getElementById("enterDatabaseBtn");
+      const openBtn = document.getElementById("openCodexBookBtn");
+      const skipCheckbox = document.getElementById("codexDontShowAgain");
+      if (!overlay || !toc || !content) return;
+
+      let pageIdx = 0;
+
+      function renderPage(flipDir = null) {
+        const page = CODEX_PAGES[pageIdx];
+        const pct = Math.round((pageIdx / (CODEX_PAGES.length - 1)) * 100);
+        indicator.textContent = pageIdx === 0 ? "Cover · 0 / 26" : `Chapter ${page.letter} · ${pageIdx} / 26`;
+        if (progressBar) progressBar.style.width = `${pct}%`;
+        prevBtn.disabled = pageIdx === 0;
+        nextBtn.textContent = pageIdx === CODEX_PAGES.length - 1 ? "Enter Database →" : "Next Page →";
+
+        content.classList.remove("flip-next", "flip-prev");
+        void content.offsetWidth;
+        if (flipDir === "next") content.classList.add("flip-next");
+        if (flipDir === "prev") content.classList.add("flip-prev");
+
+        const roleBadgeClass = page.role === "OFFENSIVE"
+          ? "border-rose-500/40 bg-rose-500/15 text-rose-300"
+          : page.role === "DEFENSIVE"
+            ? "border-sky-500/40 bg-sky-500/15 text-sky-300"
+            : "border-emerald-500/40 bg-emerald-500/15 text-emerald-300";
+
+        const actionButtons = pageIdx === 0
+          ? `<button type="button" data-codex-start="1" class="rounded-xl border border-emerald-400/60 bg-emerald-500/20 px-4 py-2 font-mono text-xs font-bold text-emerald-200 transition hover:bg-emerald-500/30">Begin Chapter A →</button>`
+          : `
+            <button type="button" data-codex-claim="${page.unitLetter}" class="rounded-xl border border-amber-400/50 bg-amber-500/15 px-4 py-2 font-mono text-xs font-semibold text-amber-200 transition hover:bg-amber-500/25">Set as Agent &amp; Open</button>
+            <button type="button" data-codex-tutor="${page.unitLetter}" class="rounded-xl border border-emerald-500/50 bg-emerald-500/20 px-4 py-2 font-mono text-xs font-bold text-emerald-200 transition hover:bg-emerald-500/30">Learn Rule in AI Tutor</button>
+          `;
+
+        content.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-md border px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest ${roleBadgeClass}">${escapeHtml(page.role)}</span>
+              <span class="font-mono text-xs text-slate-400">${escapeHtml(page.subtitle)}</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold tracking-wide text-white sm:text-3xl">${escapeHtml(page.title)}</h3>
+            <p class="text-base leading-relaxed text-slate-200 sm:text-lg">${escapeHtml(page.body)}</p>
+            <div class="grid grid-cols-1 gap-2.5 pt-2 sm:grid-cols-2">
+              ${page.meta.map((m) => `<div class="rounded-xl border border-slate-800/90 bg-[#0b101b]/90 p-3.5 font-mono text-xs leading-relaxed text-sky-200">${escapeHtml(m)}</div>`).join("")}
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-4">
+            <span class="font-mono text-[11px] text-slate-400">A0Z Codex · Page ${pageIdx} of 26</span>
+            <div class="flex flex-wrap items-center gap-2">${actionButtons}</div>
+          </div>
+        `;
+
+        content.querySelector("[data-codex-start]")?.addEventListener("click", () => { pageIdx = 1; renderPage("next"); });
+        content.querySelector("[data-codex-claim]")?.addEventListener("click", (e) => {
+          const letter = e.currentTarget.dataset.codexClaim;
+          saveClaimedAgentLetter(letter);
+          markUnitProgress(letter, { studied: true });
+          closeBook();
+        });
+        content.querySelector("[data-codex-tutor]")?.addEventListener("click", (e) => {
+          const letter = e.currentTarget.dataset.codexTutor;
+          const unit = getUnitByLetter(letter);
+          if (!unit) return;
+          saveClaimedAgentLetter(letter);
+          closeBook();
+          launchSymbolicMentor("ROADMAP", unit);
+        });
+
+        toc.querySelectorAll("button").forEach((btn, idx) => {
+          btn.className = idx === pageIdx
+            ? "rounded-lg border border-emerald-400 bg-emerald-500/20 py-1.5 font-mono text-xs font-bold text-emerald-200"
+            : "rounded-lg border border-slate-800 bg-[#121826] py-1.5 font-mono text-xs text-slate-300 hover:border-slate-600";
+        });
+      }
+
+      toc.innerHTML = "";
+      CODEX_PAGES.forEach((p, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = idx === 0 ? "0" : p.letter;
+        btn.addEventListener("click", () => {
+          const dir = idx > pageIdx ? "next" : idx < pageIdx ? "prev" : null;
+          pageIdx = idx;
+          renderPage(dir);
+        });
+        toc.appendChild(btn);
+      });
+
+      function closeBook() {
+        try {
+          if (skipCheckbox?.checked) localStorage.setItem(CODEX_SKIP_KEY, "1");
+          else localStorage.removeItem(CODEX_SKIP_KEY);
+        } catch (e) {}
+        overlay.classList.add("hidden");
+      }
+
+      function openBook() {
+        pageIdx = 0;
+        renderPage();
+        overlay.classList.remove("hidden");
+      }
+
+      prevBtn.addEventListener("click", () => { if (pageIdx > 0) { pageIdx--; renderPage("prev"); } });
+      nextBtn.addEventListener("click", () => { if (pageIdx < CODEX_PAGES.length - 1) { pageIdx++; renderPage("next"); } else closeBook(); });
+      enterBtn.addEventListener("click", closeBook);
+      openBtn?.addEventListener("click", openBook);
+
+      document.addEventListener("keydown", (e) => {
+        if (overlay.classList.contains("hidden")) return;
+        if (e.key === "ArrowRight" && pageIdx < CODEX_PAGES.length - 1) { pageIdx++; renderPage("next"); }
+        if (e.key === "ArrowLeft" && pageIdx > 0) { pageIdx--; renderPage("prev"); }
+      });
+
+      let skip = false;
+      try { skip = localStorage.getItem(CODEX_SKIP_KEY) === "1"; } catch (e) {}
+      if (skipCheckbox) skipCheckbox.checked = skip;
+      if (skip) overlay.classList.add("hidden");
+      else renderPage();
+    }
+
     // Init
     initKeyManagerUI();
     updateProgressBadges();
     renderAgentIdentityStrip();
     renderNetworkGraph();
     renderDatabase();
+    initCodexBook();
 
     (function initPeriodicSymbolismBanner() {
       const banner = document.getElementById("symbolismTopBanner");
